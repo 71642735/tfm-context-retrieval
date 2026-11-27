@@ -653,6 +653,7 @@ Las **19 aplicables tienen informe oficial** (adaptador + `PYTHONUTF8=1`): **7 `
 Experimento principal intacto (instantáneas de `logs/`, `results/`, `src/`, evaluadores y `repos/`: 0 diferencias). Resultados, comandos y tiempos:
 `pilot_p1_runs/p1_functional_smoke/` (una carpeta por intento; los fallos de infraestructura se conservan, TI-008), `docs/experiment-log.md` y `docs/commands.md`.
 Fecha límite del trabajo experimental: **1 de diciembre de 2026**; entrega: **7 de diciembre de 2026**.
+**Reproducibilidad:** `docs/reproducibility-pilot-p1.md` (entorno, parámetros, evaluadores, digests, limitaciones) y `reproducibility/pilot-p1/`; `python -m pilot_p1.final_table` reconstruye la tabla y `python -m pilot_p1.run_generation check` reproduce el manifiesto.
 **Cierre experimental:** muestra original de 12 tareas y 36 generaciones; no se añaden generaciones ni evaluaciones; pendiente solo la revisión de resultados y su incorporación a la memoria (detalle y propuesta de conservación de la evidencia en `docs/experiment-log.md`, «Cierre experimental del piloto»).
 
 **3B.2 — adaptador del evaluador oficial (implementado y ejecutado sobre las 19 condiciones aplicables).** `p1_official_adapter.py` (raíz, fuera de

@@ -3,12 +3,12 @@ python run_semantic_retrieval.py astropy\_\_astropy-12907
 
 Para volver al entorno original del TFM, copia y ejecuta estas tres líneas en PowerShell:
 deactivate
-cd C:\Users\juan.a.gutierrez\Proyectos\tfm-context-retrieval
+cd <ruta-del-proyecto>\tfm-context-retrieval
 .\.venv\Scripts\Activate.ps1
 
 Y para volver al entorno de reproducibilidad:
 deactivate
-cd C:\Users\juan.a.gutierrez\Proyectos\tfm-reproducibilidad
+cd <ruta-del-proyecto>\tfm-reproducibilidad
 .\.venv\Scripts\Activate.ps1
 
 Análisis estadístico pareado de la recuperación (desde la raíz del proyecto, con el entorno original activado; solo lee results/final_retrieval_results.csv):
@@ -34,3 +34,8 @@ python -m unittest tests.test_p1_official_adapter   # 24, con .venv
 .\.venv-polybench\Scripts\python.exe -m unittest tests.test_p1_polybench_launcher   # 7 (con .venv: 5 y 2 omitidos)
 Control positivo, separado de las estadísticas (parche de referencia, no del modelo): `.\.venv-polybench\Scripts\python.exe -X utf8 p1_polybench_launcher.py --instance-id keras-team__keras-18871 --patch-path pilot_p1_runs/p1_functional_smoke/poly_control/gold.patch --work-dir pilot_p1_runs/p1_functional_smoke/poly_control/work`. Resultados en `poly4_launcher/` (piloto), `poly_control/` (control) y `poly_probe/` (sonda diagnóstica del fallo original).
 Nota: al ejecutarse, el evaluador de PolyBench escribe sus logs en `run_logs_python/` (raíz del proyecto, no versionada); tras cada ejecución del piloto moverlos a `pilot_p1_runs/p1_functional_smoke/poly_evaluator_run_logs/` (ver `ORIGEN.txt`).
+Reproducibilidad del piloto P1 (guía completa y limitaciones en `docs/reproducibility-pilot-p1.md`; dependencias en `reproducibility/pilot-p1/`):
+python -m pilot_p1.run_generation check   # solo lectura, sin API: reproduce el manifiesto de la ejecución conservada
+python -m pilot_p1.final_table --csv reproducibility/pilot-p1/definitive-results.csv --check-doc docs/experiment-log.md   # reconstruye la tabla definitiva
+python -m unittest tests.test_p1_official_adapter tests.test_p1_final_table tests.test_p1_run_generation   # el lanzador de PolyBench: con .venv-polybench, tests.test_p1_polybench_launcher
+Los tests antiguos de `pilot_p1/tests` (protocolo de 72 condiciones O1/E1) fallan por diseño frente al orquestador E1-solo; ver el apartado 11 de ese documento.

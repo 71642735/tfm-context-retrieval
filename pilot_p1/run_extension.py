@@ -8,7 +8,9 @@ Fases: (1) comprobaciones previas; (2) prueba de funcionamiento con las 3 primer
 
 Se DETIENE solo ante: clave de API ausente o rechazada (401/403), version del modelo devuelta distinta de la del piloto original, consumo anomalo de API
 (tokens acumulados por encima de ``--token-limit``, entrada por encima de lo que permite la longitud del prompt, salida por encima del maximo o razonamiento
-inesperado), 5 condiciones consecutivas sin generar por error de API, o un error tecnico inesperado. No repite generaciones por obtener parches no aplicables.
+inesperado), 5 condiciones consecutivas sin generar por error de API, un error tecnico inesperado, o una tasa de generaciones vacias o sin STOP superior al 40 % a
+partir de 10 condiciones (control de consumo y de posible deriva del modelo; NO excluye resultados). Una respuesta vacia, con function_call o MAX_TOKENS es un
+resultado legitimo (model_output_error, como en el piloto) y se conserva; la prueba inicial solo valida lo tecnico. No repite generaciones por obtener parches no aplicables.
 Una llamada interrumpida sin respuesta guardada se reintenta (decision registrada); un bloqueo de proceso muerto se limpia (registrado).
 
 Registro: ``pilot_p1_runs/p1_extension_logs/`` (``driver.jsonl``, ``status.json``, ``summary.json``, ``applicability_tables.md``), fuera del run para no alterar su
@@ -43,6 +45,8 @@ MIN_CHARS_PER_TOKEN = 1.5                            # real en el piloto: 3.38; 
 MAX_THINKING = 1000                                  # en el piloto fue 0 (thinking_level=minimal)
 MAX_CONSECUTIVE_FAILURES = 5
 AUTH_CODES = (401, 403)
+RATE_THRESHOLD = 0.40                                # >40 % de generaciones vacias / sin STOP...
+RATE_MIN_CONDITIONS = 10                             # ...a partir de 10 condiciones generadas (en el piloto original fue 1/36 = 2.8 %)
 
 
 # ------------------------------------------------------------------------------------------------ registro
@@ -84,7 +88,8 @@ def scan(out: Path) -> dict:
             g = json.loads(gj.read_bytes().decode("utf-8"))
             gens.append({"cond_id": d.name, "status": g.get("status"), "finish_reason": g.get("finish_reason"), "model": g.get("model"),
                          "model_version": g.get("model_version"), "usage": g.get("usage") or {}, "attempts": g.get("attempts") or [],
-                         "prompt_chars": chars, "prompt_sha256": g.get("prompt_sha256"), "response_bytes": g.get("response_bytes", 0)})
+                         "prompt_chars": chars, "prompt_sha256": g.get("prompt_sha256"), "response_bytes": g.get("response_bytes", 0),
+                         "has_parts": g.get("response_parts") is not None})
         elif fj.is_file():
             f = json.loads(fj.read_bytes().decode("utf-8"))
             fails.append({"cond_id": d.name, "codes": [a.get("code") for a in f.get("attempts", [])]})
@@ -113,6 +118,12 @@ def violations(s: dict, baseline: set, token_limit: int = TOKEN_LIMIT, max_outpu
     total = sum(g["usage"].get("total", 0) for g in s["gens"])
     if total > token_limit:
         v.append(f"consumo acumulado anomalo: {total} tokens > {token_limit}")
+    n = len(s["gens"])                                  # control de consumo y de posible deriva del modelo; NO es un criterio de exclusion de resultados
+    if n >= RATE_MIN_CONDITIONS:
+        bad = sum(1 for g in s["gens"] if g["status"] != "ok" or g["finish_reason"] != "STOP")
+        if bad / n > RATE_THRESHOLD:
+            v.append(f"tasa de respuestas no textuales/vacias/MAX_TOKENS {bad}/{n} = {100 * bad / n:.0f} % > {100 * RATE_THRESHOLD:.0f} % tras {RATE_MIN_CONDITIONS} "
+                     "condiciones (control de consumo y deriva; todas las condiciones se conservan)")
     for f in s["fails"]:
         if any(c in AUTH_CODES for c in f["codes"]):
             v.append(f"clave de API rechazada (codigos {f['codes']}) en {f['cond_id']}")
@@ -131,16 +142,10 @@ def smoke_problems(s: dict, n: int, prompt_hashes: Dict[str, str], baseline: set
     if len(first) < n:
         return [f"solo hay {len(first)} generaciones de las {n} de la prueba (fallos: {s['fails']})"]
     p: List[str] = []
-    for g in first:
+    for g in first:                                    # solo validez TECNICA: una respuesta vacia o MAX_TOKENS es un resultado legitimo (model_output_error)
         c = g["cond_id"]
-        if g["status"] != "ok":
-            p.append(f"{c}: estado {g['status']}")
-        if g["finish_reason"] != "STOP":
-            p.append(f"{c}: finish_reason {g['finish_reason']}")
-        if not g["response_bytes"]:
-            p.append(f"{c}: respuesta vacia")
-        if not (g["usage"].get("input", 0) > 0 and g["usage"].get("output", 0) > 0):
-            p.append(f"{c}: uso de tokens no valido {g['usage']}")
+        if not g["usage"].get("input", 0) > 0:
+            p.append(f"{c}: uso de tokens no registrado {g['usage']}")
         if len(g["attempts"]) > O.MAX_API_ATTEMPTS:
             p.append(f"{c}: demasiados intentos")
         if g["prompt_sha256"] != prompt_hashes.get(c):
@@ -255,6 +260,8 @@ def summarize(out: Path, s: dict, baseline: set, gate_stats: dict) -> dict:
     summary = {"generations": len(s["gens"]), "failed": len(s["fails"]), "tokens": sum(g["usage"].get("total", 0) for g in s["gens"]),
                "input_tokens": sum(g["usage"].get("input", 0) for g in s["gens"]), "output_tokens": sum(g["usage"].get("output", 0) for g in s["gens"]),
                "status": dict(Counter(g["status"] for g in s["gens"])), "finish_reason": dict(Counter(g["finish_reason"] for g in s["gens"])),
+               "non_answers": sum(1 for g in s["gens"] if g["status"] != "ok" or g["finish_reason"] != "STOP"),
+               "response_parts_recorded": sum(1 for g in s["gens"] if g.get("has_parts")),
                "model_versions": dict(versions), "pilot_model_versions": sorted(map(str, baseline)),
                "model_version_matches_pilot": set(versions) <= {str(b) for b in baseline}, "gate": gate_stats}
     ext = T.build_extension_rows(run_dir=out)

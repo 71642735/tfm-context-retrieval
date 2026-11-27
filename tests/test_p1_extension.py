@@ -119,8 +119,8 @@ class LauncherExtension(unittest.TestCase):
 
     def test_check_extension_detects_a_changed_configuration(self):
         data = dict(S.load_extension(), expected_manifest_core_sha256="0" * 64)
-        with mock.patch.object(S, "load_extension", return_value=data):
-            code, _, err = run_cli(["check", "--sample", "extension"])
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(S, "load_extension", return_value=data):
+            code, _, err = run_cli(["check", "--sample", "extension", "--out-dir", str(Path(td) / "p1_run_extension_t")])      # sin run: compara con la huella
         self.assertEqual(code, 1)
         self.assertIn("DIFERENCIA", err)
 
@@ -174,7 +174,8 @@ class TableExtension(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             T.build_extension_rows(self.root / "no_existe", self.root / "smoke")
         err = io.StringIO()
-        with redirect_stderr(err), mock.patch.object(T, "EXT_RUN_DIR", self.root / "no_existe"):
+        boom = mock.Mock(side_effect=FileNotFoundError("no existe la ejecucion de la ampliacion: x"))
+        with redirect_stderr(err), mock.patch.object(T, "build_extension_rows", boom):
             self.assertEqual(T.main(["--sample", "extension"]), 1)
         self.assertIn("no existe la ejecucion de la ampliacion", err.getvalue())
 

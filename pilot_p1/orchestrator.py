@@ -465,6 +465,8 @@ class Orchestrator:
                "usage": self._usage(resp) if resp else None, "model_version": resp.model_version if resp else None,
                "finish_reason": resp.finish_reason if resp else None, "recovered_from_event": recovered,
                "started": started, "finished": self.clock()}
+        if resp is not None and getattr(resp, "parts", None) is not None:       # partes de la respuesta (cliente real); ausente en el piloto original
+            rec["response_parts"] = resp.parts
         data = canonical(rec)
         write_new(d / "generation.json", data)
         self.log.append("generation_sealed", cond_id=c.cond_id, generation_sha256=sha256_bytes(data),

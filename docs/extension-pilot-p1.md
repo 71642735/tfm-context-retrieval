@@ -99,6 +99,30 @@ las 114 y sigue sola) → el resto en bloques de 5 con vigilancia tras cada bloq
 - **Versión del modelo:** `summary.json` compara las versiones devueltas por la API con las del piloto original (`model_version_matches_pilot`).
 - Tests: `tests/test_p1_extension_driver.py` (10, con orquestador falso; sin API).
 
-**Estado (2026-11-28): NO iniciada.** Al lanzarla en la terminal del usuario terminó de inmediato por configuración (`config_error`): no hay clave de API en el proceso, ni en las variables de usuario o de
+**Estado inicial (2026-11-28, superado por la incidencia siguiente): no iniciada.** Al lanzarla en la terminal del usuario terminó de inmediato por configuración (`config_error`): no hay clave de API en el proceso, ni en las variables de usuario o de
 máquina, ni en la sesión de la terminal, y no existe `.env`. No se ha hecho ninguna llamada a la API ni se ha generado ninguna condición. Para iniciarla: definir la clave en la terminal
 (p. ej. `$env:GEMINI_API_KEY = '<clave>'`, sin pegarla en el chat ni en ficheros) y ejecutar el comando anterior.
+
+### Incidencia de las tres primeras condiciones (2026-11-28) y correcciones
+
+Al lanzarla con la clave, la prueba generó las 3 primeras condiciones (`django__django-10880`) y el lanzador se detuvo (23:40 UTC), porque su criterio de validez exigía `STOP` y respuesta no vacía:
+
+| Condición | `finish_reason` | Tokens de salida | Resultado |
+|---|---|---|---|
+| bm25 | `MAX_TOKENS` | 4.092 | texto libre de 14,5 KB («Let's search… wait…») sin bloques de edición |
+| hybrid | `MAX_TOKENS` | 4.092 | sin partes de texto (`text_was_none`) → `empty_response` |
+| semantic | `STOP` | 12 | sin partes de texto → `empty_response` |
+
+El SDK avisó de partes `function_call`. Razonamiento: 0 tokens (como en el piloto). **Diagnóstico:** no es el lanzador (mismo `gemini_client.py`, con fecha anterior a la generación original; mismos modelo, `max_output_tokens`, `thinking_level`, sin `tools`/`tool_config`/temperatura;
+mismo prompt v2 y hash del manifiesto; misma `model_version` `gemini-3.5-flash-lite`) ni la configuración: es comportamiento del modelo. `response.text` es `None` cuando no hay partes de texto y el cliente descartaba el resto. En el piloto original: 36 de 36 con `STOP`, salida media de 464 tokens y una única respuesta vacía (0 tokens).
+No se distingue entre variabilidad propia de la tarea (su contexto no incluye el fichero relevante) y un cambio del servicio tras 15 días con el mismo nombre de versión.
+
+**Limitación de la evidencia:** para estas 3 condiciones **no se registraron las partes** (nombre y argumentos de las `function_call`) y no pueden recuperarse sin repetir la llamada, que no se ha autorizado; solo constan `finish_reason`, tokens, `text_was_none` y el texto de bm25.
+
+**Correcciones (no cambian la petición ni los parámetros experimentales):**
+1. `GeminiClient` registra un resumen de las partes (`ClientResponse.parts` → `response_parts` en `generation.json`: tipo de cada parte, tamaño del texto y, para `function_call`, nombre y argumentos recortados; más `finish_message`). Las condiciones anteriores no lo tienen.
+2. La prueba de las 3 primeras condiciones valida solo lo **técnico** (la API respondió, `model_version` igual a la del piloto, tokens de entrada registrados, prompt igual al del manifiesto). Una respuesta vacía, con `function_call` o `MAX_TOKENS` es un resultado legítimo (`model_output_error`, como en el piloto) y se conserva.
+3. Umbral de control: se detiene si, a partir de 10 condiciones generadas, más del 40 % son vacías o no terminan en `STOP` (en el piloto fue 1/36 = 2,8 %). Es una medida de control de consumo y de posible deriva del modelo, **no un criterio de exclusión**: todas las condiciones se conservan y se informan.
+4. Las 3 generaciones realizadas se **conservan como resultados experimentales válidos, sin regenerarlas**, con la clasificación del protocolo original; la reanudación continúa con las 111 restantes.
+
+Tests: `tests/test_p1_extension_driver.py` (14, incluidos el registro de partes y el umbral) y `tests/test_p1_extension.py`.

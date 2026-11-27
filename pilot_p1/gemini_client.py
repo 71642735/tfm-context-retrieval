@@ -5,10 +5,40 @@ La clave se obtiene del entorno mediante google.genai.Client().
 """
 from __future__ import annotations
 
+import json
+from typing import Optional
+
 from google import genai
 from google.genai import types
 
 from pilot_p1.client import APIError, ClientResponse
+
+
+def summarize_parts(response) -> Optional[dict]:
+    """Resumen serializable de las partes de la respuesta (solo registro; no cambia nada de la peticion).
+
+    ``response.text`` devuelve ``None`` si no hay partes de texto (p. ej. si el modelo devuelve ``function_call``) y descarta esas partes: aqui se conserva
+    de cada parte su tipo, el tamano del texto y, para ``function_call``, el nombre y los argumentos (recortados)."""
+    try:
+        cands = getattr(response, "candidates", None) or []
+        content = cands[0].content if cands else None
+        parts = (content.parts if content is not None else None) or []
+        items = []
+        for p in parts[:20]:
+            kinds = [k for k, v in p.model_dump(exclude={"text", "thought", "thought_signature"}).items() if v is not None]
+            item = {"kinds": kinds or ["text"]}
+            if isinstance(getattr(p, "text", None), str):
+                item.update(text_chars=len(p.text), thought=bool(getattr(p, "thought", False)))
+            fc = getattr(p, "function_call", None)
+            if fc is not None:
+                args = json.dumps(getattr(fc, "args", None), default=str, ensure_ascii=False)
+                item["function_call"] = {"name": getattr(fc, "name", None), "args_chars": len(args), "args_head": args[:300]}
+            items.append(item)
+        cand = cands[0] if cands else None
+        return {"n_candidates": len(cands), "n_parts": len(parts), "parts": items,
+                "finish_message": getattr(cand, "finish_message", None) if cand is not None else None}
+    except Exception as exc:                          # el resumen nunca debe romper una generacion
+        return {"error": f"{type(exc).__name__}: {exc}"[:200]}
 
 
 class GeminiClient:
@@ -60,4 +90,5 @@ class GeminiClient:
             total_tokens=getattr(usage, "total_token_count", 0) or 0,
             model_version=getattr(response, "model_version", None),
             finish_reason=finish_reason,
+            parts=summarize_parts(response),
         )

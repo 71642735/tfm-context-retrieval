@@ -1,0 +1,93 @@
++ pytest /testbed/keras/saving/saving_api_test.py -v --junitxml=test-results.xml
+============================= test session starts ==============================
+platform linux -- Python 3.9.23, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.9
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: xdist-3.8.0
+collecting ... collected 14 items
+
+keras/saving/saving_api_test.py::SaveModelTests::test_basic_saving PASSED [  7%]
+keras/saving/saving_api_test.py::SaveModelTests::test_invalid_save_format PASSED [ 14%]
+keras/saving/saving_api_test.py::SaveModelTests::test_save_h5_format PASSED [ 21%]
+keras/saving/saving_api_test.py::SaveModelTests::test_save_unsupported_extension PASSED [ 28%]
+keras/saving/saving_api_test.py::SaveModelTests::test_unsupported_arguments PASSED [ 35%]
+keras/saving/saving_api_test.py::LoadModelTests::test_basic_load PASSED  [ 42%]
+keras/saving/saving_api_test.py::LoadModelTests::test_load_h5_format PASSED [ 50%]
+keras/saving/saving_api_test.py::LoadModelTests::test_load_keras_not_zip PASSED [ 57%]
+keras/saving/saving_api_test.py::LoadModelTests::test_load_model_with_custom_objects PASSED [ 64%]
+keras/saving/saving_api_test.py::LoadModelTests::test_load_unsupported_format PASSED [ 71%]
+keras/saving/saving_api_test.py::LoadWeightsTests::test_load_h5_weights_by_name PASSED [ 78%]
+keras/saving/saving_api_test.py::LoadWeightsTests::test_load_keras_weights PASSED [ 85%]
+keras/saving/saving_api_test.py::LoadWeightsTests::test_load_weights_invalid_extension PASSED [ 92%]
+keras/saving/saving_api_test.py::SaveModelTestsWarning::test_h5_deprecation_warning FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ SaveModelTestsWarning.test_h5_deprecation_warning _______________
+
+self = <keras.saving.saving_api_test.SaveModelTestsWarning testMethod=test_h5_deprecation_warning>
+
+    def test_h5_deprecation_warning(self):
+        """Test deprecation warning for h5 format."""
+        model = self.get_model()
+        filepath = os.path.join(self.get_temp_dir(), "test_model.h5")
+    
+        with mock.patch.object(logging, "warning") as mock_warn:
+            saving_api.save_model(model, filepath)
+>           mock_warn.assert_called_once_with(
+                "You are saving your model as an HDF5 file via "
+                "`model.save()` or `keras.saving.save_model(model)`. "
+                "This file format is considered legacy. "
+                "We recommend using instead the native Keras format, "
+                "e.g. `model.save('my_model.keras')` or "
+                "`keras.saving.save_model(model, 'my_model.keras')`. "
+            )
+
+keras/saving/saving_api_test.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.9/unittest/mock.py:919: in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MagicMock name='warning' id='129946383839296'>
+args = ("You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. ",)
+kwargs = {}
+expected = call("You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. ")
+actual = call("You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.")
+_error_message = <function NonCallableMock.assert_called_with.<locals>._error_message at 0x762f800bc5e0>
+cause = None
+
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+    
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\nActual: %s'
+                    % (expected, actual))
+            raise AssertionError(error_message)
+    
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+>           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: warning("You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. ")
+E           Actual: warning("You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.")
+
+/usr/local/lib/python3.9/unittest/mock.py:907: AssertionError
+---------------- generated xml file: /testbed/test-results.xml -----------------
+=========================== short test summary info ============================
+FAILED keras/saving/saving_api_test.py::SaveModelTestsWarning::test_h5_deprecation_warning - AssertionError: expected call not found.
+Expected: warning("You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. ")
+Actual: warning("You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.")
+========================= 1 failed, 13 passed in 0.78s =========================
+
+Container exited with status code: 1
+Container exited with status code: 1

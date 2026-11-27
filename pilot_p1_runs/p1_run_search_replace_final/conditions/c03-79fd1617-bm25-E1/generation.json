@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c03-79fd1617-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:45:21.145141Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c03-79fd1617-bm25",
+  "prompt_sha256": "2867f5b95c65eb630860d95cdf5e2747a8d26ffe3031e199e7faa602ce65c4b8",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 2268,
+  "response_sha256": "2197511567ca8380326d8bac9d9e2e6a6e56d5458f26b6168275f1313df0acf1",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:45:11.558879Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "pytest-dev__pytest-5262",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 3712,
+    "output": 566,
+    "thinking": 0,
+    "total": 4278
+  }
+}

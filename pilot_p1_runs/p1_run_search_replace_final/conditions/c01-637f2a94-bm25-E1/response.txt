@@ -1,0 +1,24 @@
+FILE: src/_pytest/pastebin.py
+<<<<<<< SEARCH
+    params = {
+        "code": contents,
+        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
+        "expiry": "1week",
+    }
+=======
+    params = {
+        "code": contents,
+        "lexer": "text",
+        "expiry": "1week",
+    }
+>>>>>>> REPLACE
+
+FILE: testing/test_pastebin.py
+<<<<<<< SEARCH
+        lexer = "python3" if sys.version_info[0] >= 3 else "python"
+        assert url == "https://bpaste.net"
+        assert "lexer=%s" % lexer in data.decode()
+=======
+        assert url == "https://bpaste.net"
+        assert "lexer=text" in data.decode()
+>>>>>>> REPLACE

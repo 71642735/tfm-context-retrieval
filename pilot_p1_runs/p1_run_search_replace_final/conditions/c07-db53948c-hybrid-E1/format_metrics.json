@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c07-db53948c-hybrid-E1",
+  "external_fence_lines": 2,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where `GenerationConfig` raises a `ValueErr'",
+    "parseable": false
+  },
+  "response_sha256": "f1e0c0e042e83fe38f82b5dbd420ab8f348d4ffc3934697636ec307563b52616",
+  "synthetic": false,
+  "wraps_response": false
+}

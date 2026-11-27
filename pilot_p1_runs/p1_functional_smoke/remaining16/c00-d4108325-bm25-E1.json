@@ -1,0 +1,8 @@
+{
+  "cond_id": "c00-d4108325-bm25-E1",
+  "task_id": "scikit-learn__scikit-learn-13439",
+  "method": "bm25",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c00-d4108325-bm25-E1",
+  "infrastructure_error": "Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest",
+  "seconds": 141.2
+}

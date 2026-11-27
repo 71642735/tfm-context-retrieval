@@ -1,0 +1,12 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -4100,6 +4100,8 @@
+                 variables[k] = v._replace(dims=new_dims)
+ 
+         coord_names = self._coord_names - set(drop_variables) | set(new_variables)
++        # Ensure all coordinate names exist in variables (e.g., dropped/reset multi-index level names)
++        coord_names &= set(variables)
+ 
+         return self._replace_with_new_dims(
+             variables, coord_names=coord_names, indexes=indexes_

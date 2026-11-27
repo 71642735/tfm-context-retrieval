@@ -1,0 +1,11 @@
+FILE: lib/matplotlib/axes/_base.py
+<<<<<<< SEARCH
+        self._gridOn = mpl.rcParams['axes.grid']
+        self._children = []
+=======
+        self._gridOn = mpl.rcParams['axes.grid']
+        for artist in self._children:
+            artist.axes = None
+            artist.figure = None
+        self._children = []
+>>>>>>> REPLACE

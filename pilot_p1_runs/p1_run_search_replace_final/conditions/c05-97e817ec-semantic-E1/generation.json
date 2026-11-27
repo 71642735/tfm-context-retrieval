@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c05-97e817ec-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:45:58.074059Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c05-97e817ec-semantic",
+  "prompt_sha256": "25e4faeedde0b19493d6d9ba80b1b88a196ec3786c557e50910a1e4d6eda614f",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 329,
+  "response_sha256": "c70a9b88f05f29533ed2c2ba8f9bf18395b1af7c55febc88dc8fd8ba4a2f9c0c",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:45:56.484666Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "matplotlib__matplotlib-24627",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 4546,
+    "output": 88,
+    "thinking": 0,
+    "total": 4634
+  }
+}

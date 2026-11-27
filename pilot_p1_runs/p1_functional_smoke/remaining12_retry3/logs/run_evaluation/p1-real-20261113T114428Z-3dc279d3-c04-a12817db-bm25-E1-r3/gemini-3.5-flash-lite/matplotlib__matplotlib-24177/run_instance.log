@@ -1,0 +1,129 @@
+2026-11-27 15:51:11,296 - INFO - Creating container for matplotlib__matplotlib-24177...
+2026-11-27 15:51:11,364 - INFO - Container for matplotlib__matplotlib-24177 created: 19e94b564800309a5a87f056d68a4c7d01b9413409d6019f9063bcd0a365143a
+2026-11-27 15:51:11,529 - INFO - Container for matplotlib__matplotlib-24177 started: 19e94b564800309a5a87f056d68a4c7d01b9413409d6019f9063bcd0a365143a
+2026-11-27 15:51:11,531 - INFO - Intermediate patch for matplotlib__matplotlib-24177 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24177\patch.diff, now applying to container...
+2026-11-27 15:51:12,044 - INFO - >>>>> Applied Patch:
+Checking patch lib/matplotlib/axes/_axes.py...
+Applied patch lib/matplotlib/axes/_axes.py cleanly.
+
+2026-11-27 15:51:14,684 - INFO - Git diff before:
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 2412f815cd..92975e1bcb 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6885,6 +6885,8 @@ such objects
+                     zorder=None if fill else mlines.Line2D.zorder))
+             for patch_list in patches:
+                 for patch in patch_list:
++                    if not fill:
++                        continue
+                     if orientation == 'vertical':
+                         patch.sticky_edges.y.append(0)
+                     elif orientation == 'horizontal':
+2026-11-27 15:51:14,685 - INFO - Eval script for matplotlib__matplotlib-24177 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24177\eval.sh; copying to container...
+2026-11-27 15:52:31,490 - INFO - Test runtime: 76.47 seconds
+2026-11-27 15:52:31,491 - INFO - Test output for matplotlib__matplotlib-24177 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24177\test_output.txt
+2026-11-27 15:52:31,499 - ERROR - Error in evaluating model for matplotlib__matplotlib-24177: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\swebench\harness\run_evaluation.py", line 385, in run_instance
+    container.exec_run(
+    ~~~~~~~~~~~~~~~~~~^
+        "git -c core.fileMode=false diff", workdir=CONTAINER_WORKDIR
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\models\containers.py", line 209, in exec_run
+    resp = self.client.api.exec_create(
+        self.id, cmd, stdout=stdout, stderr=stderr, stdin=stdin, tty=tty,
+        privileged=privileged, user=user, environment=environment,
+        workdir=workdir,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\exec_api.py", line 77, in exec_create
+    res = self._post_json(url, data=data)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 303, in _post_json
+    return self._post(url, data=json.dumps(data2), **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 44, in inner
+    return f(self, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 242, in _post
+    return self.post(url, **self._set_request_timeout(kwargs))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+Check (C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24177\run_instance.log) for more information.
+2026-11-27 15:52:31,499 - INFO - Stopping container sweb.eval.matplotlib__matplotlib-24177.p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3 through Docker SDK / Podman...
+2026-11-27 15:52:46,785 - INFO - Removing container sweb.eval.matplotlib__matplotlib-24177.p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3 through Docker SDK / Podman...

@@ -1,0 +1,49 @@
+{
+  "cond_id": "c09-e1c6ef43-semantic-E1",
+  "task_id": "keras-team__keras-18871",
+  "method": "semantic",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c09-e1c6ef43-semantic-E1-rp1",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "b4a4cf6c88576da4618f52b0c0593611c1b6db95249debc3d81ed6a5d8fc0596",
+    "patch_applied": true,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\poly4_launcher\\logs\\poly\\p1-real-20261113T114428Z-3dc279d3-c09-e1c6ef43-semantic-E1-rp1\\results\\keras-team__keras-18871_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c09-e1c6ef43-semantic-E1-rp1",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "b4a4cf6c88576da4618f52b0c0593611c1b6db95249debc3d81ed6a5d8fc0596",
+      "base_commit": "10252a9e7d68c6818423deee1c4c8549038e4171",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": true,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\poly4_launcher\\logs\\poly\\p1-real-20261113T114428Z-3dc279d3-c09-e1c6ef43-semantic-E1-rp1\\results\\keras-team__keras-18871_result.json"
+    }
+  },
+  "seconds": 33.4,
+  "ram_free_gb_after": 10.7,
+  "disk_free_gb_after": 7.13
+}

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "sympy/core/sympify.py",
+      "start_line": 471,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-b5e1818d-bm25-E1",
+  "detail": "",
+  "diff_sha256": "6a19c2d8af9572cf43ff5eb9ef5ff0f569e7a360eda42e1ffb3be6a0b7afe875",
+  "files": [
+    "sympy/core/sympify.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "2f8ed45331b4caab45fc2ac035d4aedd07c258f4a55f7717e2bdbb1dde6e2a4c",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

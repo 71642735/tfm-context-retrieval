@@ -1,0 +1,67 @@
+{
+  "cond_id": "c11-26723e00-bm25-E1",
+  "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "method": "bm25",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-bm25-E1-rc3",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "p1_pro_container_log",
+    "evaluator": "swebench:Pro",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "salida de `git apply -v` del entryscript oficial (log del contenedor)",
+    "patch_sha256": "a4254efb313bb333c5f9d366169cbbb182d897162ff6cbe02404fca294331f83",
+    "container_id": "617009e82b8d1530d0ad54642afbb7515c3f110f11ea7fcb16918d1a5bdbfe88",
+    "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\pro3_capture\\logs\\pro\\p1-real-20261113T114428Z-3dc279d3-c11-26723e00-bm25-E1-rc3\\container_log.txt",
+    "container_patch_sha256": "a4254efb313bb333c5f9d366169cbbb182d897162ff6cbe02404fca294331f83",
+    "container_patch_identical_to_original": true,
+    "apply_observation": "{'applied': True, 'reason': 'todas las secciones del parche constan como aplicadas y sin errores', 'sections_expected': 1, 'files_expected': {'lib/ansible/modules/network/icx/icx_linkagg.py': 1}, 'files_applied': {'lib/ansible/modules/network/icx/icx_linkagg.py': 1}, 'applied_lines': ['lib/ansible/modules/network/icx/icx_linkagg.py'], 'error_lines': []}"
+  },
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-bm25-E1-rc3",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "a4254efb313bb333c5f9d366169cbbb182d897162ff6cbe02404fca294331f83",
+      "base_commit": "20ec92728004bc94729ffc08cbc483b7496c0c1f",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "617009e82b8d1530d0ad54642afbb7515c3f110f11ea7fcb16918d1a5bdbfe88",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\pro3_capture\\logs\\pro\\p1-real-20261113T114428Z-3dc279d3-c11-26723e00-bm25-E1-rc3\\container_log.txt",
+      "container_patch_sha256": "a4254efb313bb333c5f9d366169cbbb182d897162ff6cbe02404fca294331f83",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 1,
+        "files_expected": {
+          "lib/ansible/modules/network/icx/icx_linkagg.py": 1
+        },
+        "files_applied": {
+          "lib/ansible/modules/network/icx/icx_linkagg.py": 1
+        },
+        "applied_lines": [
+          "lib/ansible/modules/network/icx/icx_linkagg.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "seconds": 22.4,
+  "ram_free_gb_after": 10.9,
+  "disk_free_gb_after": 7.16
+}

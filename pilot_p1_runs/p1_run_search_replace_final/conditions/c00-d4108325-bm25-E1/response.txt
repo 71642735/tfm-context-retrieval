@@ -1,0 +1,17 @@
+FILE: sklearn/pipeline.py
+<<<<<<< SEARCH
+    def __getitem__(self, ind):
+=======
+    def __len__(self):
+        return len(self.steps)
+
+    def __getitem__(self, ind):
+>>>>>>> REPLACE
+FILE: sklearn/tests/test_pipeline.py
+<<<<<<< SEARCH
+    assert pipe[-1] == clf
+=======
+    assert len(pipe) == 2
+    assert pipe[:len(pipe)] == pipe
+    assert pipe[-1] == clf
+>>>>>>> REPLACE

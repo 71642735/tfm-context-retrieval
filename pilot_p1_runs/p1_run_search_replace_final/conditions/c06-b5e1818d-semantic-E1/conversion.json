@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `kern` is referenced before assignmen'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c06-b5e1818d-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `kern` is referenced before assignmen'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "f38239ca3f2c19231c4250439ed8252ce3f1a2477de4f4b99a31a7e39611d7c8",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

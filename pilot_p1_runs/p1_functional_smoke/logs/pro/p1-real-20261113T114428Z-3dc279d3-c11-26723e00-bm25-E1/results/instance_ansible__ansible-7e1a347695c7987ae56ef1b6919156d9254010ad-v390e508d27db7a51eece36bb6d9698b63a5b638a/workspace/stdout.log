@@ -1,0 +1,103 @@
+Running selected tests: test/units/modules/network/icx/test_icx_linkagg.py
+Running test file: test/units/modules/network/icx/test_icx_linkagg.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.13, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+plugins: mock-3.14.1, anyio-4.10.0, rerunfailures-15.1, xdist-3.8.0
+collecting ... collected 5 items
+
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_create_new_LAG RERUN [ 20%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_create_new_LAG RERUN [ 20%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_create_new_LAG RERUN [ 20%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_create_new_LAG FAILED [ 20%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG RERUN [ 40%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG RERUN [ 40%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG RERUN [ 40%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG FAILED [ 40%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG_compare RERUN [ 60%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG_compare RERUN [ 60%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG_compare RERUN [ 60%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG_compare FAILED [ 60%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_purge_LAG RERUN [ 80%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_purge_LAG RERUN [ 80%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_purge_LAG RERUN [ 80%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_purge_LAG FAILED [ 80%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_remove_LAG RERUN [100%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_remove_LAG RERUN [100%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_remove_LAG RERUN [100%]
+test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_remove_LAG FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ TestICXLinkaggModule.test_icx_linkage_create_new_LAG _____________
+test/units/modules/network/icx/test_icx_linkagg.py:19: in setUp
+    self.get_config = self.mock_get_config.start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+_______________ TestICXLinkaggModule.test_icx_linkage_modify_LAG _______________
+test/units/modules/network/icx/test_icx_linkagg.py:19: in setUp
+    self.get_config = self.mock_get_config.start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+___________ TestICXLinkaggModule.test_icx_linkage_modify_LAG_compare ___________
+test/units/modules/network/icx/test_icx_linkagg.py:19: in setUp
+    self.get_config = self.mock_get_config.start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+_______________ TestICXLinkaggModule.test_icx_linkage_purge_LAG ________________
+test/units/modules/network/icx/test_icx_linkagg.py:19: in setUp
+    self.get_config = self.mock_get_config.start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+_______________ TestICXLinkaggModule.test_icx_linkage_remove_LAG _______________
+test/units/modules/network/icx/test_icx_linkagg.py:19: in setUp
+    self.get_config = self.mock_get_config.start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1594: in start
+    result = self.__enter__()
+             ^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+=========================== short test summary info ============================
+FAILED test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_create_new_LAG - AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+FAILED test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG - AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+FAILED test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_modify_LAG_compare - AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+FAILED test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_purge_LAG - AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+FAILED test/units/modules/network/icx/test_icx_linkagg.py::TestICXLinkaggModule::test_icx_linkage_remove_LAG - AttributeError: <module 'ansible.modules.network.icx.icx_linkagg' from '/app/lib/ansible/modules/network/icx/icx_linkagg.py'> does not have the attribute 'get_config'
+========================= 5 failed, 15 rerun in 0.76s ==========================

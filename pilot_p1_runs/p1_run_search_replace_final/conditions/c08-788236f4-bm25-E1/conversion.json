@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where certain CDN URLs (`dplus-it-cloudfron'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c08-788236f4-bm25-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where certain CDN URLs (`dplus-it-cloudfron'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "7490e406c50613e098a7daee671c6395d11f30811e75355fbb9cb20bfb5aa286",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

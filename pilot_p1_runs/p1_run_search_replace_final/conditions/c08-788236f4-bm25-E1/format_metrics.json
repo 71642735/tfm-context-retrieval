@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c08-788236f4-bm25-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where certain CDN URLs (`dplus-it-cloudfron'",
+    "parseable": false
+  },
+  "response_sha256": "7490e406c50613e098a7daee671c6395d11f30811e75355fbb9cb20bfb5aa286",
+  "synthetic": false,
+  "wraps_response": false
+}

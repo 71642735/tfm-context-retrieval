@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c00-d4108325-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:44:31.498595Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c00-d4108325-bm25",
+  "prompt_sha256": "e15530713c4f4d4eb81743993e9c0de124c854e7355be1737bed267c960154de",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 375,
+  "response_sha256": "90f3b1a2f57942930f596193d5985ed10656edaed138ad2f2a060ef42eba9629",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:44:28.133454Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "scikit-learn__scikit-learn-13439",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 7975,
+    "output": 115,
+    "thinking": 0,
+    "total": 8090
+  }
+}

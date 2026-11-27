@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (xarray/core/dataset.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "xarray/core/dataset.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c02-3d39b033-hybrid-E1",
+  "detail": "bloque 0 (xarray/core/dataset.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "1987040e42b516a3965bd0ccbbaea59393e63e6ee3900fde0ec2f3f612966752",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

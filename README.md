@@ -30,3 +30,13 @@ Python repositories are divided into code chunks using an AST-based approach, pr
 Each chunk retains metadata such as its file path, symbol, source code, and line boundaries.
 
 ### Hybrid
+
+## Statistical Analysis
+
+An exploratory paired analysis of the per-task F1 scores (BM25 vs UniXcoder vs RRF, 18 comparisons with Holm correction, paired bootstrap 95 % CIs) is computed from the frozen results, without re-running any retrieval:
+
+```powershell
+python -m src.evaluation.statistical_analysis
+```
+
+Outputs: `results/tables/retrieval-paired-tests.csv` and `retrieval-paired-tests-meta.json`. Methodology, results and limitations are documented in `docs/experiment-log.md`.

@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To address the issue where `GenerationConfig` validation err'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c07-db53948c-bm25-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To address the issue where `GenerationConfig` validation err'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "73cba7061eb43dd80e810a3025b9a43bccc3f21553eef98cf3abf69ae3082a37",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

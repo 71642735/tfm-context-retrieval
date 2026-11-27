@@ -1,0 +1,35 @@
+2026-11-27 19:31:05,092 - INFO - Creating container for matplotlib__matplotlib-24627...
+2026-11-27 19:31:05,165 - INFO - Container for matplotlib__matplotlib-24627 created: 158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9
+2026-11-27 19:31:05,630 - ERROR - Error in evaluating model for matplotlib__matplotlib-24627: 500 Server Error for http+docker://localnpipe/v1.44/containers/158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9/start: Internal Server Error ("mounting storage for container 158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9: can't stat (or find?) lower layer "/home/user/.local/share/containers/storage/overlay/diff": stat /home/user/.local/share/containers/storage/overlay/diff: no such file or directory")
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http+docker://localnpipe/v1.44/containers/158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9/start
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\swebench\harness\run_evaluation.py", line 285, in run_instance
+    container.start()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\models\containers.py", line 421, in start
+    return self.client.api.start(self.id, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\container.py", line 1136, in start
+    self._raise_for_status(res)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 500 Server Error for http+docker://localnpipe/v1.44/containers/158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9/start: Internal Server Error ("mounting storage for container 158e4051be242b3ab454357fc5916e32c386441e1542c5990c8cd921048accb9: can't stat (or find?) lower layer "/home/user/.local/share/containers/storage/overlay/diff": stat /home/user/.local/share/containers/storage/overlay/diff: no such file or directory")
+
+Check (C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining5_retry5\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r5\gemini-3.5-flash-lite\matplotlib__matplotlib-24627\run_instance.log) for more information.
+2026-11-27 19:31:05,630 - INFO - Stopping container sweb.eval.matplotlib__matplotlib-24627.p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r5 through Docker SDK / Podman...
+2026-11-27 19:31:05,643 - INFO - Removing container sweb.eval.matplotlib__matplotlib-24627.p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r5 through Docker SDK / Podman...

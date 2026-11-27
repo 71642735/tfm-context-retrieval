@@ -1,0 +1,39 @@
+{
+  "cond_id": "c01-637f2a94-hybrid-E1",
+  "task_id": "pytest-dev__pytest-5809",
+  "method": "hybrid",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c01-637f2a94-hybrid-E1",
+  "outcome_reported": "resolved",
+  "classified": "resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swebench_harness_report",
+    "evaluator": "swebench:Verified",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "report.patch_successfully_applied",
+    "patch_sha256": "e77c9d6175ce8d60069170b4da67354a1d56ea9c3cd083c2b04343ebda97143a"
+  },
+  "evidence": {
+    "source": "Verified",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c01-637f2a94-hybrid-E1",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "e77c9d6175ce8d60069170b4da67354a1d56ea9c3cd083c2b04343ebda97143a",
+      "base_commit": "8aba863a634f40560e25055d179220f0eefabe9a",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "seconds": 162.4
+}

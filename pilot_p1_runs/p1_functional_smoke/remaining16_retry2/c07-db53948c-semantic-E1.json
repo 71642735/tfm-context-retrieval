@@ -1,0 +1,8 @@
+{
+  "cond_id": "c07-db53948c-semantic-E1",
+  "task_id": "huggingface__transformers-29675",
+  "method": "semantic",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c07-db53948c-semantic-E1-r2",
+  "infrastructure_error": "Poly: runner con codigo de salida 1",
+  "seconds": 7.8
+}

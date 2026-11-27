@@ -1,0 +1,10 @@
+FILE: src/_pytest/capture.py
+<<<<<<< SEARCH
+    @property
+    def mode(self):
+        return self.buffer.mode
+=======
+    @property
+    def mode(self):
+        return self.buffer.mode.replace("b", "")
+>>>>>>> REPLACE

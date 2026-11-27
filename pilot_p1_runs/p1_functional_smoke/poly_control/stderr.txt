@@ -1,0 +1,7 @@
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\tree_sitter\__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+[32m2026-11-27 23:05:51.022[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_predictions[0m:[36m333[0m - [1mRemaining samples to evaluate: 1[0m
+[32m2026-11-27 23:05:51.022[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_predictions[0m:[36m336[0m - [1mBuilding base images...[0m
+[32m2026-11-27 23:05:51.102[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_instance[0m:[36m128[0m - [1mUsing existing local image: polybench_python_keras-team__keras-18871[0m
+[32m2026-11-27 23:05:51.966[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_instance[0m:[36m235[0m - [1mdocker running for keras-team__keras-18871[0m
+[32m2026-11-27 23:06:10.751[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.scoring[0m:[36maggregate_logs[0m:[36m256[0m - [1mWriting aggregated results to result.json[0m

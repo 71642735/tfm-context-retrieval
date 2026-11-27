@@ -1,0 +1,6 @@
+Logs escritos por el evaluador oficial de PolyBench en el directorio de trabajo (raiz del proyecto: `run_logs_python/`) durante las
+reevaluaciones del piloto del 2026-11-27 (poly_control/ 23:05 y poly4_launcher/ 23:10-23:12). Movidos aqui sin modificar su contenido
+(se conservan las fechas de modificacion); si el evaluador vuelve a ejecutarse, recreara `run_logs_python/` en la raiz.
+Cada fichero es el log de la ULTIMA ejecucion de esa instancia: keras-team__keras-18871 (poly4_launcher c09 semantic, la ultima de las
+tres condiciones de keras; el control positivo y las otras dos se sobrescribieron) y huggingface__transformers-29675 (c07 semantic).
+Los informes oficiales y las salidas de cada intento estan en poly_control/ y poly4_launcher/.

@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (lib/matplotlib/axes/_base.py): 2 coincidencias exactas (lineas 668, 1311)",
+      "status": "ambiguous_match"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "lib/matplotlib/axes/_base.py",
+      "start_line": 0,
+      "status": "ambiguous_match"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c05-97e817ec-hybrid-E1",
+  "detail": "bloque 0 (lib/matplotlib/axes/_base.py): 2 coincidencias exactas (lineas 668, 1311)",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "997eec5ab08d06ce5e78b3b37572e44052ff4fd46186dd54a0a4264f95e458ce",
+  "stage": "conversion",
+  "status": "ambiguous_match",
+  "synthetic": false
+}

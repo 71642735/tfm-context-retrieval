@@ -1,0 +1,63 @@
+"""Evaluacion funcional de las 16 condiciones restantes (19 aplicables - 3 ya evaluadas). Uso (raiz, entorno original):
+    $env:PYTHONUTF8='1'; python pilot_p1_runs/p1_functional_smoke/run_remaining16.py
+Mismos diff.patch; salidas en remaining16/ (las de las 3 primeras condiciones no se tocan). Un error de infraestructura se registra y se continua.
+Se puede relanzar: salta las condiciones que ya tienen su .json."""
+import json, os, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+from p1_official_adapter import OfficialAdapter
+from pilot_p1 import functional as F
+from pilot_p1.orchestrator import default_task_info
+
+OUT = ROOT / "pilot_p1_runs" / "p1_functional_smoke" / "remaining16_retry2"
+OUT.mkdir(exist_ok=True)
+RUN = ROOT / "pilot_p1_runs" / "p1_run_search_replace_final"
+DONE = {"c01-637f2a94-hybrid-E1", "c01-637f2a94-semantic-E1", "c01-637f2a94-bm25-E1", "c09-e1c6ef43-bm25-E1", "c11-26723e00-bm25-E1"}
+run_id = json.loads((RUN / "RUN_MANIFEST.json").read_text(encoding="utf-8"))["run_id"]
+conds = []
+for d in sorted((RUN / "conditions").iterdir()):
+    a = json.loads((d / "applicability.json").read_bytes())
+    if a.get("status") == "applicable" and d.name not in DONE:
+        conds.append(d.name)
+print("PYTHONUTF8 =", os.environ.get("PYTHONUTF8"), "| utf8_mode =", sys.flags.utf8_mode, "| condiciones:", len(conds), flush=True)
+current = {}
+
+
+def capturing_run(cmd, **kw):
+    p = subprocess.run(cmd, **kw)
+    (OUT / f"runner_{current['cond']}.txt").write_text(
+        f"cmd: {cmd}\nreturncode: {p.returncode}\n--- stdout ---\n{p.stdout}\n--- stderr ---\n{p.stderr}\n", encoding="utf-8")
+    return p
+
+
+adapter = OfficialAdapter(OUT / "logs", subprocess_run=capturing_run)
+for cond in conds:
+    if (OUT / f"{cond}.json").exists():
+        continue
+    current["cond"] = cond
+    d = RUN / "conditions" / cond
+    app = json.loads((d / "applicability.json").read_bytes())
+    gen = json.loads((d / "generation.json").read_bytes())
+    task = gen["task_id"]
+    info = default_task_info(task)
+    req = F.EvalRequest(cond, cond.rsplit("-", 2)[0], task, gen["method"], gen["arm"], str(d / app["input_artifact"]),
+                        app["patch_sha256"], f"{run_id}-{cond}-r2", info.get("repo"), info.get("base_commit"))
+    rec = {"cond_id": cond, "task_id": task, "method": gen["method"], "run_label": req.run_label}
+    t0 = time.time()
+    try:
+        resp = adapter.evaluate(req)
+        cls = F.classify_response(resp, req.patch_sha256)
+        rec.update(outcome_reported=resp.outcome, classified=cls.outcome, apply_status=cls.apply_status,
+                   evidence_sufficient=cls.evidence_sufficient, reasons=cls.reasons, notes=cls.notes,
+                   apply_evidence=F.sanitize_apply_evidence(resp.apply_evidence), evidence=resp.evidence)
+    except F.EvaluatorInfraError as exc:
+        rec.update(infrastructure_error=str(exc))
+    except Exception as exc:
+        rec.update(unexpected_error=f"{type(exc).__name__}: {exc}")
+    rec["seconds"] = round(time.time() - t0, 1)
+    (OUT / f"{cond}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    print(cond, {k: rec.get(k) for k in ("outcome_reported", "classified", "apply_status", "infrastructure_error", "unexpected_error", "seconds")}, flush=True)
+print("FIN", flush=True)

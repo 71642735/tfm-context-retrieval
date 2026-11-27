@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (yt_dlp/extractor/dailymotion.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "yt_dlp/extractor/dailymotion.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c08-788236f4-hybrid-E1",
+  "detail": "bloque 0 (yt_dlp/extractor/dailymotion.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "2d07a85494029ea716ba67363ba18d0bf01351ae4de8bde9a2d12e8663b78f35",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

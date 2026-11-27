@@ -1,0 +1,48 @@
++ pytest -v --tb=short --show-capture=no --json-report /testbed/tests/trainer/test_trainer_seq2seq.py
+============================= test session starts ==============================
+platform linux -- Python 3.10.18, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python3.10
+cachedir: .pytest_cache
+metadata: {'Python': '3.10.18', 'Platform': 'Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.41', 'Packages': {'pytest': '7.4.4', 'pluggy': '1.6.0'}, 'Plugins': {'json-report': '1.5.0', 'metadata': '3.1.1', 'xdist': '3.8.0', 'timeout': '2.4.0'}}
+rootdir: /testbed
+configfile: pyproject.toml
+plugins: json-report-1.5.0, metadata-3.1.1, xdist-3.8.0, timeout-2.4.0
+collecting ... collected 3 items
+
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early FAILED [ 33%]
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_finetune_bert2bert SKIPPED [ 66%]
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_return_sequences SKIPPED [100%]
+
+=================================== FAILURES ===================================
+__________ Seq2seqTrainerTester.test_bad_generation_config_fail_early __________
+tests/trainer/test_trainer_seq2seq.py:194: in test_bad_generation_config_fail_early
+    with self.assertRaises(ValueError) as exc:
+E   AssertionError: ValueError not raised
+=============================== warnings summary ===============================
+../usr/local/lib/python3.10/site-packages/_pytest/config/__init__.py:1373
+  /usr/local/lib/python3.10/site-packages/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: doctest_glob
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early
+  /usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:945: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+    warnings.warn(
+
+tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early
+  /testbed/src/transformers/generation/configuration_utils.py:497: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`. This was detected when initializing the generation config instance, which means the corresponding file may hold incorrect parameterization and should be fixed.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------------- JSON report ----------------------------------
+report saved to: .report.json
+=========================== short test summary info ============================
+FAILED tests/trainer/test_trainer_seq2seq.py::Seq2seqTrainerTester::test_bad_generation_config_fail_early
+=================== 1 failed, 2 skipped, 5 warnings in 2.43s ===================
+
+Container exited with status code: 1
+Container exited with status code: 1

@@ -1,0 +1,18 @@
+[disco_libre_gb_inicio] 7.1
+[imagen_local] True
+[workdir_de_la_imagen] /testbed
+[contenedor_temporal] {'name': 'p1probe_1795816824', 'id': '1a590325fe14'}
+[put_archive] {'path': '/testbed', 'bytes': 10240, 'resultado': True}
+[EXCEPCION_sonda] PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\<usuario>\\AppData\\Local\\Temp\\tmpxker6by0temp_1795816824789_12544_patch_test.diff'
+[traceback] Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\poly_probe\probe.py", line 79, in <module>
+    ok = dm.copy_file_to_container(test_patch, "patch_test.diff", workdir)             # codigo real del evaluador (escritura en modo texto)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\docker_utils.py", line 217, in copy_file_to_container
+    Path(tmp_file.name).unlink(missing_ok=True)
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1147, in unlink
+    os.unlink(self)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\<usuario>\\AppData\\Local\\Temp\\tmpxker6by0temp_1795816824789_12544_patch_test.diff'
+
+[contenedor_temporal_eliminado] p1probe_1795816824
+[disco_libre_gb_fin] 7.1

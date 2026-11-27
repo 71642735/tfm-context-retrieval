@@ -1,0 +1,42 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "src/_pytest/pastebin.py",
+      "start_line": 80,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "testing/test_pastebin.py",
+      "start_line": 129,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c01-637f2a94-bm25-E1",
+  "detail": "",
+  "diff_sha256": "e77c9d6175ce8d60069170b4da67354a1d56ea9c3cd083c2b04343ebda97143a",
+  "files": [
+    "src/_pytest/pastebin.py",
+    "testing/test_pastebin.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "f7b98f1e6d0dcaa5cbc70f8f6bc971eacd5d635ca3f9e9c4eb68428583bc7374",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

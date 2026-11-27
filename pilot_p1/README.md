@@ -1,5 +1,7 @@
-# pilot_p1 — Preparación técnica del piloto P1 (fases 1, 2, 3A y 3B.1)
+# pilot_p1 — Piloto P1 SEARCH/REPLACE: preparación técnica y evaluación funcional (fases 1, 2, 3A, 3B.1 y 3B.2; cerrado experimentalmente el 2026-11-27)
 
+> **[Estado actual, 2026-11-27: el piloto está cerrado experimentalmente con la muestra original de 12 tareas y 36 generaciones; ver §10. El texto de este recuadro describe las fases 1–3B.1 tal como se redactaron y queda como histórico.]**
+>
 > **Ni la fase 1, ni la 2, ni la 3A, ni la 3B.1 son una ejecución experimental de P1.** No hay generaciones reales con el LLM ni
 > llamadas a la API. Las fases 3A y 3B.1 **sí han ejercitado** el filtro G y la evaluación funcional, pero solo con datos sintéticos y
 > evaluadores falsos (y, en solo lectura, con prompts y repositorios reales): **no se han ejecutado sobre generaciones reales del LLM ni
@@ -630,18 +632,49 @@ parches conocidos (fases 1 y 2). Las pruebas escriben únicamente en directorios
   La lista de mensajes es una heurística acotada (`PATCH_REJECTION_MARKERS`).
 - **Sin cliente real ni evaluador oficial:** todo el flujo se ha probado con clientes y evaluadores falsos.
 
-## 10. Estado por categorías y trabajo pendiente para 3B.2
+## 10. Estado por categorías, evaluación funcional (3B.2) y cierre
 
 - **Implementado y verificado (con datos sintéticos, y en solo lectura sobre repositorios y prompts reales):** G, sus estados y
   reintentos; las etapas `apply_gate`/`evaluate_functional`; los registros, la verificación y la reanudación; la protección frente a
   mezclas sintético/real; el simulacro de 72 condiciones con respuestas sintéticas y evaluador falso.
-- **Preparado, sin validar sobre tareas reales:** la interfaz de evaluación funcional y la regla de pausa del 25 %; el uso de G sobre
+- **[Histórico al cierre de 3B.1; ejercitado después con generaciones reales y el evaluador oficial, ver abajo]** Preparado, sin validar sobre tareas reales: la interfaz de evaluación funcional y la regla de pausa del 25 %; el uso de G sobre
   salidas reales del modelo; `decision_report()` sobre datos reales.
-- **Pendiente (3B.2):** (1) adaptador del evaluador oficial en un entorno aislado: copia de trabajo propia (no `repos/`), sin `fetch`/
+- **[Histórico al cierre de 3B.1; estado actualizado en el punto siguiente]** Pendiente (3B.2): (1) adaptador del evaluador oficial en un entorno aislado: copia de trabajo propia (no `repos/`), sin `fetch`/
   `checkout` sobre los originales, `run_id` único de P1, salida en `pilot_p1_runs/` (no `logs/`), sin parches globales, red/imágenes
   controladas y registro de versiones; (2) cliente real de la API y su política de errores; (3) revisar si G debe usar un árbol
   completo y el efecto del `strip()` original sobre `O1n`; (4) verificación en Linux/Docker; (5) aprobación y congelación del protocolo;
-  (6) disponibilidad de modelo, API e imágenes. Nada de esto se ha hecho.
+  (6) disponibilidad de modelo, API e imágenes. Nada de esto se había hecho.
+- **Estado de esos puntos (2026-11-27):** (1) adaptador del evaluador oficial: hecho (`p1_official_adapter.py`, aislado, `run_label` `p1-…`, salida en `pilot_p1_runs/`); (2) cliente real de la API: usado en la ejecución exploratoria del 13/11 (36 generaciones); (3) revisión de G con árbol completo y del `strip()` de `O1n`: no realizada en esta fase; (4) verificación en Linux/Docker: no realizada (las evaluaciones se ejecutaron en Windows con Podman; TI-007 y TI-008 documentan las adaptaciones necesarias); (5) protocolo ampliado de 72 generaciones (D-005): no se ejecuta, el piloto se cierra con la muestra original; (6) imágenes locales de Podman disponibles.
+
+**Estado de la evaluación funcional (3B.2) y cierre experimental (2026-11-27).** 36 generaciones; 19 aplicables localmente (filtro G) y 17 no aplicables.
+Las **19 aplicables tienen informe oficial** (adaptador + `PYTHONUTF8=1`): **7 `resolved` con aplicación acreditada** (Verified), **4 aplicadas y `not_resolved`**
+(Verified) más **4 aplicadas y `not_resolved` en Pro** (aplicación acreditada con el log del contenedor, TI-006), **4 aplicadas y `not_resolved` en PolyBench** (aplicación acreditada con el lanzador de compatibilidad, TI-007), es decir, **12 aplicadas y no resueltas**, y
+**0 no concluyentes respecto a la aplicación**. Pruebas: **24 del adaptador y 7 del lanzador superadas**.
+Experimento principal intacto (instantáneas de `logs/`, `results/`, `src/`, evaluadores y `repos/`: 0 diferencias). Resultados, comandos y tiempos:
+`pilot_p1_runs/p1_functional_smoke/` (una carpeta por intento; los fallos de infraestructura se conservan, TI-008), `docs/experiment-log.md` y `docs/commands.md`.
+Fecha límite del trabajo experimental: **1 de diciembre de 2026**; entrega: **7 de diciembre de 2026**.
+**Cierre experimental:** muestra original de 12 tareas y 36 generaciones; no se añaden generaciones ni evaluaciones; pendiente solo la revisión de resultados y su incorporación a la memoria (detalle y propuesta de conservación de la evidencia en `docs/experiment-log.md`, «Cierre experimental del piloto»).
+
+**3B.2 — adaptador del evaluador oficial (implementado y ejecutado sobre las 19 condiciones aplicables).** `p1_official_adapter.py` (raíz, fuera de
+`pilot_p1/`; este paquete no lo importa) implementa `FunctionalEvaluator` y `check_evaluator_allowed` lo habilita solo con
+`is_official_adapter` y en ejecuciones no sintéticas (el módulo `src.*` y los evaluadores falsos siguen rechazados en ejecuciones reales).
+- *Runners reutilizados sin modificar:* Verified, `swe_run` + `run_with_windows_podman_compatibility` de `src/downstream/evaluation.py`;
+  Poly y Pro, `polybench_runner.py` / `probench_runner.py` por subproceso con `--work-dir` propio. No se llama a `prepare_repository`,
+  `evaluate_patch` ni `check_patch_applies` (sin `fetch`/`checkout` sobre `repos/`).
+- *Identificadores y logs:* el único `run_id` es `run_label` (`p1-…`, se exige el prefijo). Todo va a `logs_dir` (parámetro; se sugiere
+  `<run_dir>/functional_logs`); para Verified se redirige `swe_run.RUN_EVALUATION_LOG_DIR` durante la llamada y se restaura después.
+- *Evidencia de aplicación (corregida):* `git apply --check` local (`gate_check`) es solo una **precomprobación de aplicabilidad**: se guarda en
+  `functional_evidence.json` (`local_apply_check`, `source=p1_local_git_apply`, `official_apply_observed=False`) y **no** acredita aplicación
+  efectiva: `assess_apply_evidence` la rechaza (`LOCAL_PRECHECK_SOURCE`). Un rechazo local no sustituye al evaluador: la ejecución oficial se
+  hace siempre, y `evaluator_apply_failed` solo puede venir del evaluador oficial. La única evidencia oficial es el campo
+  `patch_successfully_applied` del informe SWE-bench (Verified; `operation=evaluator_report_field`). En Poly, `patch_applied` + `generation` del informe oficial (`False` con `generation=True` = rechazo efectivo; con `generation=False` = desconocido; se comprueba que el informe es de esa condición). Se ejecuta con `p1_polybench_launcher.py` (corrige en proceso el borrado del temporal de `copy_file_to_container` en Windows, TI-007). Pro no lo expone: sin captura queda `apply_status=unknown` →
+  `apply_undetermined` (resultado comunicado en `outcome_reported`); con `container_log_runner` (opt-in) el adaptador lee el log del contenedor (`git apply -v`) y deriva un booleano (`p1_pro_container_log`, no emitido por el evaluador; criterio conservador). Ver TI-006 (`docs/technical-issues.md`).
+  Se comprueba además que el `sha256` del parche en disco coincide.
+- *Fallos de infraestructura* (docker, red, datos, tiempo, runner sin marcador, fuente desconocida) → `EvaluatorInfraError` (reintento →
+  `not_evaluable`). La fuente (Verified/Poly/Pro) sale de `data/task_selection.json`.
+- *Limitaciones conocidas:* `run_with_windows_podman_compatibility` parchea `Path.write_text` mientras dura la llamada (reutilizada tal cual);
+  `load_swebench_dataset`, `podman pull` y las imágenes de Pro usan red/caché y no se han comprobado; Pro usa `.venv/Scripts/python.exe`
+  y Poly `.venv-polybench`. Pruebas: `tests/test_p1_official_adapter.py` (24, con mocks) y `tests/test_p1_polybench_launcher.py` (7).
 
 ## 11. Construcción de los datos sintéticos (fases 3A y 3B.1) y su alcance
 

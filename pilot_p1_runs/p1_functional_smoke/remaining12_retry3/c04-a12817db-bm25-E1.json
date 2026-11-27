@@ -1,0 +1,40 @@
+{
+  "cond_id": "c04-a12817db-bm25-E1",
+  "task_id": "matplotlib__matplotlib-24177",
+  "method": "bm25",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swebench_harness_report",
+    "evaluator": "swebench:Verified",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "report.patch_successfully_applied",
+    "patch_sha256": "39e1d286fb1ac7d9544fd741a3bb60beef10e618d7e8cee4f20568fd21368b7a"
+  },
+  "evidence": {
+    "source": "Verified",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c04-a12817db-bm25-E1-r3",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "39e1d286fb1ac7d9544fd741a3bb60beef10e618d7e8cee4f20568fd21368b7a",
+      "base_commit": "493d608e39d32a67173c23a7bbc47d6bfedcef61",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "seconds": 102.2,
+  "ram_free_gb_after": 9.4
+}

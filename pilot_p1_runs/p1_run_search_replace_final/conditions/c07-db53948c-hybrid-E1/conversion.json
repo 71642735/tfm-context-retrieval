@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `GenerationConfig` raises a `ValueErr'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c07-db53948c-hybrid-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `GenerationConfig` raises a `ValueErr'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "f1e0c0e042e83fe38f82b5dbd420ab8f348d4ffc3934697636ec307563b52616",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

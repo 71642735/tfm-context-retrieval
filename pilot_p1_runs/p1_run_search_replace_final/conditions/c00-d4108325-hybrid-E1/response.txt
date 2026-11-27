@@ -1,0 +1,9 @@
+FILE: sklearn/pipeline.py
+<<<<<<< SEARCH
+    def __getitem__(self, ind):
+=======
+    def __len__(self):
+        return len(self.steps)
+
+    def __getitem__(self, ind):
+>>>>>>> REPLACE

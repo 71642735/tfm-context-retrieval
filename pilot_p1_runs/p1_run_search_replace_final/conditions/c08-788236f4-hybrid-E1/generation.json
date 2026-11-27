@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c08-788236f4-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:46:27.013227Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c08-788236f4-hybrid",
+  "prompt_sha256": "1fe3dea6ef35d3477c1365fc95580485b4a0953ed7800164c3cdad0a8c59d353",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 221,
+  "response_sha256": "2d07a85494029ea716ba67363ba18d0bf01351ae4de8bde9a2d12e8663b78f35",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:46:25.448931Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "yt-dlp__yt-dlp-4841",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 18549,
+    "output": 70,
+    "thinking": 0,
+    "total": 18619
+  }
+}

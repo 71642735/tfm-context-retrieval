@@ -1,0 +1,8 @@
+{
+  "cond_id": "c04-a12817db-hybrid-E1",
+  "task_id": "matplotlib__matplotlib-24177",
+  "method": "hybrid",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c04-a12817db-hybrid-E1",
+  "infrastructure_error": "Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest",
+  "seconds": 3.1
+}

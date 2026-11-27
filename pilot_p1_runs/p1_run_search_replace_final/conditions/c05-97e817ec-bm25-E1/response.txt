@@ -1,0 +1,15 @@
+FILE: lib/matplotlib/axes/_base.py
+<<<<<<< SEARCH
+    def cla(self):
+        """Clear the axes."""
+        # Note: cla is called by __init__; please keep this in mind when
+        # setting attributes in __init__
+=======
+    def cla(self):
+        """Clear the axes."""
+        for artist in [*self._children, self.patch]:
+            artist.axes = None
+            artist.figure = None
+        # Note: cla is called by __init__; please keep this in mind when
+        # setting attributes in __init__
+>>>>>>> REPLACE

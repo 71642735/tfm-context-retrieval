@@ -7,5 +7,8 @@ __pycache__/
 external/
 # salidas de nuevas ejecuciones de los scripts de diagnostico
 diagnostics/downstream-patches/output/
-# ejecuciones de P1 (reales o simuladas): nunca deben entrar en el repositorio
-pilot_p1_runs/
+# ejecuciones de P1 (reales o simuladas): no se versionan, salvo la muestra original final y su evaluacion funcional
+# (copia anonimizada; ver pilot_p1_runs/p1_functional_smoke/ANONIMIZACION.md). Las demas carpetas siguen ignoradas.
+pilot_p1_runs/*
+!pilot_p1_runs/p1_run_search_replace_final/
+!pilot_p1_runs/p1_functional_smoke/

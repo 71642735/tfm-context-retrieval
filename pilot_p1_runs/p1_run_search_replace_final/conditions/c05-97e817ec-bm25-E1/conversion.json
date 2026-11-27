@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (lib/matplotlib/axes/_base.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "lib/matplotlib/axes/_base.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c05-97e817ec-bm25-E1",
+  "detail": "bloque 0 (lib/matplotlib/axes/_base.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "c61c7147aa010fca37ee769073ebf6c0c9d988736950d7e46aa112c442d44a04",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

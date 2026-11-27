@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-b5e1818d-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:46:03.434305Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c06-b5e1818d-bm25",
+  "prompt_sha256": "d57a05e309ed8943db7d09eb7cc3563bdfb5bea864c69a38fd6ea594ea2a9ee3",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 3232,
+  "response_sha256": "2f8ed45331b4caab45fc2ac035d4aedd07c258f4a55f7717e2bdbb1dde6e2a4c",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:46:00.259324Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "sympy__sympy-19637",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 3238,
+    "output": 933,
+    "thinking": 0,
+    "total": 4171
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "description": "Análisis exploratorio pareado del F1 de recuperación. No prerregistrado: se consultaron p-valores exploratorios antes de fijar el diseño.",
+  "input_file": "results/final_retrieval_results.csv",
+  "input_sha256": "e2a7fa0d32c3a87e16dffd4e1df50c687b6f643ac001ec3b68c8c55272483e17",
+  "metric": "f1",
+  "difference": "F1(method_a) - F1(method_b), por tarea",
+  "comparisons": 18,
+  "pairs": [
+    [
+      "BM25",
+      "UniXcoder"
+    ],
+    [
+      "BM25",
+      "RRF"
+    ],
+    [
+      "RRF",
+      "UniXcoder"
+    ]
+  ],
+  "seed": 42,
+  "n_bootstrap": 10000,
+  "bootstrap": "remuestreo pareado de tareas con reemplazo; IC percentil 2,5-97,5 %; mismos índices en los 18 contrastes",
+  "alpha": 0.05,
+  "wilcoxon": {
+    "alternative": "two-sided",
+    "zero_method": "wilcox",
+    "method": "auto",
+    "note": "diferencias redondeadas a 12 decimales; con ceros o empates se usa la aproximación normal (columna wilcoxon_method)"
+  },
+  "multiple_comparisons": "Holm sobre la familia completa de 18 contrastes",
+  "limitations": [
+    "Las 50 tareas proceden de 20 repositorios (hasta 3 por repositorio): la independencia entre tareas es aproximada y no se modela la agrupación.",
+    "Análisis exploratorio, no prerregistrado; los IC no están ajustados por multiplicidad.",
+    "La inferencia se limita a esta muestra de 50 tareas; no es representativa de ContextBench.",
+    "Un resultado no significativo no demuestra equivalencia entre estrategias."
+  ],
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  }
+}

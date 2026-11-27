@@ -1,0 +1,8 @@
+{
+  "cond_id": "c02-3d39b033-semantic-E1",
+  "task_id": "pydata__xarray-6992",
+  "method": "semantic",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c02-3d39b033-semantic-E1",
+  "infrastructure_error": "Verified: ModuleNotFoundError: No module named 'docker'",
+  "seconds": 1.2
+}

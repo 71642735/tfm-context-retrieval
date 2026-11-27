@@ -1,0 +1,14 @@
+diff --git a/qutebrowser/config/qtargs.py b/qutebrowser/config/qtargs.py
+--- a/qutebrowser/config/qtargs.py
++++ b/qutebrowser/config/qtargs.py
+@@ -153,6 +153,10 @@
+     if versions.webengine == utils.VersionNumber(5, 15, 2):
+         # WORKAROUND for https://bugreports.qt.io/browse/QTBUG-89740
+         disabled_features.append('InstalledApp')
++
++    if versions.webengine == utils.VersionNumber(5, 15, 3) and config.val.qt.workarounds.locale:
++        # WORKAROUND for QtWebEngine 5.15.3 locale network service crash
++        enabled_features.append('ApplicationLocale')
+ 
+     return (enabled_features, disabled_features)
+ 

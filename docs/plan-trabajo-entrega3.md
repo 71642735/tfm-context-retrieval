@@ -453,3 +453,46 @@ sección 15. **El experimento NO está aprobado ni ejecutado**; esta nota no lo 
 - **Prioridad:** proteger el tiempo de revisión del Word y no ampliar el experimento sin aprobación.
 - **Decisiones pendientes:** aprobar o modificar P1 (formato, selección, brazos y umbrales); incluir o no S1; aprobar el
   calendario; comentarlo o no con el director antes del 7/12; etiquetar en Git los resultados originales.
+
+### Actualización del 13/11/2026 — Resultados del piloto P1
+
+Se completó la ejecución exploratoria del piloto P1 con el formato SEARCH/REPLACE v2, sobre 12 tareas y tres estrategias de recuperación (36 condiciones).
+
+**Resultados confirmados:**
+
+- Se realizaron las 36 generaciones previstas con Gemini.
+- Se obtuvieron 19 parches aplicables mediante comprobación local con Git (52,8 %).
+- Por estrategia: BM25, 7/12; UniXcoder, 6/12; RRF, 6/12.
+- La comparación local con los parches originales presentó discrepancias respecto a informes anteriores de SWE-bench. Por tanto, no se considera suficiente para cuantificar una mejora causal concluyente.
+- No se ha realizado una evaluación funcional completa de los nuevos parches. *(Actualizado el 27/11/2026: ver más abajo.)*
+
+**Diagnóstico adicional de recuperación:**
+
+En la tarea `scikit-learn__scikit-learn-13439`, los dos fragmentos relevantes estaban presentes en el corpus, pero quedaron fuera de los primeros 100 resultados de BM25 y UniXcoder. Por ello, tampoco pudieron participar en la fusión RRF.
+
+Este caso se conserva como evidencia exploratoria de las limitaciones de recuperación, sin generalizarlo al conjunto del benchmark.
+
+**Decisión provisional:**
+
+Se considera completado el piloto exploratorio SEARCH/REPLACE v2. No se realizarán nuevas generaciones ni se ampliará el experimento antes de revisar los resultados y decidir su incorporación a la memoria.
+
+El protocolo experimental más amplio de 72 generaciones, descrito anteriormente, sigue siendo una propuesta distinta y no debe confundirse con el piloto exploratorio ejecutado.
+
+**Siguientes prioridades:**
+
+1. Incorporar a la memoria los resultados y limitaciones del piloto.
+2. Realizar el análisis estadístico pareado de las estrategias de recuperación.
+3. Aplicar las correcciones de estructura, teoría y formato indicadas por el director.
+
+Se mantiene la fecha de la tercera entrega: **7 de diciembre de 2026**.
+
+### Actualización del 27/11/2026 — Evaluación funcional del piloto P1
+
+- 36 generaciones; 19 aplicables localmente y 17 no aplicables. **Las 19 aplicables tienen informe oficial** (SWE-bench Verified, PolyBench y SWE-bench Pro).
+- 7 resueltas con aplicación acreditada (Verified); 12 aplicadas y no resueltas (4 Verified; 4 Pro con aplicación acreditada por el log del contenedor, TI-006; 4 PolyBench tras corregir en un lanzador del piloto el defecto de Windows de `copy_file_to_container`, TI-007).
+- 0 no concluyentes respecto a la aplicación: las 19 aplicables tienen aplicación acreditada. Las 17 no aplicables (filtro G) no se evalúan funcionalmente.
+- 24 tests del adaptador y 7 del lanzador superados; control positivo de PolyBench (parche de referencia de keras-18871: `resolved`) separado de las estadísticas.
+- Experimento principal intacto (0 diferencias en las instantáneas). Incidencias de infraestructura (Podman, disco lleno, imagen dañada) resueltas y documentadas en TI-008.
+- Detalle y tiempos: `docs/experiment-log.md`; comandos y rutas: `docs/commands.md`; estado técnico: `pilot_p1/README.md` (§10).
+- **Cierre experimental (27/11/2026) de la muestra original de 12 tareas y 36 generaciones:** no se añaden generaciones ni evaluaciones (detalle, `run_label` repetidos y propuesta de conservación de la evidencia en `docs/experiment-log.md`, «Cierre experimental del piloto»). Pendiente solo: revisar los resultados con el director, decidir su incorporación a la memoria y archivar la evidencia; el experimento principal conserva el mismo defecto de PolyBench en sus resultados (no revisado).
+- Fechas: **fecha límite del trabajo experimental, 1 de diciembre de 2026; entrega, 7 de diciembre de 2026.**

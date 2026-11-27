@@ -83,10 +83,14 @@ def build_rows(run_dir: Path = RUN_DIR, smoke_dir: Path = SMOKE_DIR, selection: 
     source = _sources(selection)
     final = final_records(smoke_dir, order)
     rows = []
+    manifest = run_dir / "RUN_MANIFEST.json"
+    task_of = {c["cond_id"]: c["task_id"] for c in _json(manifest)["conditions"]} if manifest.is_file() else {}
     for d in sorted((run_dir / "conditions").iterdir()):
         if not d.is_dir():
             continue
-        gen, app = _json(d / "generation.json"), _json(d / "applicability.json")
+        # condiciones sin generacion o sin filtro G (p. ej. error de API no recuperable) se registran como no evaluables, no se omiten
+        gen = _json(d / "generation.json") if (d / "generation.json").is_file() else {"task_id": task_of.get(d.name)}
+        app = _json(d / "applicability.json") if (d / "applicability.json").is_file() else {"status": "not_evaluable"}
         rec = final.get(d.name) if app["status"] == "applicable" else None
         ae = (rec or {}).get("apply_evidence") or {}
         rows.append({
@@ -142,6 +146,38 @@ def aggregate(rows: Sequence[dict]) -> List[List[str]]:
     return [[str(x) for x in r] for r in out]
 
 
+APP_HEADER = ["Generaciones", "Aplicables (G)", "No aplicables (G)", "No evaluables", "% aplicables"]
+
+
+def _app_counts(rows: Sequence[dict]) -> List[str]:
+    n = len(rows)
+    a = sum(1 for r in rows if r["applicability_G"] == "applicable")
+    na = sum(1 for r in rows if r["applicability_G"] == "not_applicable")
+    ne = n - a - na                                           # sin generacion valida o sin filtro G (infraestructura)
+    pct = f"{100 * a / (n - ne):.1f} %" if n - ne else "—"    # sobre las condiciones evaluables por G
+    return [str(n), str(a), str(na), str(ne), pct]
+
+
+def applicability_tables(rows: Sequence[dict], by_round: bool = False) -> str:
+    """Aplicabilidad (filtro G local, ``git apply --check``) por benchmark x estrategia, por estrategia y por benchmark; con ``by_round`` acumulada por ronda."""
+    def table(title, keyfmt, groups):
+        lines = [f"**{title}**\n", "| " + " | ".join([keyfmt] + APP_HEADER) + " |", "|" + "---|" * (len(APP_HEADER) + 1)]
+        for label, sub in groups:
+            if sub:
+                lines.append("| " + " | ".join([label] + _app_counts(sub)) + " |")
+        return "\n".join(lines) + "\n"
+    out = [table("Por benchmark y estrategia", "Benchmark / estrategia",
+                 [(f"{b} / {s}", [r for r in rows if r["benchmark"] == b and r["strategy"] == s]) for b in BENCHMARKS for s in STRATEGIES]
+                 + [("**Total**", list(rows))]),
+           table("Por estrategia", "Estrategia", [(s, [r for r in rows if r["strategy"] == s]) for s in STRATEGIES]),
+           table("Por benchmark", "Benchmark", [(b, [r for r in rows if r["benchmark"] == b]) for b in BENCHMARKS])]
+    if by_round and rows and "round" in rows[0]:
+        for s in (*STRATEGIES, None):
+            groups = [(f"hasta la ronda {n}", [r for r in rows if r["round"] <= n and (s is None or r["strategy"] == s)]) for n in ROUNDS]
+            out.append(table(f"Acumulada por ronda: {s or 'todas las estrategias'}", "Ronda", groups))
+    return "\n".join(out)
+
+
 def to_markdown(table: Sequence[Sequence[str]]) -> str:
     lines = ["| " + " | ".join(HEADER) + " |", "|" + "---|" * len(HEADER)]
     for r in table:
@@ -186,6 +222,7 @@ def main(argv: Sequence[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sample", choices=("original", "extension", "pooled"), default="original")
     ap.add_argument("--by-round", action="store_true", help="tablas acumuladas por ronda (20/30/50); solo extension y pooled")
+    ap.add_argument("--applicability", action="store_true", help="tablas de aplicabilidad (filtro G) en lugar de las de resultado funcional")
     ap.add_argument("--csv", help="escribe una fila por condicion en este CSV")
     ap.add_argument("--check-doc", help="compara la tabla reconstruida (muestra original) con la de este Markdown")
     args = ap.parse_args(argv)
@@ -193,7 +230,7 @@ def main(argv: Sequence[str]) -> int:
     if args.sample == "original":
         rows = build_rows()
         table = aggregate(rows)
-        out.write(to_markdown(table))
+        out.write(applicability_tables(rows) if args.applicability else to_markdown(table))
         csv_rows = rows
     else:
         try:
@@ -202,7 +239,17 @@ def main(argv: Sequence[str]) -> int:
             print(str(exc), file=sys.stderr)
             return 1
         orig = [dict(r, sample="original", round=0) for r in build_rows()]
-        if args.sample == "extension":
+        if args.applicability:
+            if args.sample == "extension":
+                out.write("## Aplicabilidad (filtro G) de la ampliacion: 38 tareas nuevas\n\n" + applicability_tables(ext, args.by_round))
+                csv_rows = ext
+            else:
+                out.write("## Aplicabilidad de la muestra ORIGINAL cerrada (12 tareas)\n\n" + applicability_tables(orig))
+                out.write("\n## Aplicabilidad de la AMPLIACION (38 tareas nuevas)\n\n" + applicability_tables(ext, args.by_round))
+                out.write("\n## Aplicabilidad del CONJUNTO de 50 tareas (no sustituye a las tablas separadas)\n\n" + applicability_tables(orig + ext, args.by_round))
+                csv_rows = orig + ext
+            sections = []
+        elif args.sample == "extension":
             out.write("## Ampliacion (38 tareas nuevas, 114 condiciones); resultados separados de la muestra original\n\n")
             out.write(to_markdown(aggregate(ext)))
             csv_rows = ext

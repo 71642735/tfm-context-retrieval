@@ -1,0 +1,87 @@
+# Ampliación del piloto P1 (SEARCH/REPLACE) a las 50 tareas del experimento original
+
+**Estado (2026-11-28): preparada y validada sin API; sin generaciones nuevas ni evaluaciones funcionales.** La muestra original de 12 tareas y 36 generaciones
+(run `p1_run_search_replace_final`, evaluación en `p1_functional_smoke/`) **permanece cerrada y se informa por separado**. Esta ampliación es una muestra
+exploratoria **distinta**: las 38 tareas restantes de las 50 del experimento original (114 condiciones = tarea × {bm25, hybrid, semantic}), con el mismo
+modelo, parámetros, prompt v2 y contextos de recuperación a K=10 (los prompts originales de `logs/downstream/` y las métricas de
+`results/final_retrieval_results.csv`, ya existentes para las 50 tareas; los 150 prompts v2 se construyen con 10 fragmentos cada uno).
+
+## 1. Selección reproducible y rondas anidadas
+
+Misma regla que el piloto (semilla 42; dentro de cada fuente, orden por `sha256("42:<id>")`; se toman las primeras *n* de cada cuota). Como el orden es el mismo,
+cada ronda contiene a la anterior y la primera contiene a las 12 originales (verificado en `tests/test_p1_extension.py`).
+
+| Ronda | Cuotas Verified / Poly / Pro | Hash de la selección | Tareas nuevas respecto a la anterior | Condiciones nuevas |
+|---|---|---|---|---|
+| 12 (original, cerrada) | 7 / 3 / 2 | `6dbd0c9f9365690c` | — | 36 (ya generadas) |
+| 20 | 12 / 5 / 3 | `f26b2f78935c9658` | 8 | 24 |
+| 30 | 17 / 7 / 6 | `85df31f3b0c7ff78` | 10 | 30 |
+| 50 | 29 / 12 / 9 | `d4bc70c4adb5fed1` | 20 | 60 |
+| **Total ampliación** | | hash de las 38 nuevas en orden: `297a9294d6c79ad5` | **38** | **114** |
+
+Datos: `pilot_p1/data/extension_selection.json` (rondas, tareas nuevas con fuente y repositorio, orden de generación/evaluación, hash y la huella esperada del
+manifiesto de la ampliación `expected_manifest_core_sha256 = 0ab9cd81…d9f`). Comprobación: `python -m pilot_p1.select_tasks --extension-check`
+(la selección original sigue verificándose con `--check`). `pilot_p1/data/task_selection.json` no se ha modificado.
+
+**Orden predeterminado de generación y evaluación** (independiente de los resultados): ronda 20, 30, 50; dentro de cada ronda por fuente (Verified, Poly, Pro); dentro de
+cada fuente las tareas se agrupan por repositorio para reutilizar capas de imagen (los grupos van en el orden de su primera tarea según el orden hash y, dentro del
+grupo, por orden hash). Es el orden de `generation_order` y de `python -m pilot_p1.image_plan`.
+
+## 2. Protocolo de evaluación, regla de parada y separación de resultados
+
+- **Generación y filtro G de las 114 condiciones** antes de evaluar (no necesitan imágenes ni dependen de resultados funcionales): `python -m pilot_p1.run_generation
+  generate --sample extension --out-dir pilot_p1_runs/p1_run_extension_50` (solo con autorización; requiere `GEMINI_API_KEY` o `GOOGLE_API_KEY` en el entorno). El lanzador
+  se niega si la configuración no reproduce la huella esperada y nunca escribe en el run original.
+- **Evaluación funcional por rondas anidadas 20 → 30 → 50**, en el orden predeterminado, solo de las condiciones aplicables según G (una tarea sin condiciones aplicables
+  no necesita imagen; es una consecuencia del filtro G, no una selección por resultados). **No se detiene ni se omite, sustituye o reordena ninguna tarea en función de los
+  resultados obtenidos.**
+- **Errores de infraestructura**: se registran y se reintentan como en el piloto (cada intento en su carpeta, nunca contabilizados como fallo del modelo); si una condición sigue sin
+  poder evaluarse, se registra «no evaluable por infraestructura» y se continúa con la siguiente.
+- **Regla de parada temporal:** el trabajo experimental termina el **1 de diciembre de 2026**. A esa fecha se detiene la evaluación funcional donde esté: se informan las rondas
+  completas y, de la ronda en curso, el **prefijo** del orden predeterminado ya evaluado; el resto se declara «no evaluado por tiempo». Los resultados de rondas incompletas no se usan para
+  decidir nada.
+- **Separación:** generación en `pilot_p1_runs/p1_run_extension_50/`; evaluaciones en `pilot_p1_runs/p1_extension_functional/NN_<etiqueta>/` (carpetas de intento numeradas; el orden
+  de los nombres es el cronológico). Los artefactos originales no se tocan. `python -m pilot_p1.final_table --sample extension [--by-round]` da la tabla de la ampliación;
+  `--sample pooled --by-round` muestra original, ampliación y agrupado en secciones etiquetadas (el agrupado no sustituye a las tablas separadas). La salida de la muestra original
+  (`python -m pilot_p1.final_table`) y `reproducibility/pilot-p1/definitive-results.csv` no cambian (comprobado byte a byte).
+
+## 3. Gestión secuencial de imágenes (máximo simultáneo mínimo)
+
+Presupuesto actual medido: `C:` 7,1 GB libres, disco virtual de Podman de 48,9 GB con 1,4 GB libres por dentro; con el margen de 3 GB caben unos 5,5 GB. Las imágenes del piloto ocupan 41,7 GB
+y están **protegidas** (no se eliminan salvo autorización expresa). Procedimiento por tarea, en el orden de `image_plan`:
+
+1. Comprobaciones previas: Podman operativo y ≥ 3 GB libres en `C:` (si no, parar y pedir autorización para liberar espacio).
+2. Si la tarea no tiene condiciones aplicables, no se descarga nada.
+3. Se descarga **solo** la imagen de esa tarea (Verified y Poly con el flujo del adaptador/evaluador; Pro con el dataset), se evalúan sus condiciones aplicables y se registra cada intento.
+4. Si la imagen no es del piloto y la siguiente tarea no es del mismo repositorio, se elimina con `podman rmi` (sin `-f`); si lo es, se conserva hasta terminar el grupo (comparten capas).
+   El espacio liberado se reutiliza dentro del disco virtual (no vuelve a `C:`, pero evita que crezca).
+5. Pico simultáneo esperado = la mayor imagen o grupo de un repositorio (≈ 2,6 GB de media, hasta ≈ 7 GB en matplotlib), en vez de ≈ 13 / 31 / 70 GB acumulados (rondas 20 / 30 / 50).
+
+Limitaciones: las imágenes de Pro se forman con el dataset en la ejecución; PolyBench recurre a construir la imagen en local si no existe en GHCR; los tamaños de las nuevas no se conocen hasta
+descargarlas; para un pico mayor que el presupuesto hay que liberar espacio (p. ej. compactar el disco virtual). Estado de las 38 imágenes (`python -m pilot_p1.image_plan --local`, solo lectura):
+6 de 8 por descargar en la ronda 20, 8 de 10 en la 30 y 18 de 20 en la 50 (en total 6 de las 38 ya están en Podman: keras-19201, openlibrary-e1e5…, sympy-17655, ansible-39bd…, requests-5414 y scikit-learn-14087).
+
+## 4. Validaciones realizadas sin API (2026-11-28)
+
+| Validación | Resultado |
+|---|---|
+| Selección anidada, cuotas, hashes, recálculo del fichero de la ampliación | Correcto (`tests/test_p1_extension.py`; `--extension-check`) |
+| `run_generation check --sample extension` | Reproduce la huella esperada del manifiesto de 114 condiciones |
+| `run_generation check` (original) | Sigue reproduciendo `manifest_core_sha256 f6751ffa…` |
+| **Reproducción de conversión y filtro G** sobre las 36 respuestas conservadas, en `pilot_p1_runs/p1_run_validation_replay` (cliente de reproducción, 0 llamadas a la API; `python -m pilot_p1.replay_validation`) | **Idéntica en las 36 condiciones**: `prompt.txt`, `response.txt`, `format_metrics.json`, `conversion.json` y `diff.patch` coinciden byte a byte; `applicability.json` coincide byte a byte en 17 y en 19 solo difiere la duración medida del filtro G (`attempts[].duration_s`); los 19 aplicables y los 17 no aplicables coinciden. Informe: `reproducibility/pilot-p1/replay-validation-report.json` |
+| Tabla original, CSV versionado y tests previos | Sin cambios (63 tests de piloto, adaptador, tabla, lanzador, ampliación y estadística superados; lanzador de PolyBench 7) |
+
+Esto valida la conversión SEARCH/REPLACE → diff y el filtro G con el código actual frente a los resultados históricos. **No valida** `generate` (la llamada real a la API; no determinista) ni la deriva del
+modelo (`gemini-3.5-flash-lite` no tiene versión fijada y las nuevas generaciones serían 2 semanas posteriores).
+
+## 5. Cambios de código (compatibles con el piloto original)
+
+`pilot_p1/select_tasks.py` (rondas, orden, verificación; `select`, `EXPECTED_HASH` y `--check` intactos), `pilot_p1/run_generation.py` (`--sample original|extension`, `expected-core`, `--max-new`),
+`pilot_p1/final_table.py` (`--sample`, `--by-round`, orden de intentos `NN_*`; salida original idéntica), nuevos `pilot_p1/replay_validation.py`, `pilot_p1/image_plan.py` y
+`pilot_p1/data/extension_selection.json`, y `tests/test_p1_extension.py` (19 tests).
+
+## 6. Pendiente de autorización antes de generar
+
+1. Clave de la API en el entorno y aceptación del gasto (≈ 0,8 M tokens de entrada y 0,05 M de salida para las 114 generaciones; precio del modelo no registrado en el repositorio).
+2. Opcional: control de deriva del modelo (regenerar 3 condiciones originales en un run de prueba) y humo de `generate` con 1–3 condiciones (`--max-new 3`).
+3. Decidir si la evidencia de la ampliación se versionará (hoy `pilot_p1_runs/p1_run_extension_*` y `p1_extension_functional/` quedan ignorados por `.gitignore`).

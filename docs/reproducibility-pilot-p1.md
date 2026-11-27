@@ -54,6 +54,7 @@ Todos desde la raíz, con `.venv` salvo que se indique y `PYTHONUTF8=1` en las e
 | Comprobar configuración de generación | `python -m pilot_p1.run_generation check` | **Ejecutado y verificado** |
 | Generación (36) y filtro G | `python -m pilot_p1.run_generation generate --out-dir pilot_p1_runs/p1_run_<nombre>` y `… gate --out-dir …` | **Reconstruido, no ejecutado** (ver §10) |
 | Evaluación funcional | drivers de `pilot_p1_runs/p1_functional_smoke/` (p. ej. `run_poly4_launcher.py`, `run_pro3_capture.py`, `run_remaining4_retry6.py`) con `PYTHONUTF8=1`, Podman operativo, imágenes locales y ≥ 3 GB libres | Ejecutados (históricos) |
+| Ampliación a 50 tareas (preparada) | ver `docs/extension-pilot-p1.md` | Validada sin API |
 | Reconstruir la tabla definitiva | `python -m pilot_p1.final_table --csv reproducibility/pilot-p1/definitive-results.csv --check-doc docs/experiment-log.md` | **Ejecutado y verificado** |
 | Tests del piloto | `python -m unittest tests.test_p1_official_adapter tests.test_p1_final_table tests.test_p1_run_generation` y, con `.venv-polybench`, `tests.test_p1_polybench_launcher` | Superados |
 

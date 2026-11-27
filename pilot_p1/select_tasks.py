@@ -118,9 +118,124 @@ def _source_from_dataset(ids: Sequence[str]) -> Dict[str, str]:
     return {i: ds[i] for i in ids}
 
 
+# ---------------------------------------------------------------------------- ampliacion a las 50 tareas
+# La muestra ORIGINAL (12 tareas, ``select``, ``EXPECTED_HASH``, ``data/task_selection.json``) no se modifica. La ampliacion usa la misma regla
+# (semilla 42, orden por sha256 dentro de cada fuente, primeras n) con cuotas mayores, de modo que cada ronda contiene a la anterior y la
+# primera contiene a las 12 originales. Protocolo: docs/extension-pilot-p1.md.
+EXTENSION_PATH = Path(__file__).resolve().parent / "data" / "extension_selection.json"
+SOURCES = ("Verified", "Poly", "Pro")
+EXTENSION_ROUNDS = (
+    (20, {"Verified": 12, "Poly": 5, "Pro": 3}, "f26b2f78935c9658"),
+    (30, {"Verified": 17, "Poly": 7, "Pro": 6}, "85df31f3b0c7ff78"),
+    (50, {"Verified": 29, "Poly": 12, "Pro": 9}, "d4bc70c4adb5fed1"),
+)
+EXTENSION_EXPECTED_HASH = "297a9294d6c79ad5"   # hash de las 38 tareas nuevas en orden de generacion/evaluacion (ver ``extension_plan``)
+
+
+def select_quotas(population: Dict[str, str], quotas: Dict[str, int]) -> List[str]:
+    """Como ``select`` pero con cuotas arbitrarias; mismo orden de salida (Verified, Poly, Pro)."""
+    out: List[str] = []
+    for source in SOURCES:
+        ids = sorted((i for i, s in population.items() if s == source), key=order_key)
+        if len(ids) < quotas[source]:
+            raise SelectionError(f"fuente {source}: hay {len(ids)} tareas y se piden {quotas[source]}")
+        out.extend(ids[: quotas[source]])
+    return out
+
+
+def _grouped(ids: Sequence[str], repo_of: Dict[str, str]) -> List[str]:
+    """Orden predeterminado (independiente de los resultados) de generacion/evaluacion de las tareas NUEVAS de una fuente en una ronda:
+    agrupadas por repositorio para reutilizar capas de imagen; los grupos van en el orden de su primera tarea segun el orden hash y,
+    dentro del grupo, por orden hash."""
+    first: Dict[str, int] = {}
+    for pos, i in enumerate(ids):
+        first.setdefault(repo_of[i], pos)
+    return sorted(ids, key=lambda i: (first[repo_of[i]], ids.index(i)))
+
+
+def extension_plan(population: Dict[str, str], repo_of: Dict[str, str]) -> dict:
+    """Rondas anidadas 20/30/50 y tareas nuevas (respecto a la ronda anterior; la primera, respecto a las 12 originales)."""
+    original = select(population)
+    seen, rounds, order = set(original), [], []
+    previous: List[str] = []
+    for n, quotas, expected in EXTENSION_ROUNDS:
+        ids = select_quotas(population, quotas)
+        h = selection_hash(ids)
+        if h != expected:
+            raise SelectionHashMismatch(f"ronda {n}: hash {h} != {expected}; no se sustituye la seleccion")
+        if not set(previous or original) <= set(ids):
+            raise SelectionError(f"ronda {n}: no contiene a la anterior (la seleccion no es anidada)")
+        new = [i for i in ids if i not in seen]
+        ordered: List[str] = []
+        for source in SOURCES:
+            ordered.extend(_grouped([i for i in new if population[i] == source], repo_of))
+        rounds.append({"round": n, "quotas": quotas, "selection_hash": h, "n_tasks": len(ids), "tasks": ids,
+                       "new_tasks": [{"id": i, "source": population[i], "repo": repo_of[i]} for i in ordered]})
+        order.extend(ordered)
+        seen |= set(ids)
+        previous = ids
+    return {"original_selection_hash": selection_hash(original), "rounds": rounds, "generation_order": order,
+            "extension_hash": selection_hash(order), "n_new_tasks": len(order), "n_conditions": len(order) * len(METHODS)}
+
+
+def repo_map(tasks_csv: Path = TASKS_CSV) -> Dict[str, str]:
+    with Path(tasks_csv).open(encoding="utf-8", newline="") as fh:
+        return {r["original_inst_id"]: r["repo"] for r in csv.DictReader(fh)}
+
+
+def build_extension_manifest(population: Dict[str, str], repo_of: Dict[str, str]) -> dict:
+    plan = extension_plan(population, repo_of)
+    if plan["extension_hash"] != EXTENSION_EXPECTED_HASH:
+        raise SelectionHashMismatch(f"hash de las tareas nuevas {plan['extension_hash']} != {EXTENSION_EXPECTED_HASH}")
+    return {
+        "protocol": "docs/extension-pilot-p1.md (ampliacion exploratoria del piloto P1; la muestra original de 12 tareas permanece cerrada)",
+        "seed": SEED,
+        "ordering_rule": 'sha256("42:<original_inst_id>") ascendente dentro de cada fuente; se toman las primeras n de cada cuota (rondas anidadas)',
+        "evaluation_order_rule": ("por fuente (Verified, Poly, Pro); dentro de cada fuente agrupadas por repositorio en el orden de su primera tarea "
+                                  "segun el orden hash y, dentro del grupo, por orden hash; independiente de los resultados"),
+        "population_source": "pilot_p1/data/task_selection.json (50 tareas) y results/final_tasks.csv (repositorios)",
+        "methods": list(METHODS), "prompt_version": "v2",
+        **plan,
+    }
+
+
+def load_extension(path: Path = EXTENSION_PATH) -> dict:
+    return json.loads(Path(path).read_bytes().decode("utf-8"))
+
+
+def verify_extension(manifest: dict, original_manifest: dict | None = None, tasks_csv: Path = TASKS_CSV) -> List[str]:
+    """Recalcula las rondas desde la poblacion y los repositorios y las contrasta con el fichero guardado. Devuelve el orden de generacion."""
+    om = original_manifest or load_manifest()
+    pop = {r["id"]: r["source"] for r in om["population"]}
+    plan = extension_plan(pop, repo_map(tasks_csv))
+    for key in ("original_selection_hash", "rounds", "generation_order", "extension_hash", "n_new_tasks", "n_conditions"):
+        if manifest.get(key) != plan[key]:
+            raise SelectionError(f"el fichero de la ampliacion no coincide con la seleccion recalculada ({key})")
+    if manifest["extension_hash"] != EXTENSION_EXPECTED_HASH:
+        raise SelectionHashMismatch("hash de las tareas nuevas distinto del esperado")
+    return list(plan["generation_order"])
+
+
 def main(argv: Sequence[str]) -> int:
+    if argv and argv[0] in ("--extension-check", "--extension-write"):
+        om = load_manifest()
+        pop = {r["id"]: r["source"] for r in om["population"]}
+        if argv[0] == "--extension-check":
+            order = verify_extension(load_extension())
+            m = load_extension()
+            print(f"OK: ampliacion de {len(order)} tareas nuevas ({len(order) * len(METHODS)} condiciones), hash {m['extension_hash']}")
+            for r in m["rounds"]:
+                print(f"  ronda {r['round']}: {r['n_tasks']} tareas (hash {r['selection_hash']}), nuevas {len(r['new_tasks'])}")
+            return 0
+        manifest = build_extension_manifest(pop, repo_map())
+        if EXTENSION_PATH.exists():
+            print("el fichero de la ampliacion ya existe; no se sobrescribe")
+            return 1
+        EXTENSION_PATH.write_bytes((json.dumps(manifest, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+        print("ampliacion escrita:", EXTENSION_PATH)
+        return 0
     if not argv or argv[0] not in ("--check", "--write"):
-        print("uso: python -m pilot_p1.select_tasks --check | --write")
+        print("uso: python -m pilot_p1.select_tasks --check | --write | --extension-check | --extension-write")
         return 2
     if argv[0] == "--check":
         ids = verify_manifest(load_manifest())

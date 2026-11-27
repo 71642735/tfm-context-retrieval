@@ -39,3 +39,10 @@ python -m pilot_p1.run_generation check   # solo lectura, sin API: reproduce el 
 python -m pilot_p1.final_table --csv reproducibility/pilot-p1/definitive-results.csv --check-doc docs/experiment-log.md   # reconstruye la tabla definitiva
 python -m unittest tests.test_p1_official_adapter tests.test_p1_final_table tests.test_p1_run_generation   # el lanzador de PolyBench: con .venv-polybench, tests.test_p1_polybench_launcher
 Los tests antiguos de `pilot_p1/tests` (protocolo de 72 condiciones O1/E1) fallan por diseño frente al orquestador E1-solo; ver el apartado 11 de ese documento.
+Ampliación del piloto P1 a 50 tareas (protocolo, orden, regla de parada e imágenes en `docs/extension-pilot-p1.md`; sin API salvo `generate`):
+python -m pilot_p1.select_tasks --extension-check   # rondas anidadas 20/30/50 y 38 tareas nuevas; `--check` sigue verificando las 12 originales
+python -m pilot_p1.run_generation check --sample extension   # reproduce la huella esperada del manifiesto de las 114 condiciones
+python -m pilot_p1.replay_validation --out-dir pilot_p1_runs/p1_run_validation_replay   # rehace conversión y filtro G de las 36 respuestas conservadas (0 llamadas a la API)
+python -m pilot_p1.image_plan --local   # plan de imágenes en el orden de evaluación (solo lectura de `podman images`)
+python -m pilot_p1.final_table --sample pooled --by-round   # original, ampliación y agrupado, separados (la ampliación aún no tiene run)
+

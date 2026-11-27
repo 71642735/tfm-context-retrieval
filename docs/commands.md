@@ -46,3 +46,6 @@ python -m pilot_p1.replay_validation --out-dir pilot_p1_runs/p1_run_validation_r
 python -m pilot_p1.image_plan --local   # plan de imágenes en el orden de evaluación (solo lectura de `podman images`)
 python -m pilot_p1.final_table --sample pooled --by-round   # original, ampliación y agrupado, separados (la ampliación aún no tiene run)
 
+Generación autónoma y reanudable de la ampliación (114 condiciones; definir antes `GEMINI_API_KEY` o `GOOGLE_API_KEY` en la sesión; ver `docs/extension-pilot-p1.md`, apartado 7):
+python -B -X utf8 -m pilot_p1.run_extension
+python -B -X utf8 -m pilot_p1.final_table --sample pooled --applicability --by-round   # tablas de aplicabilidad (tras la generación y el filtro G)

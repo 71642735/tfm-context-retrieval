@@ -85,3 +85,20 @@ modelo (`gemini-3.5-flash-lite` no tiene versión fijada y las nuevas generacion
 1. Clave de la API en el entorno y aceptación del gasto (≈ 0,8 M tokens de entrada y 0,05 M de salida para las 114 generaciones; precio del modelo no registrado en el repositorio).
 2. Opcional: control de deriva del modelo (regenerar 3 condiciones originales en un run de prueba) y humo de `generate` con 1–3 condiciones (`--max-new 3`).
 3. Decidir si la evidencia de la ampliación se versionará (hoy `pilot_p1_runs/p1_run_extension_*` y `p1_extension_functional/` quedan ignorados por `.gitignore`).
+
+## 7. Ejecución autónoma de las 114 generaciones (autorizada el 2026-11-28)
+
+`python -B -X utf8 -m pilot_p1.run_extension` (en una terminal con `GEMINI_API_KEY` o `GOOGLE_API_KEY` definida; la clave no se muestra ni se guarda). Es **reanudable**: si se interrumpe, se lanza el
+mismo comando y continúa sin regenerar nada. Fases: comprobaciones previas (clave, huella del manifiesto, disco) → **prueba con las 3 primeras condiciones** (si son técnicamente válidas se conservan como parte de
+las 114 y sigue sola) → el resto en bloques de 5 con vigilancia tras cada bloque → conversión y filtro G → tablas de aplicabilidad de la ampliación y del conjunto de 50 tareas
+(`pilot_p1_runs/p1_extension_logs/applicability_tables.md`; registro en `driver.jsonl`, `status.json` y `summary.json`, fuera del run).
+
+- **Se detiene solo ante:** clave ausente o rechazada (401/403); `model_version` distinto del del piloto original (`gemini-3.5-flash-lite` en las 36); consumo anómalo (tokens acumulados > 1,83 M, el doble de la
+  estimación; entrada mayor de lo que permite la longitud del prompt; salida > 4096; razonamiento > 1000 tokens, que en el piloto fue 0); 5 condiciones consecutivas sin generar por error de API; error técnico inesperado.
+- **No repite generaciones** por obtener parches no aplicables. Una llamada interrumpida sin respuesta guardada se reintenta (decisión registrada) y el bloqueo de un proceso muerto se limpia (registrado).
+- **Versión del modelo:** `summary.json` compara las versiones devueltas por la API con las del piloto original (`model_version_matches_pilot`).
+- Tests: `tests/test_p1_extension_driver.py` (10, con orquestador falso; sin API).
+
+**Estado (2026-11-28): NO iniciada.** Al lanzarla en la terminal del usuario terminó de inmediato por configuración (`config_error`): no hay clave de API en el proceso, ni en las variables de usuario o de
+máquina, ni en la sesión de la terminal, y no existe `.env`. No se ha hecho ninguna llamada a la API ni se ha generado ninguna condición. Para iniciarla: definir la clave en la terminal
+(p. ej. `$env:GEMINI_API_KEY = '<clave>'`, sin pegarla en el chat ni en ficheros) y ejecutar el comando anterior.

@@ -1,0 +1,92 @@
+diff --git a/qutebrowser/config/qtargs.py b/qutebrowser/config/qtargs.py
+--- a/qutebrowser/config/qtargs.py
++++ b/qutebrowser/config/qtargs.py
+@@ -77,6 +77,11 @@
+     argv = [flag for flag in argv if not flag.startswith(special_prefixes)]
+     argv += list(_qtwebengine_args(namespace, special_flags))
+ 
++    versions = version.qtwebengine_versions()
++    locale_arg = _qtwebengine_locale_workaround(versions)
++    if locale_arg is not None:
++        argv.append(locale_arg)
++
+     return argv
+ 
+ 
+@@ -155,6 +160,76 @@
+         disabled_features.append('InstalledApp')
+ 
+     return (enabled_features, disabled_features)
++
++
++def _qtwebengine_locale_workaround(versions: version.WebEngineVersions) -> Optional[str]:
++    """Get a --lang= argument if a locale workaround is needed.
++
++    On QtWebEngine 5.15.3 on Linux, certain locales lack matching .pak files,
++    causing Chromium's network service to crash.
++    """
++    if not (config.val.qt.workarounds.locale and utils.is_linux and
++            versions.webengine == utils.VersionNumber(5, 15, 3)):
++        return None
++
++    # Get active locale using Python's locale module or env vars
++    import locale as pylocale
++    import os
++    import glob
++    from PyQt5.QtCore import QLibraryInfo
++
++    try:
++        loc, _ = pylocale.getdefaultlocale()
++    except ValueError:
++        loc = None
++
++    if not loc:
++        loc = os.environ.get('LC_ALL') or os.environ.get('LC_MESSAGES') or os.environ.get('LANG') or ''
++
++    if not loc or loc.startswith('C.') or loc == 'C' or loc == 'POSIX':
++        return None
++
++    # Normalize locale BCP47 format (e.g. en_US.UTF-8 -> en-US)
++    loc_cleaned = loc.split('.')[0].replace('_', '-')
++    parts = loc_cleaned.split('-')
++    lang = parts[0].lower()
++
++    if len(parts) > 1:
++        region = parts[1].upper()
++        bcp47 = f"{lang}-{region}"
++    else:
++        bcp47 = lang
++
++    # Check if corresponding .pak file exists in QtWebEngine translations
++    translations_path = QLibraryInfo.location(QLibraryInfo.TranslationsPath)
++    pak_pattern = os.path.join(translations_path, 'qtwebengine_locales', f'{bcp47}.pak')
++
++    if glob.glob(pak_pattern):
++        return None
++
++    # Fallback mappings mimicking Chromium's own fallback behavior
++    fallback = None
++    if lang == 'en':
++        fallback = 'en-GB'
++    elif lang == 'es':
++        fallback = 'es-419'
++    elif lang == 'pt':
++        fallback = 'pt-BR' if bcp47.lower() == 'pt' else 'pt-PT'
++    elif lang == 'zh':
++        if bcp47.lower() in ('zh-cn', 'zh-sg'):
++            fallback = 'zh-CN'
++        elif bcp47.lower() in ('zh-tw', 'zh-hk', 'zh-mo'):
++            fallback = 'zh-TW'
++        else:
++            fallback = 'zh-CN'
++    else:
++        fallback = lang
++
++    log.init.warning(
++        "Active locale '{}' has no matching QtWebEngine pak file. "
++        "Applying workaround: passing --lang={}".format(bcp47, fallback)
++    )
++    return '--lang=' + fallback
+ 
+ 
+ def _qtwebengine_args(

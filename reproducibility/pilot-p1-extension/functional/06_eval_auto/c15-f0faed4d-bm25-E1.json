@@ -1,0 +1,72 @@
+{
+  "cond_id": "c15-f0faed4d-bm25-E1",
+  "task_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "p1_pro_container_log",
+    "evaluator": "swebench:Pro",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "salida de `git apply -v` del entryscript oficial (log del contenedor)",
+    "patch_sha256": "c5a5572416c72bc92a30bdf36f7c4665d064275d028ac493a9bdeb5457b44fe1",
+    "container_id": "c6936d12c6a6e12bcee1888b8ac26860328cc3fbe3de3e2b05b711ea942733bf",
+    "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04\\container_log.txt",
+    "container_patch_sha256": "c5a5572416c72bc92a30bdf36f7c4665d064275d028ac493a9bdeb5457b44fe1",
+    "container_patch_identical_to_original": true,
+    "apply_observation": "{'applied': True, 'reason': 'todas las secciones del parche constan como aplicadas y sin errores', 'sections_expected': 2, 'files_expected': {'openlibrary/core/models.py': 1, 'openlibrary/core/vendors.py': 1}, 'files_applied': {'openlibrary/core/models.py': 1, 'openlibrary/core/vendors.py': 1}, 'applied_lines': ['openlibrary/core/models.py', 'openlibrary/core/vendors.py'], 'error_lines': []}"
+  },
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "c5a5572416c72bc92a30bdf36f7c4665d064275d028ac493a9bdeb5457b44fe1",
+      "base_commit": "e9e9d8be33f09cd487b905f339ec3e76ad75e0bb",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "c6936d12c6a6e12bcee1888b8ac26860328cc3fbe3de3e2b05b711ea942733bf",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04\\container_log.txt",
+      "container_patch_sha256": "c5a5572416c72bc92a30bdf36f7c4665d064275d028ac493a9bdeb5457b44fe1",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 2,
+        "files_expected": {
+          "openlibrary/core/models.py": 1,
+          "openlibrary/core/vendors.py": 1
+        },
+        "files_applied": {
+          "openlibrary/core/models.py": 1,
+          "openlibrary/core/vendors.py": 1
+        },
+        "applied_lines": [
+          "openlibrary/core/models.py",
+          "openlibrary/core/vendors.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "conclusive": true,
+  "seconds": 23.6,
+  "round": 30,
+  "attempt_no": 4,
+  "disk_free_gb_after": 5.24
+}

@@ -1,0 +1,71 @@
+--- Chunk 1 ---
+File: sklearn/compose/_column_transformer.py
+Lines: 840-865
+Symbol: ColumnTransformer.set_output
+
+<<<<<<< SEARCH
+    def set_output(self, *, transform=None):
+        """Set the output container of the transformer.
+
+        See :ref:`sphx_glr_auto_examples_common_plot_set_output.tsx`
+        for an example on how to use the API.
+
+        Parameters
+        ----------
+        transform : {"default", "pandas"}, default=None
+            Configure output of `transform` and `fit_transform`.
+
+            - `"default"`: Default output format of a transformer
+            - `"pandas"`: DataFrame output
+            - `"none"`: No change
+
+        Returns
+        -------
+        self : estimator instance
+            EEffator instance.
+        """
+        super().set_output(transform=transform)
+        transformers = (
+            trans
+            for name, trans, _ in self.get_params()["transformers"]
+            if trans not in ("drop", "passthrough")
+        )
+        for trans in transformers:
+            if hasattr(trans, "set_output"):
+                trans.set_output(transform=transform)
+        return self
+=======
+    def set_output(self, *, transform=None):
+        """Set the output container of the transformer.
+
+        See :ref:`sphx_glr_auto_examples_common_plot_set_output.tsx`
+        for an example on how to use the API.
+
+        Parameters
+        ----------
+        transform : {"default", "pandas"}, default=None
+            Configure output of `transform` and `fit_transform`.
+
+            - `"default"`: Default output format of a transformer
+            - `"pandas"`: DataFrame output
+            - `"none"`: No change
+
+        Returns
+        -------
+        self : estimator instance
+            EEffator instance.
+        """
+        super().set_output(transform=transform)
+        transformers = [
+            trans
+            for name, trans, _ in self.get_params()["transformers"]
+            if trans not in ("drop", "passthrough")
+        ]
+        if self.remainder not in ("drop", "passthrough"):
+            transformers.append(self.remainder)
+
+        for trans in transformers:
+            if hasattr(trans, "set_output"):
+                trans.set_output(transform=transform)
+        return self
+>>>>>>> REPLACE

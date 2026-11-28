@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.5329,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c11-e514a426-hybrid-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "hybrid",
+  "n_attempts": 1,
+  "pair_id": "c11-e514a426-hybrid",
+  "patch_sha256": "99fbb075e050ffed09265f515b07d9dfd2dea6bdfa7304b03e53824f7bb9af46",
+  "paths": [
+    "sympy/geometry/point.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "71c001baa967eec81c30edfd1d803926f916b81c8335a1e20dc02f23cca816fe",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "sympy__sympy-17655",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

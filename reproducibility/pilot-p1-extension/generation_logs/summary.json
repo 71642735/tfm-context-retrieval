@@ -1,0 +1,30 @@
+{
+  "generations": 114,
+  "failed": 0,
+  "tokens": 846520,
+  "input_tokens": 775755,
+  "output_tokens": 70765,
+  "status": {
+    "ok": 100,
+    "empty_response": 14
+  },
+  "finish_reason": {
+    "MAX_TOKENS": 4,
+    "STOP": 110
+  },
+  "non_answers": 15,
+  "response_parts_recorded": 111,
+  "model_versions": {
+    "gemini-3.5-flash-lite": 114
+  },
+  "pilot_model_versions": [
+    "gemini-3.5-flash-lite"
+  ],
+  "model_version_matches_pilot": true,
+  "gate": {
+    "gate_written": 114,
+    "gate_skipped": 0,
+    "upstream_missing": 0
+  },
+  "applicable": 54
+}

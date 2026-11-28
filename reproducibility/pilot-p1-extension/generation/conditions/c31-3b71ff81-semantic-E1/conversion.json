@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "langchain/agents/mrkl/output_parser.py",
+      "start_line": 15,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c31-3b71ff81-semantic-E1",
+  "detail": "",
+  "diff_sha256": "123ca148711c8a6f13ddcc2fc0a1ada9aba82c4084f4549fa705f5e0dca11871",
+  "files": [
+    "langchain/agents/mrkl/output_parser.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "21d2b3cbbe5066134b9f7877017ac0739d8f9f3f66b72db794ca1e6dd2384a61",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

@@ -1,0 +1,33 @@
+To fix the issue where passing a boolean weights array to weighted mean returns the wrong result due to boolean dot product reduction, we need to ensure the weights are converted (e.g., multiplied by 1 or cast) so that `sum_of_weights` uses numeric rather than boolean arithmetic.
+
+Let's locate where `.weighted(` or `sum_of_weights` is implemented in the repository. Since it's not explicitly in the retrieved chunks, let's search or check if we can find relevant files. Wait, looking at the retrieved context chunks, we have:
+- `xarray/core/groupby.py`
+- `xarray/core/dataarray.py`
+- `xarray/core/rolling.py`
+- `xarray/core/common.py`
+- `xarray/core/computation.py`
+
+Wait, the issue mentions:
+```python
+xr.dot(dta.notnull(), wgt)
+```
+Let's look for files dealing with weighted calculations. If they are not in the context, let's double check if any chunk mentions `weighted`. None of the chunks explicitly show `weighted` implementation. Let's see if we can find `weighted` or `sum_of_weights` in `xarray/core/` (though we only have access to specific files via chunks). Wait! The instructions say:
+"Use only the issue description and the retrieved context above."
+"Do not assume access to any other repository files."
+
+Wait, if `weighted` is not in the retrieved context, can we edit it? Let's check all the chunks again carefully.
+Chunk 1: `groupby.py` (`GroupBy.quantile`)
+Chunk 2: `dataarray.py` (`DataArray.quantile`)
+Chunk 3: `rolling.py` (`DataArrayRolling.construct`)
+Chunk 4: `common.py` (`DataWithCoords.where`)
+Chunk 5: `common.py` (`ones_like`)
+Chunk 6: `common.py` (`zeros_like`)
+Chunk 7: `dataarray.py` (`DataArray.integrate`)
+Chunk 8: `common.py` (`DataWithCoords.rolling`)
+Chunk 9: `dataarray.py` (`DataArray.idxmin`)
+Chunk 10: `computation.py` (`where`)
+
+None of the retrieved chunks contain the implementation of `DataArray.weighted` or `sum_of_weights`. Since instructions strictly state "Use only the issue description and the retrieved context above. Do not assume access to any other repository files.", and the required code to fix is not present in the retrieved context, let's check if there's any file we missed or if we cannot provide a SEARCH/REPLACE block because the code is absent from the context.
+
+Wait! Is `weighted` defined in any of the files? No.
+Therefore, no matching SEARCH block exists in the retrieved context for the weighted implementation. In strict compliance with the prompt rules, we cannot modify files not present in the retrieved context.

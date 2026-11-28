@@ -1,0 +1,46 @@
+2026-11-28 03:13:19,634 - INFO - Creating container for psf__requests-1142...
+2026-11-28 03:13:19,676 - INFO - Container for psf__requests-1142 created: 9c95d7306ef33d3bb17f4083e8f88b6782a2585f8be0a83b96746275ed696eb0
+2026-11-28 03:13:19,828 - INFO - Container for psf__requests-1142 started: 9c95d7306ef33d3bb17f4083e8f88b6782a2585f8be0a83b96746275ed696eb0
+2026-11-28 03:13:19,830 - INFO - Intermediate patch for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-bm25-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\patch.diff, now applying to container...
+2026-11-28 03:13:20,247 - INFO - >>>>> Applied Patch:
+Checking patch requests/models.py...
+Applied patch requests/models.py cleanly.
+
+2026-11-28 03:13:20,498 - INFO - Git diff before:
+diff --git a/requests/models.py b/requests/models.py
+index 9926045..6c3e867 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -377,7 +377,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+                     else:
+                         content_type = 'application/x-www-form-urlencoded'
+ 
+-            self.prepare_content_length(body)
++            if body is not None:
++                self.prepare_content_length(body)
+ 
+             # Add content-type if it wasn't explicitly provided.
+             if (content_type) and (not 'content-type' in self.headers):
+2026-11-28 03:13:20,500 - INFO - Eval script for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-bm25-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\eval.sh; copying to container...
+2026-11-28 03:13:22,595 - INFO - Test runtime: 1.82 seconds
+2026-11-28 03:13:22,597 - INFO - Test output for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-bm25-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\test_output.txt
+2026-11-28 03:13:22,843 - INFO - Git diff after:
+diff --git a/requests/models.py b/requests/models.py
+index 9926045..6c3e867 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -377,7 +377,8 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+                     else:
+                         content_type = 'application/x-www-form-urlencoded'
+ 
+-            self.prepare_content_length(body)
++            if body is not None:
++                self.prepare_content_length(body)
+ 
+             # Add content-type if it wasn't explicitly provided.
+             if (content_type) and (not 'content-type' in self.headers):
+2026-11-28 03:13:22,843 - INFO - Grading answer for psf__requests-1142...
+2026-11-28 03:13:22,858 - INFO - report: {'psf__requests-1142': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_requests.py::RequestsTestCase::test_no_content_length'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_requests.py::RequestsTestCase::test_basic_building', 'test_requests.py::RequestsTestCase::test_entry_points', 'test_requests.py::RequestsTestCase::test_invalid_url', 'test_requests.py::RequestsTestCase::test_params_are_added_before_fragment', 'test_requests.py::RequestsTestCase::test_path_is_not_double_encoded'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for psf__requests-1142: resolved: True
+2026-11-28 03:13:22,859 - INFO - Stopping container sweb.eval.psf__requests-1142.p1-real-20261127T233952Z-c80497f0-c23-8720316e-bm25-E1-x01 through Docker SDK / Podman...
+2026-11-28 03:13:42,659 - INFO - Removing container sweb.eval.psf__requests-1142.p1-real-20261127T233952Z-c80497f0-c23-8720316e-bm25-E1-x01 through Docker SDK / Podman...

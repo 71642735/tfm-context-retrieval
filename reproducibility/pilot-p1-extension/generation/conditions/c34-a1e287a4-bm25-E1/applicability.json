@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.0918,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c34-a1e287a4-bm25-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "bm25",
+  "n_attempts": 1,
+  "pair_id": "c34-a1e287a4-bm25",
+  "patch_sha256": "63e92de7a23370aa2c02625eceddf4f98683f49e358f3460a41c74a2202eb9e3",
+  "paths": [
+    "yt_dlp/YoutubeDL.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "c6232447c2e9d4781c8f621187f3ff4f1f4c36f8375b739b2c924867a07c0678",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "yt-dlp__yt-dlp-9862",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

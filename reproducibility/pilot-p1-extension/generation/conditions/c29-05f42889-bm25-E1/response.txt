@@ -1,0 +1,8 @@
+FILE: sphinx/extension.py
+<<<<<<< SEARCH
+        if extension.version == 'unknown version' or reqversion > extension.version:
+=======
+        from packaging.version import Version
+        if (extension.version == 'unknown version' or
+                Version(reqversion) > Version(extension.version)):
+>>>>>>> REPLACE

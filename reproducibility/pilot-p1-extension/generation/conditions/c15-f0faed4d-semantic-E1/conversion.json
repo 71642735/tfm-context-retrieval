@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "scripts/affiliate_server.py",
+      "start_line": 444,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c15-f0faed4d-semantic-E1",
+  "detail": "",
+  "diff_sha256": "13c1614d6e50307c3f9c569aa80da45d100c6c609a8d4a9b61c1b8c7876a7a99",
+  "files": [
+    "scripts/affiliate_server.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "14844a56a9c07216c5a1aa1af200cf30fb05fe3bc7d2f7d61aa7ade6cabec4f3",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

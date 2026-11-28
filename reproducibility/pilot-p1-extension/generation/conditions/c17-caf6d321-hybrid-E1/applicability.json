@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.6183,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c17-caf6d321-hybrid-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "hybrid",
+  "n_attempts": 1,
+  "pair_id": "c17-caf6d321-hybrid",
+  "patch_sha256": "c7b4e681cd7c0a1127023b747cf4a14665953e98d0696b72ee3ceaafc4a39eec",
+  "paths": [
+    "lib/ansible/modules/async_wrapper.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "9a99e5a8e85d7f91a384a99c9c4ef7f98c78c670392f3d6e1585d94d7871eae9",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

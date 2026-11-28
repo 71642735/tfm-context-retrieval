@@ -1,0 +1,39 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (astropy/coordinates/builtin_frames/itrs.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "astropy/coordinates/builtin_frames/itrs.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    },
+    {
+      "index": 1,
+      "match_level": 0,
+      "path": "astropy/coordinates/builtin_frames/itrs.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c03-c0ecedb8-hybrid-E1",
+  "detail": "bloque 0 (astropy/coordinates/builtin_frames/itrs.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "48ceb6f2ca79974220637b519639381aad5f45063c4fd96b88aa733a01b73586",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

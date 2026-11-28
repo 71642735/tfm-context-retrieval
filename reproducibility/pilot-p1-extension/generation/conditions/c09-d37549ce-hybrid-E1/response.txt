@@ -1,0 +1,28 @@
+FILE: pylint/config/argument.py
+<<<<<<< SEARCH
+def _regexp_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+    """Transforms a comma separated list of regular expressions."""
+    patterns: list[Pattern[str]] = []
+    for pattern in value.split(","):
+        pattern = pattern.strip()
+        if pattern:
+            patterns.append(re.compile(pattern))
+    return tuple(patterns)
+=======
+def _regexp_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+    """Transforms a comma separated list of regular expressions."""
+    patterns: list[Pattern[str]] = []
+    for pattern in value.split(","):
+        pattern = pattern.strip()
+        if pattern:
+            # If a comma was inside curly braces or parentheses and split partway,
+            # we might want to check or we can handle escaping/re-joining.
+            # Wait, let's see how csv_transformer or other transformers handle it, or if we can support escaping or if regexes can contain commas.
+            # Wait, let's check what `_regexp_csv_transfomer` currently does or if there's a better way.
+            pass
+    # Wait, let's look at `pylint/config/argument.py` around line 106 if it's available or search for `_regexp_csv_transfomer`.
+    # Since `pylint/config/argument.py` is mentioned in the traceback:
+    # File "/home/lihu/.venv/lib/python3.10/site-packages/pylint/config/argument.py", line 106, in _regexp_csv_transfomer
+    #    patterns.append(re.compile(pattern))
+=======
+>>>>>>> REPLACE

@@ -1,0 +1,39 @@
+{
+  "arm": "E1",
+  "attempts": [],
+  "category": "model_output_error",
+  "cond_id": "c16-c77bdced-bm25-E1",
+  "filter": "G",
+  "functional": "not_applicable",
+  "git_version": "",
+  "input_artifact": null,
+  "method": "bm25",
+  "n_attempts": 0,
+  "pair_id": "c16-c77bdced-bm25",
+  "patch_sha256": null,
+  "paths": [],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "conversion:parse_error",
+  "response_sha256": "1f739d7ba184580590c108dd565879f764c6b38fabbcdef0e43e953379dba875",
+  "stage": "applicability",
+  "status": "not_applicable",
+  "synthetic": false,
+  "task_id": "instance_internetarchive__openlibrary-60725705782832a2cb22e17c49697948a42a9d03-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+  "upstream": {
+    "category": "model_output_error",
+    "stage": "conversion",
+    "status": "parse_error"
+  }
+}

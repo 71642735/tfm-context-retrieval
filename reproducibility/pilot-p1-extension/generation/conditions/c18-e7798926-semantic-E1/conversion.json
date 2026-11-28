@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `unittest.TestCase.tearDown` is incor'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c18-e7798926-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where `unittest.TestCase.tearDown` is incor'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "71eb3f97f30b2896d257f9d501ecc26dbcc90b7792b60a358565c079960a7636",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (sphinx/ext/viewcode.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "sphinx/ext/viewcode.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c02-e328c531-hybrid-E1",
+  "detail": "bloque 0 (sphinx/ext/viewcode.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "9b3110f355fba1ca27a29abfa5c11a7f6a692e60219d2a91689f8eb4bc60cee2",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

@@ -1,0 +1,107 @@
+diff --git a/openlibrary/core/vendors.py b/openlibrary/core/vendors.py
+--- a/openlibrary/core/vendors.py
++++ b/openlibrary/core/vendors.py
+@@ -311,13 +311,102 @@
+     param bool stage_import: stage the id_ for import if not in the cache.
+     :return: A single book item's metadata, or None.
+     """
+-    return cached_get_amazon_metadata(
++    metadata = cached_get_amazon_metadata(
+         id_,
+         id_type=id_type,
+         resources=resources,
+         high_priority=high_priority,
+         stage_import=stage_import,
+     )
++    if metadata:
++        return metadata
++
++    # Fallback to Google Books if Amazon lookup fails and we have an ISBN-13 (or valid 13-digit number)
++    isbn_13 = None
++    if id_type == 'isbn' and len(id_) == 13 and id_.isdigit():
++        isbn_13 = id_
++    elif id_type == 'asin' and len(id_) == 13 and id_.isdigit():
++        isbn_13 = id_
++
++    if not isbn_13 and len(id_) == 10 and id_.isdigit():
++        # Could convert ISBN-10 to ISBN-13 if needed, or if lookup was ISBN-10, try google books if we want
++        pass
++
++    if isbn_13:
++        if gb_metadata := get_google_books_metadata(isbn_13):
++            cleaned = clean_google_books_metadata_for_load(gb_metadata)
++            if cleaned and stage_import:
++                from openlibrary.models.import_item import ImportItem
++                ImportItem.stage(cleaned)
++            return cleaned
++
++    return None
++
++
++def get_google_books_metadata(isbn_13: str) -> dict | None:
++    """Fetch metadata from Google Books API using ISBN-13."""
++    import requests
++    url = f"https://www.googleapis.com/books/v1/volumes?q=isbn:{isbn_13}"
++    try:
++        response = requests.get(url, timeout=10)
++        response.raise_for_status()
++        data = response.json()
++        items = data.get("items", [])
++        if len(items) == 1:
++            return items[0].get("volumeInfo")
++    except Exception:
++        pass
++    return None
++
++
++def clean_google_books_metadata_for_load(volume_info: dict) -> dict | None:
++    """Clean Google Books volumeInfo into a format suitable for import."""
++    if not volume_info:
++        return None
++
++    title = volume_info.get("title")
++    subtitle = volume_info.get("subtitle")
++    authors = volume_info.get("authors")
++    publisher = volume_info.get("publisher")
++    published_date = volume_info.get("publishedDate")
++    page_count = volume_info.get("pageCount")
++    description = volume_info.get("description")
++
++    # Extract ISBN-13 if present in industryIdentifiers
++    isbn_13 = None
++    isbn_10 = None
++    for ident in volume_info.get("industryIdentifiers", []):
++        if ident.get("type") == "ISBN_13":
++            isbn_13 = ident.get("identifier")
++        elif ident.get("type") == "ISBN_10":
++            isbn_10 = ident.get("identifier")
++
++    if not isbn_13:
++        return None
++
++    conforming_metadata: dict[str, Any] = {
++        'title': title,
++        'source_records': [f"google_books:{isbn_13}"],
++    }
++    if subtitle:
++        conforming_metadata['subtitle'] = subtitle
++        conforming_metadata['full_title'] = f"{title}: {subtitle}"
++    if authors:
++        conforming_metadata['authors'] = authors
++    if publisher:
++        conforming_metadata['publishers'] = [publisher]
++    if published_date:
++        conforming_metadata['publish_date'] = published_date
++    if page_count:
++        conforming_metadata['number_of_pages'] = page_count
++    if description:
++        conforming_metadata['description'] = description
++    if isbn_13:
++        conforming_metadata['isbn_13'] = [isbn_13]
++    if isbn_10:
++        conforming_metadata['isbn_10'] = [isbn_10]
++
++    return conforming_metadata
+ 
+ 
+ def search_amazon(title: str = '', author: str = '') -> dict:  # type: ignore[empty-body]

@@ -1,0 +1,140 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv-polybench\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\p1_polybench_launcher.py', '--instance-id', 'Significant-Gravitas__AutoGPT-4652', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c13-cbf28b32-semantic-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\05_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c13-cbf28b32-semantic-E1-x01']
+returncode: 1
+--- stdout ---
+[p1-launcher] DockerManager.copy_file_to_container sustituido (borrado del temporal tras cerrarlo); runner original sin modificar
+[polybench] instance_id=Significant-Gravitas__AutoGPT-4652
+[polybench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c13-cbf28b32-semantic-E1-x01\dataset.csv
+[polybench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c13-cbf28b32-semantic-E1-x01\predictions.jsonl
+
+--- stderr ---
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\tree_sitter\__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+
+Filter:   0%|          | 0/2110 [00:00<?, ? examples/s]
+Filter:  95%|█████████▍| 2000/2110 [00:00<00:00, 13147.36 examples/s]
+Filter: 100%|██████████| 2110/2110 [00:00<00:00, 11967.49 examples/s]
+2026-11-28 02:01:47.981 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:333 - Remaining samples to evaluate: 1
+2026-11-28 02:01:47.981 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:336 - Building base images...
+2026-11-28 02:01:48.015 | INFO     | poly_bench_evaluation.docker_utils:try_pull_prebuilt_image:53 - Attempting to pull pre-built image: ghcr.io/timesler/swe-polybench.eval.x86_64.significant-gravitas__autogpt-4652:latest
+2026-11-28 02:02:11.673 | INFO     | poly_bench_evaluation.docker_utils:try_pull_prebuilt_image:65 - Successfully pulled and tagged pre-built image for Significant-Gravitas__AutoGPT-4652
+2026-11-28 02:02:11.673 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_instance:130 - Successfully pulled pre-built image from GHCR: polybench_python_significant-gravitas__autogpt-4652
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\docker_utils.py", line 412, in _get_workdir_from_image
+    image = self.client.images.get(self.full_image_uri)
+                                   ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DockerManager' object has no attribute 'full_image_uri'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1395, in getresponse
+    response.begin()
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\p1_polybench_launcher.py", line 83, in <module>
+    main()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\p1_polybench_launcher.py", line 79, in main
+    runpy.run_path(str(RUNNER), run_name="__main__")
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\src\downstream\polybench_runner.py", line 97, in <module>
+    main()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\src\downstream\polybench_runner.py", line 64, in main
+    evaluate_predictions(
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 385, in evaluate_predictions
+    results_list = list(results)  # noqa: F841
+                   ^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 370, in process_wrapper
+    return evaluate_instance(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 172, in evaluate_instance
+    docker_manager.create_container()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\docker_utils.py", line 126, in create_container
+    working_dir=self._get_workdir_from_image(),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\docker_utils.py", line 414, in _get_workdir_from_image
+    image = self.client.images.get(self.image_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\models\images.py", line 333, in get
+    return self.prepare_model(self.client.api.inspect_image(name))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\image.py", line 252, in inspect_image
+    self._get(self._url("/images/{0}/json", image)), True
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\utils\decorators.py", line 44, in inner
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\client.py", line 246, in _get
+    return self.get(url, **self._set_request_timeout(kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+

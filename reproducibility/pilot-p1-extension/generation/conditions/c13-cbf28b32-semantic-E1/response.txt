@@ -1,0 +1,26 @@
+FILE: autogpt/llm/chat.py
+<<<<<<< SEARCH
+    # Update & add summary of trimmed messages
+    if len(agent.history) > 0:
+        new_summary_message, trimmed_messages = agent.history.trim_messages(
+            current_message_chain=list(message_sequence),
+        )
+        tokens_to_add = count_message_tokens([new_summary_message], model)
+        message_sequence.insert(insertion_index, new_summary_message)
+        current_tokens_used += tokens_to_add - 500
+=======
+    # Update & add summary of trimmed messages
+    if len(agent.history) > 0:
+        new_summary_message, trimmed_messages = agent.history.trim_messages(
+            current_message_chain=list(message_sequence),
+        )
+        tokens_to_add = count_message_tokens([new_summary_message], model)
+        message_sequence.insert(insertion_index, new_summary_message)
+        current_tokens_used += tokens_to_add - 500
+
+    # Ensure current_tokens_used does not exceed send_token_limit by truncating history further if needed
+    while current_tokens_used > send_token_limit and len(message_sequence) > insertion_index + 1:
+        # Remove the oldest message from the history block we inserted (right after insertion_index)
+        removed_msg = message_sequence.pop(insertion_index)
+        current_tokens_used -= count_message_tokens([removed_msg], model)
+>>>>>>> REPLACE

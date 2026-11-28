@@ -1,0 +1,23 @@
+ref: ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609:latest
+returncode: 125
+--- salida ---
+
+Trying to pull ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609:latest...
+Getting image source signatures
+Copying blob sha256:429d7420787fa8c9314acfbbd3727f3d5028668577e0855e7db90446bf3319de
+Copying blob sha256:030d7bdc20a63e3d22192b292d006a69fa3333949f536d62865d1bd0506685cc
+Copying blob sha256:3971691a363796c39467aae4cdce6ef773273fe6bfc67154d01e1b589befb912
+Copying blob sha256:302e3ee498053a7b5332ac79e8efebec16e900289fc1ecd1c754ce8fa047fcab
+Copying blob sha256:0387add923ee2b2bde81d4cb9bd4f602e41d8c3faf3baeead3858e13acab3d8e
+Copying blob sha256:a3f1dfe736c5f959143f23d75ab522a60be2da902efac236f4fb2a153cc14a5d
+Copying blob sha256:92de84aba8d86c257b3cc154f9dd101bd9d515f07105e73bb3395f183c504c4d
+Copying blob sha256:4a737ccc42399b8f2dd9a054e8e7c0a92b842bade6ee6d8fb96cbe3a39f81687
+Copying blob sha256:ea2761a93fb3a3af8de7c32cb1186c6f60385da6b42ad049667c0255f2ec7cf8
+Copying blob sha256:a3a5a4ee4bee32fd269df6da59c3ee0f0532e91fb34a822b346bf5d9e2ca5cd3
+Copying blob sha256:6245c6a88ff9b34966974eed9cb12f881bc3d749df60a56773a70e35ca64eff8
+Copying blob sha256:ca385c610e4b206d62ba04dca505863b47033006f4e77dea90ad32343bcd8350
+Copying blob sha256:6dde09961a69255962d60b0ec913938cc72924cc8a79194293f8dac45c9e5679
+Copying blob sha256:7647cace20eb2ab0a1390a54500d4761ded2d8e1e7a30412e7f2899229b40dc2
+Copying blob sha256:268d13ed9e82a44367f335839f02fce27148cd45bb9e198bedbf639a02986e16
+Error: unable to copy from source docker://ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609:latest:  (dest: unlinkat /var/tmp/container_images_storage2626393059/6: read-only file system): writing blob: storing blob to file "/var/tmp/container_images_storage2626393059/10": write /var/tmp/container_images_storage2626393059/10: read-only file system
+

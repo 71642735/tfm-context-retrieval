@@ -1,0 +1,4 @@
+﻿subuid: user:524288:1000000
+subgid: user:524288:1000000
+containers.conf: [containers] pids_limit = 0
+copias en la VM: /etc/subuid.bak-ti012 y /etc/subgid.bak-ti012

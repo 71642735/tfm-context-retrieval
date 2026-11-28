@@ -1,0 +1,27 @@
+diff --git a/langchain/agents/chat/output_parser.py b/langchain/agents/chat/output_parser.py
+--- a/langchain/agents/chat/output_parser.py
++++ b/langchain/agents/chat/output_parser.py
+@@ -13,10 +13,22 @@
+         return FORMAT_INSTRUCTIONS
+ 
+     def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+-        if FINAL_ANSWER_ACTION in text:
++        includes_answer = FINAL_ANSWER_ACTION in text
++        try:
++            action = text.split("```")[1]
++            response = json.loads(action.strip())
++            includes_action = True
++        except Exception:
++            includes_action = False
++
++        if includes_answer and includes_action:
++            raise OutputParserException(f"Could not parse LLM output: {text}")
++
++        if includes_answer:
+             return AgentFinish(
+                 {"output": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+             )
++        
+         try:
+             action = text.split("```")[1]
+             response = json.loads(action.strip())

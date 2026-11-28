@@ -1,0 +1,1 @@
+I cannot produce the solution because the specific file containing `PydanticOutputParser` and `PYDANTIC_FORMAT_INSTRUCTIONS` (likely `langchain/output_parsers/pydantic.py`) is not included in the retrieved context chunks.

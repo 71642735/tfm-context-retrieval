@@ -1,0 +1,20 @@
+diff --git a/qutebrowser/misc/utilcmds.py b/qutebrowser/misc/utilcmds.py
+--- a/qutebrowser/misc/utilcmds.py
++++ b/qutebrowser/misc/utilcmds.py
+@@ -60,6 +60,8 @@
+ @cmdutils.register(maxsplit=1, no_cmd_split=True, no_replace_variables=True)
+ @cmdutils.argument('win_id', value=cmdutils.Value.win_id)
+ @cmdutils.argument('count', value=cmdutils.Value.count)
++@cmdutils.register(name='cmd-repeat', deprecated_name='repeat')
++@cmdutils.argument('command', completions='command')
+ def repeat(times: int, command: str, win_id: int, count: int = None) -> None:
+     """Repeat a given command.
+ 
+@@ -187,6 +189,7 @@
+ @cmdutils.register()
+ @cmdutils.argument('win_id', value=cmdutils.Value.win_id)
+ @cmdutils.argument('count', value=cmdutils.Value.count)
++@cmdutils.register(name='cmd-repeat-last', deprecated_name='repeat-command')
+ def repeat_command(win_id: int, count: int = None) -> None:
+     """Repeat the last executed command.
+ 

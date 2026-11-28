@@ -1,0 +1,13 @@
+FILE: src/flask/blueprints.py
+<<<<<<< SEARCH
+        self.name = name
+        self.import_name = import_name
+        self.static_folder = static_folder
+=======
+        if not name:
+            raise ValueError("Blueprint name cannot be empty.")
+
+        self.name = name
+        self.import_name = import_name
+        self.static_folder = static_folder
+>>>>>>> REPLACE

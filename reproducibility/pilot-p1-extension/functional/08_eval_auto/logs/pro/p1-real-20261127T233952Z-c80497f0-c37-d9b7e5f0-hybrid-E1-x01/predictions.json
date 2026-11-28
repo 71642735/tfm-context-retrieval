@@ -1,0 +1,7 @@
+[
+  {
+    "instance_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+    "patch": "diff --git a/qutebrowser/misc/utilcmds.py b/qutebrowser/misc/utilcmds.py\n--- a/qutebrowser/misc/utilcmds.py\n+++ b/qutebrowser/misc/utilcmds.py\n@@ -60,6 +60,8 @@\n @cmdutils.register(maxsplit=1, no_cmd_split=True, no_replace_variables=True)\n @cmdutils.argument('win_id', value=cmdutils.Value.win_id)\n @cmdutils.argument('count', value=cmdutils.Value.count)\n+@cmdutils.register(name='cmd-repeat', deprecated_name='repeat')\n+@cmdutils.argument('command', completions='command')\n def repeat(times: int, command: str, win_id: int, count: int = None) -> None:\n     \"\"\"Repeat a given command.\n \n@@ -187,6 +189,7 @@\n @cmdutils.register()\n @cmdutils.argument('win_id', value=cmdutils.Value.win_id)\n @cmdutils.argument('count', value=cmdutils.Value.count)\n+@cmdutils.register(name='cmd-repeat-last', deprecated_name='repeat-command')\n def repeat_command(win_id: int, count: int = None) -> None:\n     \"\"\"Repeat the last executed command.\n \n",
+    "prefix": "tfm"
+  }
+]

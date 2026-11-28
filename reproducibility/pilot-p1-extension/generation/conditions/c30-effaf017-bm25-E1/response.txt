@@ -1,0 +1,8 @@
+FILE: langchain/output_parsers/pydantic.py
+<<<<<<< SEARCH
+            json_object = json.loads(json_str)
+            return self.pydantic_object.parse_obj(json_object)
+=======
+            json_object = json.loads(json_str, strict=False)
+            return self.pydantic_object.parse_obj(json_object)
+>>>>>>> REPLACE

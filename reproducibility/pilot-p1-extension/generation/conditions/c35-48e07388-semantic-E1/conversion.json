@@ -1,0 +1,41 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "lib/ansible/executor/process/worker.py",
+      "start_line": 93,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "lib/ansible/executor/process/worker.py",
+      "start_line": 142,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c35-48e07388-semantic-E1",
+  "detail": "",
+  "diff_sha256": "96786ceb044a044389ece4eee3319de757d1fc1ac7f1eae9b95304531293e68d",
+  "files": [
+    "lib/ansible/executor/process/worker.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "7f0ceda7a855a18522349796c8f8e16c26c0385369363309def20294329b4cd5",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

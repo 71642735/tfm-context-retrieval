@@ -1,0 +1,85 @@
+diff --git a/lib/ansible/modules/async_wrapper.py b/lib/ansible/modules/async_wrapper.py
+--- a/lib/ansible/modules/async_wrapper.py
++++ b/lib/ansible/modules/async_wrapper.py
+@@ -238,7 +238,7 @@
+         _make_temp_dir(jobdir)
+     except Exception as e:
+         print(json.dumps({
+-            "failed": 1,
++            "failed": True,
+             "msg": "could not create: %s - %s" % (jobdir, to_text(e)),
+             "exception": to_text(traceback.format_exc()),
+         }))
+@@ -248,7 +248,18 @@
+     # running which immediately forks a supervisory timing process
+ 
+     try:
+-        pid = os.fork()
++        try:
++            pid = os.fork()
++        except OSError as e:
++            print(json.dumps({
++                "failed": True,
++                "ansible_job_id": jid,
++                "results_file": job_path,
++                "msg": "FATAL ERROR: fork failed: %s" % to_text(e),
++                "exception": to_text(traceback.format_exc()),
++            }))
++            sys.exit(1)
++
+         if pid:
+             # Notify the overlord that the async process started
+ 
+@@ -288,7 +299,23 @@
+             # we are now daemonized, create a supervisory process
+             notice("Starting module and watcher")
+ 
+-            sub_pid = os.fork()
++            try:
++                sub_pid = os.fork()
++            except OSError as e:
++                notice("error: fork failed: %s" % e)
++                job_result = dict(
++                    failed=True,
++                    ansible_job_id=jid,
++                    msg="FATAL ERROR: fork failed: %s" % to_text(e),
++                    exception=to_text(traceback.format_exc()),
++                )
++                try:
++                    with open(job_path, 'w') as f:
++                        f.write(json.dumps(job_result))
++                except Exception:
++                    pass
++                sys.exit(1)
++
+             if sub_pid:
+                 # close off inherited pipe handles
+                 ipc_watcher.close()
+@@ -311,6 +338,18 @@
+                         os.killpg(sub_pid, signal.SIGKILL)
+                         notice("Sent kill to group %s " % sub_pid)
+                         time.sleep(1)
++                        if not os.path.exists(job_path):
++                            job_result = dict(
++                                failed=True,
++                                ansible_job_id=jid,
++                                msg="Module timed out after %s seconds" % time_limit,
++                                pid=sub_pid,
++                            )
++                            try:
++                                with open(job_path, 'w') as f:
++                                    f.write(json.dumps(job_result))
++                            except Exception:
++                                pass
+                         if not preserve_tmp:
+                             shutil.rmtree(os.path.dirname(wrapped_module), True)
+                         sys.exit(0)
+@@ -335,6 +374,8 @@
+         notice("error: %s" % e)
+         print(json.dumps({
+             "failed": True,
++            "ansible_job_id": jid,
++            "results_file": job_path,
+             "msg": "FATAL ERROR: %s" % e
+         }))
+         sys.exit(1)

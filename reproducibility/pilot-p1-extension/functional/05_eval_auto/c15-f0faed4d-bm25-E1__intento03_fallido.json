@@ -1,0 +1,11 @@
+{
+  "cond_id": "c15-f0faed4d-bm25-E1",
+  "task_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x03",
+  "infrastructure_error": "Pro: runner con codigo de salida 1: RuntimeError: SWE-bench Pro evaluator reported an infrastructure exception instead of a valid experimental result.",
+  "seconds": 45.7,
+  "round": 30,
+  "attempt_no": 3,
+  "disk_free_gb_after": 5.44
+}

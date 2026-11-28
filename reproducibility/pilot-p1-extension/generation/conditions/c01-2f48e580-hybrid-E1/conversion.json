@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where requests with binary payloads fail du'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c01-2f48e580-hybrid-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where requests with binary payloads fail du'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "be04e93937cca3774902965c105b032de03cf7e0b5e1b6aaf8af7e8d43d9c735",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

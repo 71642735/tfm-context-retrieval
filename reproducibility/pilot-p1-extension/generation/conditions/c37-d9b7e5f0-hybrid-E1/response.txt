@@ -1,0 +1,15 @@
+FILE: qutebrowser/misc/utilcmds.py
+<<<<<<< SEARCH
+def repeat(times: int, command: str, win_id: int, count: int = None) -> None:
+=======
+@cmdutils.register(name='cmd-repeat', deprecated_name='repeat')
+@cmdutils.argument('command', completions='command')
+def repeat(times: int, command: str, win_id: int, count: int = None) -> None:
+>>>>>>> REPLACE
+FILE: qutebrowser/misc/utilcmds.py
+<<<<<<< SEARCH
+def repeat_command(win_id: int, count: int = None) -> None:
+=======
+@cmdutils.register(name='cmd-repeat-last', deprecated_name='repeat-command')
+def repeat_command(win_id: int, count: int = None) -> None:
+>>>>>>> REPLACE

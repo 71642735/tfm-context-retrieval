@@ -1,0 +1,4 @@
+# run_label: p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-hybrid-E1-x01
+# container_id: 5de259c9a2612fbc180856b2500719b40603386b259edc9771f63ed9428f3cc3
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_extension_functional/06_eval_auto/logs/pro/p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-hybrid-E1-x01/results/instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda
+# ---

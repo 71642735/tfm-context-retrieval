@@ -1,0 +1,30 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\src\\downstream\\probench_runner.py', '--instance-id', 'instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c37-d9b7e5f0-bm25-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-bm25-E1-x01', '--probench-root', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\external\\SWE-bench_Pro']
+returncode: 0
+--- stdout ---
+[probench] LF workspace compatibility already applied
+[probench] instance_id=instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba
+[probench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\08_eval_auto\logs\pro\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-bm25-E1-x01\dataset.csv
+[probench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\08_eval_auto\logs\pro\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-bm25-E1-x01\predictions.json
+[probench] evaluator=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-bench_Pro\swe_bench_pro_eval.py
+Running local-docker evaluation for instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba
+Using Docker Hub image: jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba
+Overall accuracy:  0.0
+
+TFM_PROBENCH_RESULT={"instance_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba", "resolved": false, "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-bm25-E1-x01\\results\\eval_results.json"}
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Filter:   0%|          | 0/731 [00:00<?, ? examples/s]
+Filter: 100%|██████████| 731/731 [00:00<00:00, 13826.86 examples/s]
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+Accuracy: 0.00%:   0%|          | 0/1 [00:03<?, ?it/s]
+Accuracy: 0.00%: 100%|██████████| 1/1 [00:03<00:00,  3.97s/it]
+Accuracy: 0.00%: 100%|██████████| 1/1 [00:03<00:00,  3.97s/it]
+
+

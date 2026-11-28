@@ -1,0 +1,12 @@
+[2026-11-28T02:03:58Z] start tasks_with_pending=17 conditions_pending=40 deadline=2026-12-01T23:59:00 remove_downloaded=False dry_run=False
+[2026-11-28T02:04:02Z] start_check_ok 
+[2026-11-28T02:04:08Z] task_start task=instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4 round=30 source=Pro conditions=['c15-f0faed4d-bm25-E1', 'c15-f0faed4d-hybrid-E1', 'c15-f0faed4d-semantic-E1'] image_local=False host_free_gb=5.47 vm_slack_gb=1.97
+[2026-11-28T02:04:41Z] image_pull task=instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4 ref=docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda attempt=1 rc=0 seconds=32.6 error=None disk_gb=5.24
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+[2026-11-28T02:05:06Z] condition cond=c15-f0faed4d-bm25-E1 result=not_resolved apply_status=applied file=c15-f0faed4d-bm25-E1.json error=None seconds=23.6 disk_gb=5.24
+[2026-11-28T02:05:23Z] condition cond=c15-f0faed4d-hybrid-E1 result=indeterminado apply_status=unknown file=c15-f0faed4d-hybrid-E1.json error=None seconds=17.3 disk_gb=4.74
+[2026-11-28T02:05:38Z] condition cond=c15-f0faed4d-semantic-E1 result=not_resolved apply_status=applied file=c15-f0faed4d-semantic-E1.json error=None seconds=15.0 disk_gb=4.74
+[2026-11-28T02:05:39Z] paused tasks_done=1 results={'not_resolved': 2, 'indeterminado': 1}

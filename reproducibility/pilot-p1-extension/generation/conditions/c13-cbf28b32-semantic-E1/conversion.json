@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "autogpt/llm/chat.py",
+      "start_line": 110,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c13-cbf28b32-semantic-E1",
+  "detail": "",
+  "diff_sha256": "7d3175fe4676e7912989cb061a40064494e57ee2237d51fe84ce1b6d78857277",
+  "files": [
+    "autogpt/llm/chat.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "14a82851f466f096b3f2a7fe8eff0081467fd6678a487b49d311825856e9678b",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

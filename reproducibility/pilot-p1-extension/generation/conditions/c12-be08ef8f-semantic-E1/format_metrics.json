@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c12-be08ef8f-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where `ax1` data limits get replaced by `in'",
+    "parseable": false
+  },
+  "response_sha256": "356cb5811984a56bcbd186b9d978742ca75b58c115c9e3027d762ded21138f09",
+  "synthetic": false,
+  "wraps_response": false
+}

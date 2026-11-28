@@ -1,0 +1,37 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv-polybench\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\p1_polybench_launcher.py', '--instance-id', 'keras-team__keras-19201', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c05-66b5a685-bm25-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\04_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x04']
+returncode: 0
+--- stdout ---
+[p1-launcher] DockerManager.copy_file_to_container sustituido (borrado del temporal tras cerrarlo); runner original sin modificar
+[polybench] instance_id=keras-team__keras-19201
+[polybench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\04_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x04\dataset.csv
+[polybench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\04_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x04\predictions.jsonl
+Total resolved: 0/1
+Total pass rate: 0.00%
+
+Pass rate by language:
+Python: 0/1 (0.0%)
+
+Pass rate by task category:
+Bug Fix: 0/1 (0.0%)
+
+File retrieval metrics by language:
+          file_recall  file_precision  file_f1
+language                                      
+Python            0.0             0.0      0.0
+
+File retrieval metrics overall:
+file_recall       0.0
+file_precision    0.0
+file_f1           0.0
+TFM_POLYBENCH_RESULT={"instance_id": "keras-team__keras-19201", "resolved": false, "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\04_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x04\\results\\keras-team__keras-19201_result.json"}
+
+--- stderr ---
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\tree_sitter\__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+[32m2026-11-28 01:51:45.986[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_predictions[0m:[36m333[0m - [1mRemaining samples to evaluate: 1[0m
+[32m2026-11-28 01:51:45.986[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_predictions[0m:[36m336[0m - [1mBuilding base images...[0m
+[32m2026-11-28 01:51:46.019[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_instance[0m:[36m128[0m - [1mUsing existing local image: polybench_python_keras-team__keras-19201[0m
+[32m2026-11-28 01:51:57.238[0m | [34m[1mDEBUG   [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_instance[0m:[36m210[0m - [34m[1mpatch error for instance id: keras-team__keras-19201[0m
+[32m2026-11-28 01:51:57.239[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.run_evaluation[0m:[36mevaluate_instance[0m:[36m213[0m - [1mpatch apply error for instance id: keras-team__keras-19201[0m
+[32m2026-11-28 01:51:57.273[0m | [1mINFO    [0m | [36mpoly_bench_evaluation.scoring[0m:[36maggregate_logs[0m:[36m256[0m - [1mWriting aggregated results to result.json[0m
+

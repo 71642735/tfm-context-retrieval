@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "lib/ansible/modules/async_wrapper.py",
+      "start_line": 237,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c17-caf6d321-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "c7b4e681cd7c0a1127023b747cf4a14665953e98d0696b72ee3ceaafc4a39eec",
+  "files": [
+    "lib/ansible/modules/async_wrapper.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "9a99e5a8e85d7f91a384a99c9c4ef7f98c78c670392f3d6e1585d94d7871eae9",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

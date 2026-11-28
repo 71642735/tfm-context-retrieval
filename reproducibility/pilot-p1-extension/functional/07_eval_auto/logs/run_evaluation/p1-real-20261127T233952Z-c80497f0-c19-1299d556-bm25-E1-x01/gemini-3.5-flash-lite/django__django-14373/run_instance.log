@@ -1,0 +1,44 @@
+2026-11-28 03:08:46,019 - INFO - Creating container for django__django-14373...
+2026-11-28 03:08:46,049 - INFO - Container for django__django-14373 created: 181b235fa93bc03627a0374dd01f13ee17ff51fe5bb42bf64f7113cdca8d833d
+2026-11-28 03:08:46,143 - INFO - Container for django__django-14373 started: 181b235fa93bc03627a0374dd01f13ee17ff51fe5bb42bf64f7113cdca8d833d
+2026-11-28 03:08:46,145 - INFO - Intermediate patch for django__django-14373 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c19-1299d556-bm25-E1-x01\gemini-3.5-flash-lite\django__django-14373\patch.diff, now applying to container...
+2026-11-28 03:08:46,527 - INFO - >>>>> Applied Patch:
+Checking patch django/utils/dateformat.py...
+Applied patch django/utils/dateformat.py cleanly.
+
+2026-11-28 03:08:47,155 - INFO - Git diff before:
+diff --git a/django/utils/dateformat.py b/django/utils/dateformat.py
+index 38e89c47bb..7185c6921c 100644
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -314,7 +314,7 @@ class DateFormat(TimeFormat):
+ 
+     def Y(self):
+         "Year, 4 digits; e.g. '1999'"
+-        return self.data.year
++        return '%04d' % self.data.year
+ 
+     def z(self):
+         """Day of the year, i.e. 1 to 366."""
+2026-11-28 03:08:47,157 - INFO - Eval script for django__django-14373 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c19-1299d556-bm25-E1-x01\gemini-3.5-flash-lite\django__django-14373\eval.sh; copying to container...
+2026-11-28 03:08:51,607 - INFO - Test runtime: 4.15 seconds
+2026-11-28 03:08:51,608 - INFO - Test output for django__django-14373 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c19-1299d556-bm25-E1-x01\gemini-3.5-flash-lite\django__django-14373\test_output.txt
+2026-11-28 03:08:51,807 - INFO - Git diff after:
+diff --git a/django/utils/dateformat.py b/django/utils/dateformat.py
+index 38e89c47bb..7185c6921c 100644
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -314,7 +314,7 @@ class DateFormat(TimeFormat):
+ 
+     def Y(self):
+         "Year, 4 digits; e.g. '1999'"
+-        return self.data.year
++        return '%04d' % self.data.year
+ 
+     def z(self):
+         """Day of the year, i.e. 1 to 366."""
+2026-11-28 03:08:51,807 - INFO - Grading answer for django__django-14373...
+2026-11-28 03:08:51,817 - INFO - report: {'django__django-14373': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_Y_format_year_before_1000 (utils_tests.test_dateformat.DateFormatTests)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_am_pm (utils_tests.test_dateformat.DateFormatTests)', 'test_date (utils_tests.test_dateformat.DateFormatTests)', 'test_date_formats (utils_tests.test_dateformat.DateFormatTests)', 'test_dateformat (utils_tests.test_dateformat.DateFormatTests)', 'test_datetime_with_local_tzinfo (utils_tests.test_dateformat.DateFormatTests)', 'test_datetime_with_tzinfo (utils_tests.test_dateformat.DateFormatTests)', 'test_day_of_year_leap (utils_tests.test_dateformat.DateFormatTests)', 'test_empty_format (utils_tests.test_dateformat.DateFormatTests)', 'test_epoch (utils_tests.test_dateformat.DateFormatTests)', 'test_futuredates (utils_tests.test_dateformat.DateFormatTests)', 'test_invalid_time_format_specifiers (utils_tests.test_dateformat.DateFormatTests)', 'test_microsecond (utils_tests.test_dateformat.DateFormatTests)', 'test_naive_ambiguous_datetime (utils_tests.test_dateformat.DateFormatTests)', 'test_naive_datetime (utils_tests.test_dateformat.DateFormatTests)', 'test_r_format_with_non_en_locale (utils_tests.test_dateformat.DateFormatTests)', 'test_time_formats (utils_tests.test_dateformat.DateFormatTests)', 'test_timezones (utils_tests.test_dateformat.DateFormatTests)', 'test_twelve_hour_format (utils_tests.test_dateformat.DateFormatTests)', 'test_y_format_year_before_1000 (utils_tests.test_dateformat.DateFormatTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14373: resolved: True
+2026-11-28 03:08:51,818 - INFO - Stopping container sweb.eval.django__django-14373.p1-real-20261127T233952Z-c80497f0-c19-1299d556-bm25-E1-x01 through Docker SDK / Podman...
+2026-11-28 03:09:11,515 - INFO - Removing container sweb.eval.django__django-14373.p1-real-20261127T233952Z-c80497f0-c19-1299d556-bm25-E1-x01 through Docker SDK / Podman...

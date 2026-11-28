@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "yt_dlp/__init__.py",
+      "start_line": 930,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-fae5cc47-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "8b25a4dca4674d374e91b1a97d3e441ce613647ad3cbb0be49ecd29bc9e69a3c",
+  "files": [
+    "yt_dlp/__init__.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "61de356d956365fd5c952f9ac31025c1dde2a88b4c54cdaa39f9dea0728953f4",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

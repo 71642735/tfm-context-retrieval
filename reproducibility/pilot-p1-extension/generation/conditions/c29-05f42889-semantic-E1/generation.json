@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c29-05f42889-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:56:03.504734Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c29-05f42889-semantic",
+  "prompt_sha256": "a5a3a93eda5e0ca896851b17b77fb426c8371a3bb41302f7309304adb11170cc",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 492,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 492,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "8f69f7de7efb9279b6c388da0397182e07f10a71f00ff0113eb03b45fa392eaf",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:56:02.571693Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "sphinx-doc__sphinx-9711",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 6526,
+    "output": 119,
+    "thinking": 0,
+    "total": 6645
+  }
+}

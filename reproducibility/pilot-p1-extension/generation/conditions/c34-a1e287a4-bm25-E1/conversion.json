@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "yt_dlp/YoutubeDL.py",
+      "start_line": 2193,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c34-a1e287a4-bm25-E1",
+  "detail": "",
+  "diff_sha256": "63e92de7a23370aa2c02625eceddf4f98683f49e358f3460a41c74a2202eb9e3",
+  "files": [
+    "yt_dlp/YoutubeDL.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "c6232447c2e9d4781c8f621187f3ff4f1f4c36f8375b739b2c924867a07c0678",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

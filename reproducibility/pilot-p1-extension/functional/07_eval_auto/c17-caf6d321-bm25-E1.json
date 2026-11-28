@@ -1,0 +1,69 @@
+{
+  "cond_id": "c17-caf6d321-bm25-E1",
+  "task_id": "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "p1_pro_container_log",
+    "evaluator": "swebench:Pro",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "salida de `git apply -v` del entryscript oficial (log del contenedor)",
+    "patch_sha256": "42b5c54f5ba9e36817df6cd32842ccdc05d3f4e208af1e4e9dd78859afa234c5",
+    "container_id": "8e1e94bc396862613bd150b9475aa56f61e98cfba98eee942d71344298463c13",
+    "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\07_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01\\container_log.txt",
+    "container_patch_sha256": "42b5c54f5ba9e36817df6cd32842ccdc05d3f4e208af1e4e9dd78859afa234c5",
+    "container_patch_identical_to_original": true,
+    "apply_observation": "{'applied': True, 'reason': 'todas las secciones del parche constan como aplicadas y sin errores', 'sections_expected': 1, 'files_expected': {'lib/ansible/modules/async_wrapper.py': 1}, 'files_applied': {'lib/ansible/modules/async_wrapper.py': 1}, 'applied_lines': ['lib/ansible/modules/async_wrapper.py'], 'error_lines': []}"
+  },
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "42b5c54f5ba9e36817df6cd32842ccdc05d3f4e208af1e4e9dd78859afa234c5",
+      "base_commit": "8502c2302871e35e59fb7092b4b01b937c934031",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "8e1e94bc396862613bd150b9475aa56f61e98cfba98eee942d71344298463c13",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\07_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01\\container_log.txt",
+      "container_patch_sha256": "42b5c54f5ba9e36817df6cd32842ccdc05d3f4e208af1e4e9dd78859afa234c5",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 1,
+        "files_expected": {
+          "lib/ansible/modules/async_wrapper.py": 1
+        },
+        "files_applied": {
+          "lib/ansible/modules/async_wrapper.py": 1
+        },
+        "applied_lines": [
+          "lib/ansible/modules/async_wrapper.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "conclusive": true,
+  "seconds": 25.1,
+  "round": 30,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.74
+}

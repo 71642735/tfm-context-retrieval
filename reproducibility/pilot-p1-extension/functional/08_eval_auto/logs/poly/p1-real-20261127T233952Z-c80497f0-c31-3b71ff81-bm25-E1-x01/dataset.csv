@@ -1,0 +1,283 @@
+repo,pull_number,instance_id,issue_numbers,base_commit,patch,test_patch,problem_statement,hints_text,created_at,language,Dockerfile,P2P,F2P,F2F,test_command,task_category,is_no_nodes,is_func_only,is_class_only,is_mixed,num_func_changes,num_class_changes,num_nodes,is_single_func,is_single_class,modified_nodes
+langchain-ai/langchain,5609.0,langchain-ai__langchain-5609,['5601'],28d6277396013a16613008647c312bbd6c4623cc,"diff --git a/langchain/agents/chat/output_parser.py b/langchain/agents/chat/output_parser.py
+--- a/langchain/agents/chat/output_parser.py
++++ b/langchain/agents/chat/output_parser.py
+@@ -13,17 +13,24 @@ def get_format_instructions(self) -> str:
+         return FORMAT_INSTRUCTIONS
+ 
+     def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+-        if FINAL_ANSWER_ACTION in text:
+-            return AgentFinish(
+-                {""output"": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+-            )
++        includes_answer = FINAL_ANSWER_ACTION in text
+         try:
+             action = text.split(""```"")[1]
+             response = json.loads(action.strip())
++            includes_action = ""action"" in response and ""action_input"" in response
++            if includes_answer and includes_action:
++                raise OutputParserException(
++                    ""Parsing LLM output produced a final answer ""
++                    f""and a parse-able action: {text}""
++                )
+             return AgentAction(response[""action""], response[""action_input""], text)
+ 
+         except Exception:
+-            raise OutputParserException(f""Could not parse LLM output: {text}"")
++            if not includes_answer:
++                raise OutputParserException(f""Could not parse LLM output: {text}"")
++            return AgentFinish(
++                {""output"": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
++            )
+ 
+     @property
+     def _type(self) -> str:
+diff --git a/langchain/agents/mrkl/output_parser.py b/langchain/agents/mrkl/output_parser.py
+--- a/langchain/agents/mrkl/output_parser.py
++++ b/langchain/agents/mrkl/output_parser.py
+@@ -13,44 +13,50 @@ def get_format_instructions(self) -> str:
+         return FORMAT_INSTRUCTIONS
+ 
+     def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+-        if FINAL_ANSWER_ACTION in text:
+-            return AgentFinish(
+-                {""output"": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+-            )
+-        # \s matches against tab/newline/whitespace
++        includes_answer = FINAL_ANSWER_ACTION in text
+         regex = (
+             r""Action\s*\d*\s*:[\s]*(.*?)[\s]*Action\s*\d*\s*Input\s*\d*\s*:[\s]*(.*)""
+         )
+-        match = re.search(regex, text, re.DOTALL)
+-        if not match:
+-            if not re.search(r""Action\s*\d*\s*:[\s]*(.*?)"", text, re.DOTALL):
++        action_match = re.search(regex, text, re.DOTALL)
++        if action_match:
++            if includes_answer:
+                 raise OutputParserException(
+-                    f""Could not parse LLM output: `{text}`"",
+-                    observation=""Invalid Format: Missing 'Action:' after 'Thought:'"",
+-                    llm_output=text,
+-                    send_to_llm=True,
++                    ""Parsing LLM output produced both a final answer ""
++                    f""and a parse-able action: {text}""
+                 )
+-            elif not re.search(
+-                r""[\s]*Action\s*\d*\s*Input\s*\d*\s*:[\s]*(.*)"", text, re.DOTALL
+-            ):
+-                raise OutputParserException(
+-                    f""Could not parse LLM output: `{text}`"",
+-                    observation=""Invalid Format:""
+-                    "" Missing 'Action Input:' after 'Action:'"",
+-                    llm_output=text,
+-                    send_to_llm=True,
+-                )
+-            else:
+-                raise OutputParserException(f""Could not parse LLM output: `{text}`"")
+-        action = match.group(1).strip()
+-        action_input = match.group(2)
++            action = action_match.group(1).strip()
++            action_input = action_match.group(2)
++            tool_input = action_input.strip("" "")
++            # ensure if its a well formed SQL query we don't remove any trailing "" chars
++            if tool_input.startswith(""SELECT "") is False:
++                tool_input = tool_input.strip('""')
+ 
+-        tool_input = action_input.strip("" "")
+-        # ensure if its a well formed SQL query we don't remove any trailing "" chars
+-        if tool_input.startswith(""SELECT "") is False:
+-            tool_input = tool_input.strip('""')
++            return AgentAction(action, tool_input, text)
+ 
+-        return AgentAction(action, tool_input, text)
++        elif includes_answer:
++            return AgentFinish(
++                {""output"": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
++            )
++
++        if not re.search(r""Action\s*\d*\s*:[\s]*(.*?)"", text, re.DOTALL):
++            raise OutputParserException(
++                f""Could not parse LLM output: `{text}`"",
++                observation=""Invalid Format: Missing 'Action:' after 'Thought:'"",
++                llm_output=text,
++                send_to_llm=True,
++            )
++        elif not re.search(
++            r""[\s]*Action\s*\d*\s*Input\s*\d*\s*:[\s]*(.*)"", text, re.DOTALL
++        ):
++            raise OutputParserException(
++                f""Could not parse LLM output: `{text}`"",
++                observation=""Invalid Format:""
++                "" Missing 'Action Input:' after 'Action:'"",
++                llm_output=text,
++                send_to_llm=True,
++            )
++        else:
++            raise OutputParserException(f""Could not parse LLM output: `{text}`"")
+ 
+     @property
+     def _type(self) -> str:
+","diff --git a/tests/unit_tests/agents/test_mrkl.py b/tests/unit_tests/agents/test_mrkl.py
+--- a/tests/unit_tests/agents/test_mrkl.py
++++ b/tests/unit_tests/agents/test_mrkl.py
+@@ -90,14 +90,7 @@ def test_get_action_and_input_sql_query() -> None:
+ 
+ def test_get_final_answer() -> None:
+     """"""Test getting final answer.""""""
+-    llm_output = (
+-        ""Thought: I need to search for NBA\n""
+-        ""Action: Search\n""
+-        ""Action Input: NBA\n""
+-        ""Observation: founded in 1994\n""
+-        ""Thought: I can now answer the question\n""
+-        ""Final Answer: 1994""
+-    )
++    llm_output = ""Thought: I can now answer the question\n"" ""Final Answer: 1994""
+     action, action_input = get_action_and_input(llm_output)
+     assert action == ""Final Answer""
+     assert action_input == ""1994""
+@@ -105,14 +98,7 @@ def test_get_final_answer() -> None:
+ 
+ def test_get_final_answer_new_line() -> None:
+     """"""Test getting final answer.""""""
+-    llm_output = (
+-        ""Thought: I need to search for NBA\n""
+-        ""Action: Search\n""
+-        ""Action Input: NBA\n""
+-        ""Observation: founded in 1994\n""
+-        ""Thought: I can now answer the question\n""
+-        ""Final Answer:\n1994""
+-    )
++    llm_output = ""Thought: I can now answer the question\n"" ""Final Answer:\n1994""
+     action, action_input = get_action_and_input(llm_output)
+     assert action == ""Final Answer""
+     assert action_input == ""1994""
+@@ -120,14 +106,7 @@ def test_get_final_answer_new_line() -> None:
+ 
+ def test_get_final_answer_multiline() -> None:
+     """"""Test getting final answer that is multiline.""""""
+-    llm_output = (
+-        ""Thought: I need to search for NBA\n""
+-        ""Action: Search\n""
+-        ""Action Input: NBA\n""
+-        ""Observation: founded in 1994 and 1993\n""
+-        ""Thought: I can now answer the question\n""
+-        ""Final Answer: 1994\n1993""
+-    )
++    llm_output = ""Thought: I can now answer the question\n"" ""Final Answer: 1994\n1993""
+     action, action_input = get_action_and_input(llm_output)
+     assert action == ""Final Answer""
+     assert action_input == ""1994\n1993""
+@@ -151,6 +130,20 @@ def test_bad_action_line() -> None:
+     assert e_info.value.observation is not None
+ 
+ 
++def test_valid_action_and_answer_raises_exception() -> None:
++    """"""Test handling when both an action and answer are found.""""""
++    llm_output = (
++        ""Thought: I need to search for NBA\n""
++        ""Action: Search\n""
++        ""Action Input: NBA\n""
++        ""Observation: founded in 1994\n""
++        ""Thought: I can now answer the question\n""
++        ""Final Answer: 1994""
++    )
++    with pytest.raises(OutputParserException):
++        get_action_and_input(llm_output)
++
++
+ def test_from_chains() -> None:
+     """"""Test initializing from chains.""""""
+     chain_configs = [
+","OutputParsers currently allows model to hallucinate the output of an action
+### System Info
+
+The MRKL and chat output parsers currently will allow an LLM response to generate a valid action, as well as hallucinate a ""final answer"" based on that response.
+
+[Logic](https://github.com/hwchase17/langchain/blob/master/langchain/agents/chat/output_parser.py#L15)
+
+This is because the parser is returning an AgentFinish object immediately if `FINAL_ANSWER_ACTION` is in the text, rather than checking if the text also includes a valid action. I had this appear when using the Python agent, where the LLM returned a code block as the action, but simultaneously hallucinated the output and a final answer in one response. (In this case, it was quite obvious because the code block referred to a database which does not exist)
+
+I'm not sure if there are any situations where it is desired that a response should output an action as well as an answer?
+
+If this is not desired behaviour, it can be easily fixable by raising an exception if a response includes both a valid action, and ""final answer"" rather than returning immedately from either condition.
+
+### Who can help?
+
+@hwchase17 @agola11 
+
+### Information
+
+- [ ] The official example notebooks/scripts
+- [ ] My own modified scripts
+
+### Related Components
+
+- [ ] LLMs/Chat Models
+- [ ] Embedding Models
+- [ ] Prompts / Prompt Templates / Prompt Selectors
+- [X] Output Parsers
+- [ ] Document Loaders
+- [ ] Vector Stores / Retrievers
+- [ ] Memory
+- [ ] Agents / Agent Executors
+- [ ] Tools / Toolkits
+- [ ] Chains
+- [ ] Callbacks/Tracing
+- [ ] Async
+
+### Reproduction
+
+````py
+from langchain.agents.chat.output_parser import ChatOutputParser
+
+parser = ChatOutputParser()
+
+valid_action = """"""Action:
+```
+{
+""action"": ""Python REPL"",
+""action_input"": ""print(\'Hello world!\')""
+}
+```
+final_answer = """"""Final Answer: Goodbye world!""""""
+
+print(parser.parse(valid_action))  # outputs an AgentFinish
+print(parser.parse(final_answer))  # outputs an AgentAction
+print(parser.parse(valid_action + final_answer))  # outputs an AgentFinish, should probably raise an Exception
+````
+
+### Expected behavior
+
+An exception should likely be raised if an LLM returns a response that both includes a final answer, and a parse-able action, rather than skipping the action and returning the final answer, since it probably hallucinated an output/observation from the action.
+",,2023-06-02 10:24:47+00:00,Python,"FROM python:3.8-slim
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    build-essential \
+    curl
+
+# Install Poetry and add to PATH
+ENV POETRY_HOME=""/opt/poetry"" \
+    POETRY_VERSION=1.4.2
+RUN curl -sSL https://install.python-poetry.org | POETRY_HOME=/opt/poetry POETRY_VERSION=${POETRY_VERSION} python3 - && \
+    cd /usr/local/bin && \
+    ln -s /opt/poetry/bin/poetry && \
+    poetry --version
+
+# Set working directory
+WORKDIR /testbed
+
+# Copy project files
+COPY . .
+
+
+# Configure poetry to not create a virtual environment and install dependencies
+RUN poetry config virtualenvs.create false && \
+    poetry install --no-interaction --with test,test_integration && \
+    pip install pytest-json-report
+
+# Run the specific test with JSON report","['tests/unit_tests/agents/test_mrkl.py:None:test_get_final_answer_multiline', 'tests/unit_tests/agents/test_mrkl.py:None:test_bad_action_input_line', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_action_and_input_sql_query', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_action_and_input_newline', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_action_and_input', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_final_answer_new_line', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_final_answer', 'tests/unit_tests/agents/test_mrkl.py:None:test_from_chains', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_action_and_input_newline_after_keyword', 'tests/unit_tests/agents/test_mrkl.py:None:test_get_action_and_input_whitespace', 'tests/unit_tests/agents/test_mrkl.py:None:test_bad_action_line']",['tests/unit_tests/agents/test_mrkl.py:None:test_valid_action_and_answer_raises_exception'],,poetry run pytest /testbed/tests/unit_tests/agents/test_mrkl.py -v --json-report-file=test_results.json,Bug Fix,False,True,False,False,2,0,2,False,False,"[""langchain/agents/mrkl/output_parser.py->module->class_definition:MRKLOutputParser->function_definition:parse"", ""langchain/agents/chat/output_parser.py->module->class_definition:ChatOutputParser->function_definition:parse""]"

@@ -1,0 +1,40 @@
+FILE: langchain/agents/chat/output_parser.py
+<<<<<<< SEARCH
+    def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+        if FINAL_ANSWER_ACTION in text:
+            return AgentFinish(
+                {"output": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+            )
+        try:
+            action = text.split("```")[1]
+            response = json.loads(action.strip())
+            return AgentAction(response["action"], response["action_input"], text)
+
+        except Exception:
+            raise OutputParserException(f"Could not parse LLM output: {text}")
+=======
+    def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+        includes_answer = FINAL_ANSWER_ACTION in text
+        try:
+            action = text.split("```")[1]
+            response = json.loads(action.strip())
+            includes_action = True
+        except Exception:
+            includes_action = False
+
+        if includes_answer and includes_action:
+            raise OutputParserException(f"Could not parse LLM output: {text}")
+
+        if includes_answer:
+            return AgentFinish(
+                {"output": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+            )
+        
+        try:
+            action = text.split("```")[1]
+            response = json.loads(action.strip())
+            return AgentAction(response["action"], response["action_input"], text)
+
+        except Exception:
+            raise OutputParserException(f"Could not parse LLM output: {text}")
+>>>>>>> REPLACE

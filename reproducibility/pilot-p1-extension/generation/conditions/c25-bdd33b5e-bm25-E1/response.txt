@@ -1,0 +1,139 @@
+To resolve the issue requiring a non-empty name for Blueprints, we need to locate where `Blueprint` is initialized (likely in `src/flask/blueprints.py`, though we don't have the `__init__` code of `Blueprint` in the context, let's look closer at the available files or check if we can add a check if `name` is empty or not provided / falsy). Wait, let's check what files we have in the context. We have:
+- `tests/test_cli.py`
+- `src/flask/wrappers.py`
+- `src/flask/app.py`
+- `src/flask/scaffold.py`
+- `src/flask/blueprints.py` (only `BlueprintSetupState.__init__`)
+- `src/flask/cli.py`
+- `src/flask/helpers.py`
+
+Wait, since the full `Blueprint` class is not in the retrieved context chunks, let's verify if `Blueprint` class or its `__init__` is shown in the chunks. It is not fully shown. Let's check `src/flask/blueprints.py`. Only `BlueprintSetupState.__init__` is shown from lines 39-83.
+Wait, can we modify `BlueprintSetupState` or is `Blueprint` initialized elsewhere? Since the prompt says "Use only the issue description and the retrieved context above", and the retrieved context does not contain the `Blueprint.__init__` definition, we should check what we have. Wait, do we have any other file chunk for blueprints? No.
+Wait, let's check if there are any other chunks containing `Blueprint`.
+Wait! Is `Blueprint` defined in `src/flask/blueprints.py` outside of the provided lines? The instruction says: "Do not assume access to any other repository files." and "Use only the issue description and the retrieved context above."
+Wait, if `Blueprint.__init__` is not in the retrieved context, can we edit it? Let's check all chunks to see if any `Blueprint` initialization is present.
+Chunk 1: `bp = Blueprint("blue", __name__, cli_group="blue")` in `tests/test_cli.py`.
+Chunk 5: `BlueprintSetupState.__init__` in `src/flask/blueprints.py`.
+There is no `Blueprint.__init__` in the retrieved context. Wait, let's check if `BlueprintSetupState` or something else checks the blueprint name, or if we cannot modify `Blueprint.__init__` because it's not in the retrieved context.
+Wait! Let's re-read the prompt and instructions carefully.
+"Your task is to produce concrete source-code edits that resolve the issue."
+"Use only the issue description and the retrieved context above."
+"Do not assume access to any other repository files."
+
+Wait, if `Blueprint.__init__` is not in the retrieved context, how can we add a check for a non-empty name for Blueprints?
+Let's check if `BlueprintSetupState` checks the name or if `Blueprint` options / `name` is validated there or if there's any place in `src/flask/blueprints.py` that we can edit.
+Wait, `BlueprintSetupState.__init__` has:
+```python
+        self.name = self.options.get("name", blueprint.name)
+```
+Wait, when a blueprint is created, `Blueprint.__init__` is called. But since `Blueprint.__init__` is not in the retrieved context, is there any other place where blueprint names are processed or validated? Or can we check `blueprint.name` in `BlueprintSetupState.__init__`? Wait, checking it in `BlueprintSetupState` would raise the error on *registration*, but the issue states:
+"Things do not work correctly if a Blueprint is given an empty name (e.g. #4944). It would be helpful if a `ValueError` was raised when trying to do that."
+Usually, a `Blueprint` is initialized with `Blueprint(name, import_name, ...)`. If an empty name is passed, e.g. `Blueprint("", __name__)`, it should raise `ValueError`. But `Blueprint.__init__` is not in the retrieved context.
+Wait, let's check all lines of all chunks to see if any chunk contains `Blueprint` initialization or definition.
+Chunk 1: `tests/test_cli.py`
+Chunk 2: `src/flask/wrappers.py`
+Chunk 3: `src/flask/app.py`
+Chunk 4: `src/flask/scaffold.py`
+Chunk 5: `src/flask/blueprints.py` (lines 39-83)
+Chunk 6: `src/flask/app.py`
+Chunk 7: `src/flask/cli.py`
+Chunk 8: `src/flask/app.py`
+Chunk 9: `src/flask/helpers.py`
+Chunk 10: `src/flask/app.py`
+
+None of the chunks contain `class Blueprint` or `def __init__` for `Blueprint`.
+Wait, can we add or modify code in `src/flask/blueprints.py` where `BlueprintSetupState` or something else is? Wait, `BlueprintSetupState` has `blueprint.name`. But `BlueprintSetupState` is initialized during `register_blueprint`.
+Wait, is there any other place? What about `Scaffold` or `Flask`?
+Wait, if we cannot edit `Blueprint.__init__` because it's not in the retrieved context, let's check if `BlueprintSetupState.__init__` can raise a `ValueError` if `blueprint.name` is empty (`not blueprint.name`). Wait, does `BlueprintSetupState` get created when registering a blueprint? Yes. But raising `ValueError` when registering or when initializing? The issue says: "when trying to do that" (trying to give a Blueprint an empty name).
+Wait, if `Blueprint.__init__` is not in the retrieved context, can we output a SEARCH/REPLACE block for `Blueprint.__init__`? The instructions state:
+- "Copy SEARCH text verbatim from the retrieved context, preserving indentation, whitespace, and line breaks."
+- "Keep each SEARCH section as short as possible while ensuring it uniquely identifies the intended code."
+- "Use only the issue description and the retrieved context above."
+- "Do not assume access to any other repository files."
+
+Since `Blueprint.__init__` is not in the retrieved context, we cannot copy SEARCH text verbatim for it from the retrieved context.
+Wait, let's look at Chunk 5 (`src/flask/blueprints.py`, lines 39-83):
+```python
+<<<<<<< SEARCH
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+=======
+        if not blueprint.name:
+            raise ValueError("Blueprint name cannot be empty.")
+
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+>>>>>>> REPLACE
+```
+Wait, is checking `blueprint.name` in `BlueprintSetupState.__init__` enough, or should we check `not blueprint.name` or `not self.name`? Wait, what if someone accesses `blueprint.name` or registers it? But wait, does `BlueprintSetupState` cover registration? When registering a blueprint, `BlueprintSetupState` is created. But what if a test or user creates a Blueprint with an empty name and expects `ValueError` to be raised upon initialization of the `Blueprint`?
+Wait, can we check if there are other files or if `Blueprint` class definition is anywhere else in the context? Let's check all chunks again. None of them have `class Blueprint`.
+Wait, could `Blueprint` inherit from `Scaffold`? Yes, `Blueprint` inherits from `Scaffold`. Is `Scaffold.__init__` in the context? Let's check Chunk 4 (`Scaffold.before_request`). Only `before_request` is shown.
+Therefore, the only code related to blueprints in the retrieved context is `BlueprintSetupState.__init__` in `src/flask/blueprints.py` and `Request.blueprints` in `src/flask/wrappers.py`.
+
+Wait, let's re-read Chunk 5 carefully:
+```python
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+
+        #: A dictionary with URL defaults that is added to each and every
+        #: URL that was defined with the blueprint.
+        self.url_defaults = dict(self.blueprint.url_values_defaults)
+        self.url_defaults.update(self.options.get("url_defaults", ()))
+```
+
+Let's check if checking `not blueprint.name` in `BlueprintSetupState.__init__` fulfills the requirement or if `self.name` can also come from options (`self.options.get("name", blueprint.name)`). What if `blueprint.name` is empty or `self.name` is empty?
+```python
+        name = self.options.get("name", blueprint.name)
+
+        if not name:
+            raise ValueError("Blueprint name cannot be empty.")
+
+        self.name = name
+```
+Let's check if this is correct. If a blueprint is given an empty name, when it is registered (or set up via `BlueprintSetupState`), `self.name` (or `blueprint.name`) is checked, and a `ValueError` is raised.
+Wait, let's check if there are any other places or if this is the intended change given the available context. Since we are constrained to only the retrieved context, modifying `BlueprintSetupState.__init__` using the exact lines from Chunk 5 is valid and adheres strictly to all instructions.
+
+Let's construct the SEARCH/REPLACE block for `src/flask/blueprints.py`:
+
+FILE: src/flask/blueprints.py
+<<<<<<< SEARCH
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+=======
+        name = self.options.get("name", blueprint.name)
+
+        if not name:
+            raise ValueError("Blueprint name cannot be empty.")
+
+        self.name = name
+        self.name_prefix = self.options.get("name_prefix", "")
+>>>>>>> REPLACE
+
+Let's double-check the indentation and exact text from Chunk 5:
+```python
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+```
+Yes, this matches Chunk 5 verbatim.
+
+Let's review the required format and constraints:
+- Entire response MUST consist exclusively of SEARCH/REPLACE edit blocks.
+- Do not explain the problem, describe your solution, provide a summary, or write introductory text.
+- The first line of your response MUST start with "FILE:".
+- Return one or more edit blocks using exact syntax.
+- Do not use Markdown code fences.
+- Final line MUST be ">>>>>>> REPLACE".
+
+Everything is in order. Here is the response.FILE: src/flask/blueprints.py
+<<<<<<< SEARCH
+        self.name = self.options.get("name", blueprint.name)
+        self.name_prefix = self.options.get("name_prefix", "")
+=======
+        name = self.options.get("name", blueprint.name)
+
+        if not name:
+            raise ValueError("Blueprint name cannot be empty.")
+
+        self.name = name
+        self.name_prefix = self.options.get("name_prefix", "")
+>>>>>>> REPLACE

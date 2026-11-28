@@ -1,0 +1,1 @@
+I cannot address this issue because the `async_wrapper` module and its implementation files are not present in the provided retrieved context. Therefore, I lack the necessary source code to construct the SEARCH/REPLACE edit blocks.

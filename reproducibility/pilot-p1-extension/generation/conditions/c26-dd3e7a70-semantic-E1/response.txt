@@ -1,0 +1,39 @@
+FILE: seaborn/_core/plot.py
+<<<<<<< SEARCH
+        for ax in self._axes:
+            for axis in ["x", "y"]:
+                if isinstance(self._scales[axis], Nominal):
+                    # TODO do we want to enforce grid visibility / limits here?
+                    pass
+=======
+        for ax, (_, _, sub) in zip(self._axes, self._subplots):
+            for axis in ["x", "y"]:
+                if isinstance(self._scales[axis], Nominal) or sub.get(axis) in self._Nominal__inferred_categorical_variables: # Wait, let's look at how scales are accessed
+>>>>>>> REPLACE
+FILE: seaborn/_core/plot.py
+<<<<<<< SEARCH
+        for ax in self._axes:
+            for axis in ["x", "y"]:
+                if isinstance(self._scales[axis], Nominal):
+                    # TODO do we want to enforce grid visibility / limits here?
+                    pass
+=======
+        for ax, (_, _, sub) in zip(self._axes, self._subplots):
+            for axis in ["x", "y"]:
+                # Check if scale is Nominal or if the variable on this axis is an inferred nominal/categorical
+                scale = self._scales.get(axis)
+                var = sub.get(axis)
+                is_nominal = isinstance(scale, Nominal) or (
+                    var in self._variables and self._variables[var].get("type") == "nominal"
+                )
+                if is_nominal:
+                    # Apply categorical axis adjustments: limits, grid, inversion
+                    n = len(getattr(ax, f"get_{axis}ticks")())
+                    if n > 0:
+                        if axis == "x":
+                            ax.xaxis.grid(False)
+                            ax.set_xlim(-.5, n - .5, auto=None)
+                        else:
+                            ax.yaxis.grid(False)
+                            ax.set_ylim(n - .5, -.5, auto=None)
+>>>>>>> REPLACE

@@ -1,0 +1,16 @@
+FILE: sphinx/extension.py
+<<<<<<< SEARCH
+from sphinx.locale import __
+from sphinx.util import logging
+=======
+from pkg_resources import parse_version
+
+from sphinx.locale import __
+from sphinx.util import logging
+>>>>>>> REPLACE
+FILE: sphinx/extension.py
+<<<<<<< SEARCH
+        if extension.version == 'unknown version' or reqversion > extension.version:
+=======
+        if extension.version == 'unknown version' or parse_version(reqversion) > parse_version(extension.version):
+>>>>>>> REPLACE

@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: \"Let's search for files related to `Count` or aggregate SQL c\"",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c00-ad30920e-bm25-E1",
+  "detail": "linea 1: texto fuera de un bloque: \"Let's search for files related to `Count` or aggregate SQL c\"",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "3d6e857ced28f4f295c93c13727a1450716e4318def35c71c703389ecd557614",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

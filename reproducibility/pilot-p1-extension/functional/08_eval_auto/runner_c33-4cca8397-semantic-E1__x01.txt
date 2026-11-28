@@ -1,0 +1,36 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv-polybench\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\p1_polybench_launcher.py', '--instance-id', 'huggingface__transformers-26752', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c33-4cca8397-semantic-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01']
+returncode: 0
+--- stdout ---
+[p1-launcher] DockerManager.copy_file_to_container sustituido (borrado del temporal tras cerrarlo); runner original sin modificar
+[polybench] instance_id=huggingface__transformers-26752
+[polybench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\08_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01\dataset.csv
+[polybench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\08_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01\predictions.jsonl
+Total resolved: 1/1
+Total pass rate: 100.00%
+
+Pass rate by language:
+Python: 1/1 (100.0%)
+
+Pass rate by task category:
+Bug Fix: 1/1 (100.0%)
+
+File retrieval metrics by language:
+          file_recall  file_precision  file_f1
+language                                      
+Python            1.0             1.0      1.0
+
+File retrieval metrics overall:
+file_recall       1.0
+file_precision    1.0
+file_f1           1.0
+TFM_POLYBENCH_RESULT={"instance_id": "huggingface__transformers-26752", "resolved": true, "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01\\results\\huggingface__transformers-26752_result.json"}
+
+--- stderr ---
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\tree_sitter\__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+2026-11-28 04:19:16.876 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:333 - Remaining samples to evaluate: 1
+2026-11-28 04:19:16.877 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:336 - Building base images...
+2026-11-28 04:19:16.911 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_instance:128 - Using existing local image: polybench_python_huggingface__transformers-26752
+2026-11-28 04:19:17.701 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_instance:235 - docker running for huggingface__transformers-26752
+2026-11-28 04:20:37.413 | INFO     | poly_bench_evaluation.scoring:aggregate_logs:256 - Writing aggregated results to result.json
+

@@ -1,0 +1,12 @@
+FILE: pylint/checkers/similar.py
+<<<<<<< SEARCH
+        BaseChecker.set_option(self, optname, value, action, optdict)
+        if optname == "min-similarity-lines":
+            self.min_lines = self.config.min_similarity_lines
+=======
+        BaseChecker.set_option(self, optname, value, action, optdict)
+        if optname == "min-similarity-lines":
+            self.min_lines = self.config.min_similarity_lines
+            if self.min_lines == 0:
+                self.linter.disable("duplicate-code")
+>>>>>>> REPLACE

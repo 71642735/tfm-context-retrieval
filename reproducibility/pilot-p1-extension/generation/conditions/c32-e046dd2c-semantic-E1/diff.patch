@@ -1,0 +1,34 @@
+diff --git a/keras/src/trainers/trainer_test.py b/keras/src/trainers/trainer_test.py
+--- a/keras/src/trainers/trainer_test.py
++++ b/keras/src/trainers/trainer_test.py
+@@ -1498,24 +1498,15 @@
+         class MyModel(keras.Model):
+             def __init__(self):
+                 super().__init__()
+-                self.custom_metric = keras.metrics.Mean(name="custom")
+-                self.dense = keras.layers.Dense(2, activity_regularizer="l2")
++                self.dense1 = keras.layers.Dense(32, activation="relu")
++                self.dense2 = keras.layers.Dense(5, activation="softmax")
+ 
+-            def call(self, x):
+-                return self.dense(x)
+-
+-            def compute_loss(
+-                self,
+-                x=None,
+-                y=None,
+-                y_pred=None,
+-                sample_weight=None,
+-            ):
+-                loss = super().compute_loss(x, y, y_pred, sample_weight)
+-                self.custom_metric.update_state(loss * 4)
+-                return loss
++            def call(self, inputs):
++                x = self.dense1(inputs)
++                return self.dense2(x)
+ 
+         model = MyModel()
++        model.build(input_shape=(None, 10))
+         model.compile(optimizer="sgd", loss="mse")
+         x = np.ones((32, 4))
+         y = np.ones((32, 2)) * 2

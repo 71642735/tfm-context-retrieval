@@ -1,0 +1,69 @@
+{
+  "cond_id": "c37-d9b7e5f0-semantic-E1",
+  "task_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "p1_pro_container_log",
+    "evaluator": "swebench:Pro",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "salida de `git apply -v` del entryscript oficial (log del contenedor)",
+    "patch_sha256": "95fa2f942abc7a97b711da1a27dce6fa830f62c63b23697ad39f74689a63f832",
+    "container_id": "23c6953cd7971c18b5d3d181ecec97d6461a3ef1ad98d09ef853cf6ae043537a",
+    "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01\\container_log.txt",
+    "container_patch_sha256": "95fa2f942abc7a97b711da1a27dce6fa830f62c63b23697ad39f74689a63f832",
+    "container_patch_identical_to_original": true,
+    "apply_observation": "{'applied': True, 'reason': 'todas las secciones del parche constan como aplicadas y sin errores', 'sections_expected': 1, 'files_expected': {'qutebrowser/commands/runners.py': 1}, 'files_applied': {'qutebrowser/commands/runners.py': 1}, 'applied_lines': ['qutebrowser/commands/runners.py'], 'error_lines': []}"
+  },
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "95fa2f942abc7a97b711da1a27dce6fa830f62c63b23697ad39f74689a63f832",
+      "base_commit": "a19634474246739027f826968ea34e720c0ec987",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "23c6953cd7971c18b5d3d181ecec97d6461a3ef1ad98d09ef853cf6ae043537a",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01\\container_log.txt",
+      "container_patch_sha256": "95fa2f942abc7a97b711da1a27dce6fa830f62c63b23697ad39f74689a63f832",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 1,
+        "files_expected": {
+          "qutebrowser/commands/runners.py": 1
+        },
+        "files_applied": {
+          "qutebrowser/commands/runners.py": 1
+        },
+        "applied_lines": [
+          "qutebrowser/commands/runners.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "conclusive": true,
+  "seconds": 16.7,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.56
+}

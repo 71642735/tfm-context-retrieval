@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c10-c6f71ce5-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:52:10.521135Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c10-c6f71ce5-hybrid",
+  "prompt_sha256": "87bf40fb1c33cab8f6e1ba5cd833fb7a52a93b8d55ee73e46f48994c15193222",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 4762,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 4762,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "3222888e1774a1169af0cf8fef006122f233c6859c414836e34e00a7ede55ffa",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:52:06.588799Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "pydata__xarray-4075",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 9420,
+    "output": 1231,
+    "thinking": 0,
+    "total": 10651
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c11-e514a426-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:52:13.040514Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c11-e514a426-bm25",
+  "prompt_sha256": "586b4f3159b5a1284a8a99a4343850401583d858b2b74be92e185be5975c6a40",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 770,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 770,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "bdaf48af4e1d4e50bc8b0c4cb1aa384a1f3a951a2b1845c4c270093bb0dfc4a4",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:52:12.115191Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "sympy__sympy-17655",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 7256,
+    "output": 188,
+    "thinking": 0,
+    "total": 7444
+  }
+}

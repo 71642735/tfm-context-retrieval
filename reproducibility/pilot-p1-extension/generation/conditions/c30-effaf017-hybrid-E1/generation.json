@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c30-effaf017-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:56:08.927574Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c30-effaf017-hybrid",
+  "prompt_sha256": "eb9d0a6fe8d53794747ff9430f951de0faa6f32af2ae2708e795c8ed829ddb0a",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 533,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 533,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "f0cacd3ce71427e941faf0c3b64e972dc6b1fbb80b32ed7f38dfe706766d6017",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:56:08.101379Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "langchain-ai__langchain-4646",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 4711,
+    "output": 136,
+    "thinking": 0,
+    "total": 4847
+  }
+}

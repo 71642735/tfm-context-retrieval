@@ -1,0 +1,14 @@
+FILE: sphinx/ext/viewcode.py
+<<<<<<< SEARCH
+def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], None, None]:
+    app.builder.env.viewcode_pages = {}
+    if not app.builder.format == 'html':
+        return
+=======
+def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], None, None]:
+    app.builder.env.viewcode_pages = {}
+    if not app.builder.format == 'html':
+        return
+    if 'epub' in app.builder.tags and not app.config.viewcode_enable_epub:
+        return
+>>>>>>> REPLACE

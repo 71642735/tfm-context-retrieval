@@ -1,0 +1,8 @@
+# run_label: p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01
+# container_id: 8e1e94bc396862613bd150b9475aa56f61e98cfba98eee942d71344298463c13
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_extension_functional/07_eval_auto/logs/pro/p1-real-20261127T233952Z-c80497f0-c17-caf6d321-bm25-E1-x01/results/instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86
+# ---
+HEAD is now at 8502c23028 Fix links to the collections org in doc & FR forms
+HEAD is now at 8502c23028 Fix links to the collections org in doc & FR forms
+Checking patch lib/ansible/modules/async_wrapper.py...
+Applied patch lib/ansible/modules/async_wrapper.py cleanly.

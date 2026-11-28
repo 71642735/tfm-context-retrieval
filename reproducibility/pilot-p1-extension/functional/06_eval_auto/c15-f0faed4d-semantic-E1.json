@@ -1,0 +1,69 @@
+{
+  "cond_id": "c15-f0faed4d-semantic-E1",
+  "task_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "p1_pro_container_log",
+    "evaluator": "swebench:Pro",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "salida de `git apply -v` del entryscript oficial (log del contenedor)",
+    "patch_sha256": "13c1614d6e50307c3f9c569aa80da45d100c6c609a8d4a9b61c1b8c7876a7a99",
+    "container_id": "d6c33d5bbae6a18cee13c9474817afb96db6a1898f99c0680f2919ed2c409fb8",
+    "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01\\container_log.txt",
+    "container_patch_sha256": "13c1614d6e50307c3f9c569aa80da45d100c6c609a8d4a9b61c1b8c7876a7a99",
+    "container_patch_identical_to_original": true,
+    "apply_observation": "{'applied': True, 'reason': 'todas las secciones del parche constan como aplicadas y sin errores', 'sections_expected': 1, 'files_expected': {'scripts/affiliate_server.py': 1}, 'files_applied': {'scripts/affiliate_server.py': 1}, 'applied_lines': ['scripts/affiliate_server.py'], 'error_lines': []}"
+  },
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "13c1614d6e50307c3f9c569aa80da45d100c6c609a8d4a9b61c1b8c7876a7a99",
+      "base_commit": "e9e9d8be33f09cd487b905f339ec3e76ad75e0bb",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "d6c33d5bbae6a18cee13c9474817afb96db6a1898f99c0680f2919ed2c409fb8",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01\\container_log.txt",
+      "container_patch_sha256": "13c1614d6e50307c3f9c569aa80da45d100c6c609a8d4a9b61c1b8c7876a7a99",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 1,
+        "files_expected": {
+          "scripts/affiliate_server.py": 1
+        },
+        "files_applied": {
+          "scripts/affiliate_server.py": 1
+        },
+        "applied_lines": [
+          "scripts/affiliate_server.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "conclusive": true,
+  "seconds": 15.0,
+  "round": 30,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.74
+}

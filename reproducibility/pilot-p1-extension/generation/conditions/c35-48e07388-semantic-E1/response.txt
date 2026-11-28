@@ -1,0 +1,44 @@
+FILE: lib/ansible/executor/process/worker.py
+<<<<<<< SEARCH
+    def start(self):
+        """
+        multiprocessing.Process replaces the worker's stdin with a new file
+        but we wish to preserve it if it is connected to a terminal.
+        Therefore dup a copy prior to calling the real start(),
+        ensuring the descriptor is preserved somewhere in the new child, and
+        make sure it is closed in the parent when start() completes.
+        """
+
+        self._save_stdin()
+        # FUTURE: this lock can be removed once a more generalized pre-fork thread pause is in place
+        with display._lock:
+            try:
+                return super(WorkerProcess, self).start()
+            finally:
+                self._new_stdin.close()
+=======
+    def start(self):
+        # FUTURE: this lock can be removed once a more generalized pre-fork thread pause is in place
+        with display._lock:
+            return super(WorkerProcess, self).start()
+>>>>>>> REPLACE
+FILE: lib/ansible/executor/process/worker.py
+<<<<<<< SEARCH
+        finally:
+            # This is a hack, pure and simple, to work around a potential deadlock
+            # in ``multiprocessing.Process`` when flushing stdout/stderr during process
+            # shutdown.
+            #
+            # We should no longer have a problem with ``Display``, as it now proxies over
+            # the queue from a fork. However, to avoid any issues with plugins that may
+            # be doing their own printing, this has been kept.
+            #
+            # This happens at the very end to avoid that deadlock, by simply side
+            # stepping it. This should not be treated as a long term fix.
+            #
+            # TODO: Evaluate migrating away from the ``fork`` multiprocessing start method.
+            sys.stdout = sys.stderr = open(os.devnull, 'w')
+=======
+        finally:
+            sys.stdout = sys.stderr = open(os.devnull, 'w')
+>>>>>>> REPLACE

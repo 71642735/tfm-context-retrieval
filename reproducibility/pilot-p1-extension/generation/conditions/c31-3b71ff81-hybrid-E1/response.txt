@@ -1,0 +1,28 @@
+FILE: langchain/agents/mrkl/output_parser.py
+<<<<<<< SEARCH
+    def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+        if FINAL_ANSWER_ACTION in text:
+            return AgentFinish(
+                {"output": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+            )
+        # \s matches against tab/newline/whitespace
+        regex = (
+            r"Action\s*\d*\s*:[\s]*(.*?)[\s]*Action\s*\d*\s*Input\s*\d*\s*:[\s]*(.*)"
+        )
+        match = re.search(regex, text, re.DOTALL)
+=======
+    def parse(self, text: str) -> Union[AgentAction, AgentFinish]:
+        # \s matches against tab/newline/whitespace
+        regex = (
+            r"Action\s*\d*\s*:[\s]*(.*?)[\s]*Action\s*\d*\s*Input\s*\d*\s*:[\s]*(.*)"
+        )
+        match = re.search(regex, text, re.DOTALL)
+        if FINAL_ANSWER_ACTION in text:
+            if match:
+                raise OutputParserException(
+                    fষম"Parsing LLM output produced both a final answer and a parse-able action: `{text}`"
+                )
+            return AgentFinish(
+                {"output": text.split(FINAL_ANSWER_ACTION)[-1].strip()}, text
+            )
+>>>>>>> REPLACE

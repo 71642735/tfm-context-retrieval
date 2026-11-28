@@ -1,0 +1,20 @@
+FILE: sphinx/ext/viewcode.py
+<<<<<<< SEARCH
+def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], None, None]:
+    env = app.builder.env
+    if not hasattr(env, '_viewcode_modules'):
+        return
+    if app.builder.name == "singlehtml":
+        return
+    if app.builder.name.startswith("epub") and not env.config.viewcode_enable_epub:
+        return
+=======
+def collect_pages(app: Sphinx) -> Generator[Tuple[str, Dict[str, Any], str], None, None]:
+    env = app.builder.env
+    if not hasattr(env, '_viewcode_modules'):
+        return
+    if app.builder.name == "singlehtml":
+        return
+    if not app.builder.format == 'html' and not env.config.viewcode_enable_epub:
+        return
+>>>>>>> REPLACE

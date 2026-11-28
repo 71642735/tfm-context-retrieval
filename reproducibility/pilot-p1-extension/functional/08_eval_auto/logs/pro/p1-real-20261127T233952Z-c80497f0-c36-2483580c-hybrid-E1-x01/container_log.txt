@@ -1,0 +1,8 @@
+# run_label: p1-real-20261127T233952Z-c80497f0-c36-2483580c-hybrid-E1-x01
+# container_id: 6d8214841fc8b009cbbd862c67cef50df3a06d3f8da13859cf8d5dec984675c4
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_extension_functional/08_eval_auto/logs/pro/p1-real-20261127T233952Z-c80497f0-c36-2483580c-hybrid-E1-x01/results/instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac780366
+# ---
+HEAD is now at 8e08f046a Merge branch 'master' into pathlib-/unit/config
+HEAD is now at 8e08f046a Merge branch 'master' into pathlib-/unit/config
+Checking patch qutebrowser/config/qtargs.py...
+Applied patch qutebrowser/config/qtargs.py cleanly.

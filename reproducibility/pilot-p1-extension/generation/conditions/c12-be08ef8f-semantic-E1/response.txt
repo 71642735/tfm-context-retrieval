@@ -1,0 +1,17 @@
+To fix the issue where `ax1` data limits get replaced by `inf` when plotting a `stackplot` on `ax2` (a `twinx` axis), let's inspect where `stackplot` is defined or how `twinx` / `stackplot` interacts with limits. Wait, let's look at the available context files. The retrieved context contains test files (`test_axes.py`, `test_colorbar.py`, `test_collections.py`, `test_figure.py`), but does not contain `stackplot` implementation or the definition of `twinx`. 
+
+Since the instructions state: "Use only the issue description and the retrieved context above. Do not assume access to any other repository files. Your task is to produce concrete source-code edits that resolve the issue...", and none of the files defining `stackplot` or `twinx` are present in the retrieved context chunks (only test files and tests are shown), we cannot output edits for files not present in the context. Wait, let's verify if any implementation file is present in the chunks.
+Chunk 1: lib/matplotlib/tests/test_colorbar.py
+Chunk 2: lib/matplotlib/tests/test_axes.py
+Chunk 3: lib/matplotlib/tests/test_axes.py
+Chunk 4: lib/matplotlib/tests/test_collections.py
+Chunk 5: lib/matplotlib/tests/test_axes.py
+Chunk 6: lib/matplotlib/tests/test_colorbar.py
+Chunk 7: lib/matplotlib/tests/test_figure.py
+Chunk 8: lib/matplotlib/tests/test_axes.py
+Chunk 9: lib/matplotlib/tests/test_axes.py
+Chunk 10: lib/matplotlib/tests/test_axes.py
+
+None of these are the implementation files (like `lib/matplotlib/axes/_axes.py` or `lib/matplotlib/stackplot.py`), and the instructions strictly state: "Use only the issue description and the retrieved context above. Do not assume access to any other repository files."
+
+Therefore, no valid SEARCH/REPLACE blocks can be formed for files outside the retrieved context.

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "pylint/checkers/similar.py",
+      "start_line": 802,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c20-2a6f0eff-bm25-E1",
+  "detail": "",
+  "diff_sha256": "6994216f5643a75a8692c0762b9d9379ccada018bb8c8e3ed58ffe8e134fd46e",
+  "files": [
+    "pylint/checkers/similar.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "0fd1d802bdad23d149ba0c97e26989623f048372f965c245bbe453d43bce9639",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

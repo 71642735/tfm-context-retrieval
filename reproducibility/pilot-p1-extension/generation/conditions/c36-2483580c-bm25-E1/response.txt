@@ -1,0 +1,14 @@
+FILE: qutebrowser/config/qtargs.py
+<<<<<<< SEARCH
+    if versions.webengine == utils.VersionNumber(5, 15, 2):
+        # WORKAROUND for https://bugreports.qt.io/browse/QTBUG-89740
+        disabled_features.append('InstalledApp')
+
+    return (enabled_features, disabled_features)
+=======
+    if versions.webengine == utils.VersionNumber(5, 15, 2):
+        # WORKAROUND for https://bugreports.qt.io/browse/QTBUG-89740
+        disabled_features.append('InstalledApp')
+
+    return (enabled_features, disabled_features)
+>>>>>>> REPLACE

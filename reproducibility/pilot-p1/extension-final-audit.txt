@@ -1,0 +1,54 @@
+original: condiciones 36 | ampliacion: 114
+original aplicables (G): 19 | sin resultado: 0 | no aplicables: 17 | duplicados cond_id: 0
+ampliacion aplicables (G): 54 | sin resultado: 0 | no aplicables: 60 | duplicados cond_id: 0
+TOTAL aplicables 73 | con resultado 73 | pendientes 0 | cond_id unicos 73 | run_label unicos 73
+registros clasificados por condicion (ampliacion): condiciones 54 | con >1 clasificado: []
+intentos fallidos de infraestructura: 9 en 5 condiciones; carpetas de intento: 8
+    3 x Poly: runner con codigo de salida N
+    3 x Poly: runner con codigo de salida N: requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDiscon
+    3 x Pro: runner con codigo de salida N: RuntimeError: SWE-bench Pro evaluator reported an infrastructure exception
+condiciones con fallo previo que acabaron clasificadas: 5 de 5
+inconsistencias en registros finales: 0
+trazabilidad parche->applicability (disco) fallos: 0 []
+evidencia en disco ausente (ampliacion): 0 []
+===== AMPLIACION (54) | outcome: {'not_resolved': 34, 'evaluator_apply_failed': 3, 'resolved': 16, 'apply_undetermined': 1} | apply_status: {'applied': 50, 'not_applied': 3, 'unknown': 1}
+-- por estrategia
+   bm25       n=21  resolved=7   not_resolved=13  evaluator_apply_failed=1  apply_undetermined=0 
+   hybrid     n=17  resolved=3   not_resolved=12  evaluator_apply_failed=1  apply_undetermined=1 
+   semantic   n=16  resolved=6   not_resolved=9   evaluator_apply_failed=1  apply_undetermined=0 
+-- por benchmark
+   Poly       n=18  resolved=5   not_resolved=10  evaluator_apply_failed=3  apply_undetermined=0 
+   Pro        n=12  resolved=0   not_resolved=11  evaluator_apply_failed=0  apply_undetermined=1 
+   Verified   n=24  resolved=11  not_resolved=13  evaluator_apply_failed=0  apply_undetermined=0 
+-- por ronda
+   20         n=7   resolved=0   not_resolved=4   evaluator_apply_failed=3  apply_undetermined=0 
+   30         n=12  resolved=4   not_resolved=7   evaluator_apply_failed=0  apply_undetermined=1 
+   50         n=35  resolved=12  not_resolved=23  evaluator_apply_failed=0  apply_undetermined=0 
+===== ORIGINAL (19) | outcome: {'resolved': 7, 'not_resolved': 12} | apply_status: {'applied': 19}
+-- por estrategia
+   bm25       n=7   resolved=3   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+   hybrid     n=6   resolved=2   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+   semantic   n=6   resolved=2   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+-- por benchmark
+   Poly       n=4   resolved=0   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+   Pro        n=4   resolved=0   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+   Verified   n=11  resolved=7   not_resolved=4   evaluator_apply_failed=0  apply_undetermined=0 
+===== AGREGADO (73) | outcome: {'resolved': 23, 'not_resolved': 46, 'evaluator_apply_failed': 3, 'apply_undetermined': 1} | apply_status: {'applied': 69, 'not_applied': 3, 'unknown': 1}
+-- por estrategia
+   bm25       n=28  resolved=10  not_resolved=17  evaluator_apply_failed=1  apply_undetermined=0 
+   hybrid     n=23  resolved=5   not_resolved=16  evaluator_apply_failed=1  apply_undetermined=1 
+   semantic   n=22  resolved=8   not_resolved=13  evaluator_apply_failed=1  apply_undetermined=0 
+-- por benchmark
+   Poly       n=22  resolved=5   not_resolved=14  evaluator_apply_failed=3  apply_undetermined=0 
+   Pro        n=16  resolved=0   not_resolved=15  evaluator_apply_failed=0  apply_undetermined=1 
+   Verified   n=35  resolved=18  not_resolved=17  evaluator_apply_failed=0  apply_undetermined=0 
+-- por ronda
+   20         n=7   resolved=0   not_resolved=4   evaluator_apply_failed=3  apply_undetermined=0 
+   30         n=12  resolved=4   not_resolved=7   evaluator_apply_failed=0  apply_undetermined=1 
+   50         n=35  resolved=12  not_resolved=23  evaluator_apply_failed=0  apply_undetermined=0 
+   orig(12)   n=19  resolved=7   not_resolved=12  evaluator_apply_failed=0  apply_undetermined=0 
+-- aplicables/generadas por estrategia (G): {'bm25': (28, 50), 'hybrid': (23, 50), 'semantic': (22, 50)}
+-- aplicables/generadas por benchmark: {'Verified': (35, 87), 'Poly': (22, 36), 'Pro': (16, 27)}
+-- evidence_source: {'swebench_harness_report': 35, 'swe_polybench_report': 22, 'p1_pro_container_log': 15, '': 1}
+-- ampliacion evaluator_apply_failed / apply_undetermined: [('c05-66b5a685-bm25-E1', 'Poly', 'evaluator_apply_failed'), ('c05-66b5a685-hybrid-E1', 'Poly', 'evaluator_apply_failed'), ('c05-66b5a685-semantic-E1', 'Poly', 'evaluator_apply_failed'), ('c15-f0faed4d-hybrid-E1', 'Pro', 'apply_undetermined')]
+-- original idem: []

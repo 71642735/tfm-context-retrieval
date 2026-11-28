@@ -194,7 +194,8 @@ class OfficialAdapter:
             if sidecar:
                 sidecar.finish()
         if p.returncode != 0:
-            raise F.EvaluatorInfraError(f"{source}: runner con codigo de salida {p.returncode}")
+            tail = next((ln.strip() for ln in reversed((p.stderr or "").splitlines()) if ln.strip()), "")      # ultima linea de stderr: la excepcion del runner
+            raise F.EvaluatorInfraError(f"{source}: runner con codigo de salida {p.returncode}" + (f": {tail[:240]}" if tail else ""))
         line = next((ln[len(prefix):] for ln in p.stdout.splitlines() if ln.startswith(prefix)), None)
         if line is None:
             raise F.EvaluatorInfraError(f"{source}: el runner no devolvio marcador de resultado")

@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where passing a boolean array as weights to'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c10-c6f71ce5-hybrid-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where passing a boolean array as weights to'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "3222888e1774a1169af0cf8fef006122f233c6859c414836e34e00a7ede55ffa",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,0 +1,257 @@
+{
+ "estado_antes": {
+  "momento": "antes",
+  "C_libre_GiB": 4.41,
+  "vhdx_GiB": 52.22,
+  "VM_usado_GiB": 21.27,
+  "VM_libre_interno_GiB": 934.37,
+  "hueco_reutilizable_GiB": 30.95
+ },
+ "estado_despues": {
+  "momento": "despues",
+  "C_libre_GiB": 4.41,
+  "vhdx_GiB": 52.22,
+  "VM_usado_GiB": 4.0,
+  "VM_libre_interno_GiB": 951.64,
+  "hueco_reutilizable_GiB": 48.22
+ },
+ "rmi_rc": 0,
+ "imagenes": [
+  {
+   "ref": "docker.io/library/polybench_python_huggingface__transformers-29675:latest",
+   "id": "91f9595d5cb315657d4e008341bd3bc6cc64aedff8d755b518bfdcfdfd9425d7",
+   "digest": "sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb",
+   "repo_digests": [
+    "docker.io/library/polybench_python_huggingface__transformers-29675@sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-29675@sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb"
+   ],
+   "size_bytes": 3070714645
+  },
+  {
+   "ref": "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-29675:latest",
+   "id": "91f9595d5cb315657d4e008341bd3bc6cc64aedff8d755b518bfdcfdfd9425d7",
+   "digest": "sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb",
+   "repo_digests": [
+    "docker.io/library/polybench_python_huggingface__transformers-29675@sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-29675@sha256:f6442d42dcd59f1b706e01c50c9a32a6088350b6cac330db28d1eff8bada48cb"
+   ],
+   "size_bytes": 3070714645
+  },
+  {
+   "ref": "docker.io/library/polybench_python_keras-team__keras-19201:latest",
+   "id": "f6e45b92967438b99631ea9bbd67152f795a0699d65e1f1106299ecdeb9cc296",
+   "digest": "sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714",
+   "repo_digests": [
+    "docker.io/library/polybench_python_keras-team__keras-19201@sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19201@sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714"
+   ],
+   "size_bytes": 4139252084
+  },
+  {
+   "ref": "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19201:latest",
+   "id": "f6e45b92967438b99631ea9bbd67152f795a0699d65e1f1106299ecdeb9cc296",
+   "digest": "sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714",
+   "repo_digests": [
+    "docker.io/library/polybench_python_keras-team__keras-19201@sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19201@sha256:3b14fe1c755e1b33be52d8647edf97b0c0ec28622c55b8eaf6826ad184a75714"
+   ],
+   "size_bytes": 4139252084
+  },
+  {
+   "ref": "docker.io/library/polybench_python_keras-team__keras-18871:latest",
+   "id": "78f3017545b7ff7a14528ba03b40c138796096541bc03c409eae7d11716e7ec2",
+   "digest": "sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3",
+   "repo_digests": [
+    "docker.io/library/polybench_python_keras-team__keras-18871@sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-18871@sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3"
+   ],
+   "size_bytes": 4159260613
+  },
+  {
+   "ref": "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-18871:latest",
+   "id": "78f3017545b7ff7a14528ba03b40c138796096541bc03c409eae7d11716e7ec2",
+   "digest": "sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3",
+   "repo_digests": [
+    "docker.io/library/polybench_python_keras-team__keras-18871@sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-18871@sha256:0f5de89bc3b4a144a3469e28c9a78877b72b8e64e4eb3824d35f31b61af638b3"
+   ],
+   "size_bytes": 4159260613
+  },
+  {
+   "ref": "docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7",
+   "id": "abce418500de42a3e7ecb54423a6fe415c6013dfc90481fcff686f48b5f11ab7",
+   "digest": "sha256:6e522b0520c273dd5232189502e0a837901c12243cc64f8beb782fa0b087d6d0",
+   "repo_digests": [
+    "docker.io/jefzda/sweap-images@sha256:6e522b0520c273dd5232189502e0a837901c12243cc64f8beb782fa0b087d6d0"
+   ],
+   "size_bytes": 3068890213
+  },
+  {
+   "ref": "docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366",
+   "id": "0cd90e9be9794e46a1831bb120f6024f040bc7b258aced30d5031965887ebe2f",
+   "digest": "sha256:2690a4d4f3ef7924f1c4c66cf09c231d3e70a44e7b7177b6fcf672be0efa2e1e",
+   "repo_digests": [
+    "docker.io/jefzda/sweap-images@sha256:2690a4d4f3ef7924f1c4c66cf09c231d3e70a44e7b7177b6fcf672be0efa2e1e"
+   ],
+   "size_bytes": 1437563020
+  },
+  {
+   "ref": "docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+   "id": "bd4a25526434fdb77a2183a37157ac1e8e437084b6ff1e2fa020255544c85408",
+   "digest": "sha256:111c7c43ff4070836f5db9ac5435ddcc63ab226365462a1e8c6c88a0afb5bdc9",
+   "repo_digests": [
+    "docker.io/jefzda/sweap-images@sha256:111c7c43ff4070836f5db9ac5435ddcc63ab226365462a1e8c6c88a0afb5bdc9"
+   ],
+   "size_bytes": 1152236168
+  },
+  {
+   "ref": "docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+   "id": "319d95544bde43cc3ca28026b6596a641055792d973fa88a970b14f585d282a9",
+   "digest": "sha256:3fa45194d7ad2cdafe1dd70c5742446ee31d51a5e59b790eb94a747d260c1400",
+   "repo_digests": [
+    "docker.io/jefzda/sweap-images@sha256:3fa45194d7ad2cdafe1dd70c5742446ee31d51a5e59b790eb94a747d260c1400"
+   ],
+   "size_bytes": 953938687
+  }
+ ],
+ "verificacion": [
+  {
+   "id": "91f9595d5cb3",
+   "size_GB": 3.07,
+   "names": [
+    "docker.io/library/polybench_python_huggingface__transformers-29675:latest",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-29675:latest"
+   ],
+   "tareas": [
+    "huggingface__transformers-29675"
+   ],
+   "condiciones_aplicables_con_resultado": 1,
+   "muestras": [
+    "original"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [],
+   "logs_originales_publicados": null
+  },
+  {
+   "id": "f6e45b929674",
+   "size_GB": 4.14,
+   "names": [
+    "docker.io/library/polybench_python_keras-team__keras-19201:latest",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19201:latest"
+   ],
+   "tareas": [
+    "keras-team__keras-19201"
+   ],
+   "condiciones_aplicables_con_resultado": 3,
+   "muestras": [
+    "extension"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [
+    [
+     "semantic",
+     "not_resolved"
+    ]
+   ],
+   "logs_originales_publicados": true
+  },
+  {
+   "id": "78f3017545b7",
+   "size_GB": 4.16,
+   "names": [
+    "docker.io/library/polybench_python_keras-team__keras-18871:latest",
+    "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-18871:latest"
+   ],
+   "tareas": [
+    "keras-team__keras-18871"
+   ],
+   "condiciones_aplicables_con_resultado": 3,
+   "muestras": [
+    "original"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [],
+   "logs_originales_publicados": null
+  },
+  {
+   "id": "abce418500de",
+   "size_GB": 3.07,
+   "names": [
+    "docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7"
+   ],
+   "tareas": [
+    "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb"
+   ],
+   "condiciones_aplicables_con_resultado": 0,
+   "muestras": [],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [
+    [
+     "hybrid",
+     "not_resolved"
+    ]
+   ],
+   "logs_originales_publicados": true
+  },
+  {
+   "id": "0cd90e9be979",
+   "size_GB": 1.44,
+   "names": [
+    "docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366"
+   ],
+   "tareas": [
+    "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d"
+   ],
+   "condiciones_aplicables_con_resultado": 1,
+   "muestras": [
+    "original"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [],
+   "logs_originales_publicados": null
+  },
+  {
+   "id": "bd4a25526434",
+   "size_GB": 1.15,
+   "names": [
+    "docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a"
+   ],
+   "tareas": [
+    "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a"
+   ],
+   "condiciones_aplicables_con_resultado": 3,
+   "muestras": [
+    "original"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [
+    [
+     "hybrid",
+     "not_resolved"
+    ]
+   ],
+   "logs_originales_publicados": true
+  },
+  {
+   "id": "319d95544bde",
+   "size_GB": 0.95,
+   "names": [
+    "docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86"
+   ],
+   "tareas": [
+    "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86"
+   ],
+   "condiciones_aplicables_con_resultado": 2,
+   "muestras": [
+    "extension"
+   ],
+   "registro_ampliacion_publicado": true,
+   "condiciones_experimento_original_evaluadas": [],
+   "logs_originales_publicados": null
+  }
+ ],
+ "imagenes_restantes": [
+  "5dd467fce50b quay.io/podman/hello:latest 787 kB"
+ ]
+}

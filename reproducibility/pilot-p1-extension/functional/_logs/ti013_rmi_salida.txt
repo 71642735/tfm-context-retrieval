@@ -1,0 +1,21 @@
+rc 0
+Untagged: docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14087:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17655:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809:latest
+Untagged: docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414:latest
+Deleted: 576160b02ee53603932571b414a794ec36922b530b7350346e0b888b839029ad
+Deleted: 5b52f28e9ada3fed0770b503d3c853977b9621797e1d947f97c14a0201c06505
+Deleted: 0fb3743afe3f5255786e43755a10901212cdcd0a14089229dd093d4ca4f6021d
+Deleted: 9c3a2dce699cfecf55e144b084d13995270a908eacd7f8616ad7d9764a61704a
+Deleted: b2585f35974e0921dd91ae8bd60e191e0053ea7684ddc043dfbab269739e36c1
+Deleted: feca33d61c6c03da455247d0076e6583361b5d781fecb0cdf81e056c164aca18
+Deleted: 021e152255c56386157eae3ee9ace29256f4ed3255be5ba8a9632954d35b2466
+Deleted: f60a775b879d5b770d9969b17dcfd45e717410059234e727e02236080b2e47c1
+Deleted: ff5caf954ad336865c3614fa0157f383a8e80c40ec802625347d119e3e33965e
+
+

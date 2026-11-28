@@ -1,0 +1,43 @@
+{
+  "cond_id": "c11-e514a426-semantic-E1",
+  "task_id": "sympy__sympy-17655",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c11-e514a426-semantic-E1-x01",
+  "outcome_reported": "resolved",
+  "classified": "resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swebench_harness_report",
+    "evaluator": "swebench:Verified",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "report.patch_successfully_applied",
+    "patch_sha256": "d97b216a35bc5a2c2520f94af2799fcfc3041e73ea91b12161c8e46d382c5378"
+  },
+  "evidence": {
+    "source": "Verified",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c11-e514a426-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "d97b216a35bc5a2c2520f94af2799fcfc3041e73ea91b12161c8e46d382c5378",
+      "base_commit": "f5e965947af2410ded92cfad987aaf45262ea434",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "conclusive": true,
+  "seconds": 36.7,
+  "round": 30,
+  "attempt_no": 1,
+  "disk_free_gb_after": 6.12
+}

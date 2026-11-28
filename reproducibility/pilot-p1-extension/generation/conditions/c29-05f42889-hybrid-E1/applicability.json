@@ -1,0 +1,39 @@
+{
+  "arm": "E1",
+  "attempts": [],
+  "category": "model_output_error",
+  "cond_id": "c29-05f42889-hybrid-E1",
+  "filter": "G",
+  "functional": "not_applicable",
+  "git_version": "",
+  "input_artifact": null,
+  "method": "hybrid",
+  "n_attempts": 0,
+  "pair_id": "c29-05f42889-hybrid",
+  "patch_sha256": null,
+  "paths": [],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "conversion:search_not_found",
+  "response_sha256": "acd9e163ced281358f3074287ae4a1a788086e1324631cc23dc7ba76f3e506a3",
+  "stage": "applicability",
+  "status": "not_applicable",
+  "synthetic": false,
+  "task_id": "sphinx-doc__sphinx-9711",
+  "upstream": {
+    "category": "model_output_error",
+    "stage": "conversion",
+    "status": "search_not_found"
+  }
+}

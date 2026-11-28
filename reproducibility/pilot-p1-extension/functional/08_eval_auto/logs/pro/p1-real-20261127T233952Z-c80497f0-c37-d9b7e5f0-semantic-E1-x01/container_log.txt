@@ -1,0 +1,8 @@
+# run_label: p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01
+# container_id: 23c6953cd7971c18b5d3d181ecec97d6461a3ef1ad98d09ef853cf6ae043537a
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_extension_functional/08_eval_auto/logs/pro/p1-real-20261127T233952Z-c80497f0-c37-d9b7e5f0-semantic-E1-x01/results/instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba
+# ---
+HEAD is now at a19634474 ci: Use proper image for Qt 6 bleeding tests
+HEAD is now at a19634474 ci: Use proper image for Qt 6 bleeding tests
+Checking patch qutebrowser/commands/runners.py...
+Applied patch qutebrowser/commands/runners.py cleanly.

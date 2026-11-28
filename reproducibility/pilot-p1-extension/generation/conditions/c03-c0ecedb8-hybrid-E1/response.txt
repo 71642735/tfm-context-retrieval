@@ -1,0 +1,77 @@
+FILE: astropy/coordinates/builtin_frames/itrs.py
+<<<<<<< SEARCH
+from .altaz import AltAz
+from .hadec import HADec
+=======
+>>>>>>> REPLACE
+FILE: astropy/coordinates/builtin_frames/itrs.py
+<<<<<<< SEARCH
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, ITRS)
+def itrs_to_itrs(from_coo, to_frame):
+    # If the obstimes are the same, this is a null transform
+    if from_coo.obstime == to_frame.obstime:
+        return from_coo.realize_frame(from_coo.data)
+
+    # otherwise, we represent both as CIRS
+    # Note: we use CIRS because it includes polar motion, whereas GCRS does not.
+    # TODO: is this true? GCRS includes precession/nutation, CIRS includes polar motion.
+    # We really want a frame that includes both.  For now, CIRS is better than GCRS
+    # because topocentric corrections depend heavily on polar motion.
+    # (see https://github.com/astropy/astropy/issues/4320)
+    cirs1 = from_coo.transform_to(CIRS(obstime=from_coo.obstime))
+    cirs2 = cirs1.transform_to(CIRS(obstime=to_frame.obstime))
+    return cirs2.transform_to(to_frame)
+=======
+def itrs_to_observed_mat(observed_frame):
+    lon, lat, height = observed_frame.location.to_geodetic('WGS84')
+    elong = lon.to_value(u.radian)
+
+    if isinstance(observed_frame, AltAz):
+        elat = lat.to_value(u.radian)
+        minus_x = np.eye(3)
+        minus_x[0][0] = -1.0
+        mat = (minus_x
+               @ rotation_matrix(PIOVER2 - elat, 'y', unit=u.radian)
+               @ rotation_matrix(elong, 'z', unit=u.radian))
+    else:
+        minus_y = np.eye(3)
+        minus_y[1][1] = -1.0
+        mat = (minus_y
+               @ rotation_matrix(elong, 'z', unit=u.radian))
+    return mat
+
+
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, AltAz)
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, HADec)
+def itrs_to_observed(itrs_coo, observed_frame):
+    topocentric_itrs_repr = (itrs_coo.cartesian
+                             - observed_frame.location.get_itrs().cartesian)
+    rep = topocentric_itrs_repr.transform(itrs_to_observed_mat(observed_frame))
+    return observed_frame.realize_frame(rep)
+
+
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, AltAz, ITRS)
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, HADec, ITRS)
+def observed_to_itrs(observed_coo, itrs_frame):
+    topocentric_itrs_repr = observed_coo.cartesian.transform(matrix_transpose(
+                            itrs_to_observed_mat(observed_coo)))
+    rep = topocentric_itrs_repr + observed_coo.location.get_itrs().cartesian
+    return itrs_frame.realize_frame(rep)
+
+
+@frame_transform_graph.transform(FunctionTransformWithFiniteDifference, ITRS, ITRS)
+def itrs_to_itrs(from_coo, to_frame):
+    # If the obstimes are the same, this is a null transform
+    if from_coo.obstime == to_frame.obstime:
+        return from_coo.realize_frame(from_coo.data)
+
+    # otherwise, we represent both as CIRS
+    # Note: we use CIRS because it includes polar motion, whereas GCRS does not.
+    # TODO: is this true? GCRS includes precession/nutation, CIRS includes polar motion.
+    # We really want a frame that includes both.  For now, CIRS is better than GCRS
+    # because topocentric corrections depend heavily on polar motion.
+    # (see https://github.com/astropy/astropy/issues/4320)
+    cirs1 = from_coo.transform_to(CIRS(obstime=from_coo.obstime))
+    cirs2 = cirs1.transform_to(CIRS(obstime=to_frame.obstime))
+    return cirs2.transform_to(to_frame)
+>>>>>>> REPLACE

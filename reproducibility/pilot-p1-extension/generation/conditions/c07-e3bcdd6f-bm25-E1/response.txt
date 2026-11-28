@@ -1,0 +1,1 @@
+I cannot solve this task because the relevant files and functions for Table of Contents (TOC) editing, markdown serialization, parsing, indentation logic, and styling mentioned in the issue description (such as TOC handling code, HTML/JS/CSS files) were not present in the retrieved context.

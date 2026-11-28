@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c25-bdd33b5e-bm25-E1",
+  "external_fence_lines": 10,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To resolve the issue requiring a non-empty name for Blueprin'",
+    "parseable": false
+  },
+  "response_sha256": "e3ec8b819fb43847fc47031f5b3879530277f6ce618c1ca416ba48d5acc004a3",
+  "synthetic": false,
+  "wraps_response": false
+}

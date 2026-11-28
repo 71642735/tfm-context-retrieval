@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c28-9e139b96-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where methods decorated with both `@classme'",
+    "parseable": false
+  },
+  "response_sha256": "b7081dfba9d065c57697a456d84ee3d0a5f2d880bc8855da0911547aeea88b83",
+  "synthetic": false,
+  "wraps_response": false
+}

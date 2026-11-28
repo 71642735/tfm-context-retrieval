@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "sklearn/linear_model/logistic.py",
+      "start_line": 2169,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c27-5d6bde8f-bm25-E1",
+  "detail": "",
+  "diff_sha256": "01d0e21ad00f30190e512b0940c163569ddd83f719fa21291a86c86db7e1afcb",
+  "files": [
+    "sklearn/linear_model/logistic.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "c0aa44c4bd26864a9d7257e838c33d180c7be126319d6fc733d78b5f2559b624",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

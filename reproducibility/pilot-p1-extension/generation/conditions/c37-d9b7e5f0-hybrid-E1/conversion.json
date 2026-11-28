@@ -1,0 +1,41 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "qutebrowser/misc/utilcmds.py",
+      "start_line": 63,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "qutebrowser/misc/utilcmds.py",
+      "start_line": 190,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c37-d9b7e5f0-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "ae4dc95df39081b31b76e9568bafe6f4747db37739ac742b435b60d3d9ad9763",
+  "files": [
+    "qutebrowser/misc/utilcmds.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "c95e31d964d2cc799c34ce0ce19f213cfbbed462236e59631d822e83d265e022",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

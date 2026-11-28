@@ -1,0 +1,24 @@
+FILE: openlibrary/plugins/upstream/table_of_contents.py
+<<<<<<< SEARCH
+    def from_dict(d: dict) -> 'TocEntry':
+        return TocEntry(
+            level=d.get('level', 0),
+            label=d.get('label'),
+            title=d.get('title'),
+            pagenum=d.get('pagenum'),
+            authors=d.get('authors'),
+            subtitle=d.get('subtitle'),
+            description=d.get('description'),
+        )
+=======
+    def from_dict(d: dict) -> 'TocEntry':
+        return TocEntry(
+            level=d.get('level', 0),
+            label=d.get('label'),
+            title=d.get('title'),
+            pagenum=d.get('pagenum'),
+            authors=d.get('authors'),
+            subtitle=d.get('subtitle'),
+            description=d.get('description'),
+        )
+>>>>>>> REPLACE

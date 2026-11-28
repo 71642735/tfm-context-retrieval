@@ -1,0 +1,12 @@
+FILE: sphinx/ext/autodoc/__init__.py
+<<<<<<< SEARCH
+            doc = getdoc(member, self.get_attr, self.config.autodoc_inherit_docstrings,
+                         self.parent, self.object_name)
+=======
+            doc = getdoc(member, self.get_attr, self.config.autodoc_inherit_docstrings,
+                         self.parent, self.object_name)
+            if not doc and isinstance(member, classmethod):
+                doc = getdoc(getattr(member, '__func__', None), self.get_attr,
+                             self.config.autodoc_inherit_docstrings,
+                             self.parent, self.object_name)
+>>>>>>> REPLACE

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "astropy/io/fits/connect.py",
+      "start_line": 67,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c08-8b6c50e4-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "2b4429374a8bd8de3d9e8c96ce7ee9c43e784025883a684b262b0ec54bc3a220",
+  "files": [
+    "astropy/io/fits/connect.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "194baac677a30f809674c108cddd89e6800c5158718a9df033c4c24eadd4c2f3",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

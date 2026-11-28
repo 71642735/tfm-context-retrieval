@@ -1,0 +1,41 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "qutebrowser/config/qtargs.py",
+      "start_line": 153,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "qutebrowser/config/qtargs.py",
+      "start_line": 75,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c36-2483580c-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "aad1ce5b185c13d22084ad439f82b07a7a55f1dfb44c0d7b022a5746d7176a16",
+  "files": [
+    "qutebrowser/config/qtargs.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "5f868286605363da04d918007115632d6e9fec12e7fe51d4796d700aa24d8746",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

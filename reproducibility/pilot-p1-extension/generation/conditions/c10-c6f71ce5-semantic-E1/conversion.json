@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where boolean weights cause incorrect calcu'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c10-c6f71ce5-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where boolean weights cause incorrect calcu'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "f954e8a1495ccc50989201ba8b417fb8a8e518238a2b2896722e1ce134f06a0e",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,11 +1,11 @@
-"""Orquestacion aislada de las 72 generaciones de P1 (fase 3A: solo clientes SINTETICOS; sin API real).
+"""Orquestacion aislada de las 36 generaciones SEARCH/REPLACE de P1.
 
 Garantias:
 * Lee solo la seleccion congelada (``data/task_selection.json``) y reconstruye los prompts con ``prompts.py``.
 * Escribe unicamente en un directorio de salida explicito y validado (``validate_output_dir``), nunca en ``src/``, ``repos/``,
   ``results/``, ``logs/``, ``diagnostics/``, ``docs/`` ni dentro de ningun arbol git.
 * Todos los ficheros se crean una sola vez (nunca se sobrescribe); el registro de eventos es de solo anadir y encadena hashes.
-* La respuesta del modelo se guarda tal cual, sin modificar; generacion, formato, conversion (E1), normalizacion (O1),
+* La respuesta del modelo se guarda tal cual, sin modificar; generacion, formato, conversion SEARCH/REPLACE,
   aplicabilidad y resolucion funcional son etapas separadas (las dos ultimas quedan pendientes de la fase 3B).
 * Reanudable: verifica la integridad de lo existente antes de continuar y nunca repite una generacion ya sellada.
 """
@@ -29,15 +29,13 @@ from . import select_tasks as S
 from .client import (APIError, ClientResponse, MAX_API_ATTEMPTS, MAX_OUTPUT_TOKENS, MODEL, RETRYABLE_API_CODES,
                      THINKING_LEVEL)
 from .format_metrics import format_metrics
-from .normalizer import normalize_patch
-from . import decision as DEC
 from . import functional as FUN
 from . import gate as GATE
 
 PROTOCOL_COMMIT = "fb589c13129e6da2c8302cd243bc151dff598158"
 PROTOCOL_VERSION = f"P1-frozen-{PROTOCOL_COMMIT[:7]}"
 SCHEMA_VERSION = 1
-ARMS = ("O1", "E1")
+ARMS = ("E1",)
 MAX_APPLY_ATTEMPTS = 3
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -53,7 +51,6 @@ COND_DIR = "conditions"
 FILES_COMMON = {"prompt.txt", "generation.json", "generation_failed.json", "response.txt", "format_metrics.json"}
 FILES_STAGE2 = {"applicability.json", "functional.json", "functional_evidence.json"}      # fase 3B.1
 FILES_E1 = {"conversion.json", "diff.patch"} | FILES_STAGE2
-FILES_O1 = {"normalization.json", "o1.patch", "o1n.patch"} | FILES_STAGE2
 EVIDENCE_LIMIT = 200_000
 
 
@@ -159,14 +156,13 @@ class Condition:
 
 
 def build_conditions(task_ids: Sequence[str], methods: Sequence[str] = S.METHODS) -> List[Condition]:
-    """72 condiciones; para cada (tarea, metodo) el par O1 y E1 va consecutivo (O1 primero)."""
+    """36 condiciones: una generacion E1 por cada (tarea, metodo)."""
     out = []
     for i, t in enumerate(task_ids):
         h = sha256_text(t)[:8]
         for m in methods:
             pair = f"c{i:02d}-{h}-{m}"
-            for arm in ARMS:
-                out.append(Condition(f"{pair}-{arm}", pair, t, i, m, arm))
+            out.append(Condition(f"{pair}-E1", pair, t, i, m, "E1"))
     return out
 
 
@@ -256,18 +252,13 @@ class VerifyReport:
         return not self.errors
 
 
-def original_style_patch(response: str) -> str:
-    """Lo que hacia el generador original con la respuesta antes de guardarla como patch.diff (strip + salto final)."""
-    return response.strip() + "\n"
-
-
 # --------------------------------------------------------------------------- orquestador
 class Orchestrator:
     def __init__(self, out_dir, client, *, synthetic: bool = True, require_synthetic: bool = True,
                  task_ids: Optional[Sequence[str]] = None, prompt_provider=None, source_factory=None,
                  clock: Optional[Callable[[], str]] = None, sleep: Callable[[float], None] = time.sleep,
                  on_interrupted: str = "stop", max_apply_attempts: int = MAX_APPLY_ATTEMPTS,
-                 functional_evaluator=None, task_info_provider=None):
+                 functional_evaluator=None, task_info_provider=None, prompt_version: str = "v1"):
         if require_synthetic and not getattr(client, "is_synthetic", False):
             raise RealClientNotAllowed("la fase 3A solo admite clientes sinteticos (is_synthetic = True)")
         if synthetic and not getattr(client, "is_synthetic", False):
@@ -276,6 +267,9 @@ class Orchestrator:
             raise ValueError("on_interrupted debe ser 'stop' o 'retry'")
         self.out = validate_output_dir(out_dir, synthetic=synthetic)
         self.client, self.synthetic = client, synthetic
+        if prompt_version not in ("v1", "v2"):
+            raise ValueError("prompt_version debe ser 'v1' o 'v2'")
+        self.prompt_version = prompt_version
         self.clock = clock or (lambda: datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"))
         self.sleep = sleep
         self.on_interrupted = on_interrupted
@@ -292,27 +286,20 @@ class Orchestrator:
 
     # ---- preparacion ---------------------------------------------------------------------------
     def _prepare(self) -> dict:
-        """Construye los 72 prompts, comprueba que O1 y E1 comparten el mismo contexto y devuelve el nucleo del manifiesto."""
+        """Construye los 36 prompts E1 y registra sus huellas para reproducibilidad."""
         recs, originals = [], {}
         for c in self.conditions:
             key = (c.task_id, c.method)
             if key not in originals:
                 originals[key] = self.prompt_provider(c.task_id, c.method)
             o = originals[key]
-            prompt = P.build_o1(o) if c.arm == "O1" else P.build_e1(o)
+            prompt = P.build_e1(o) if self.prompt_version == "v1" else P.build_e2(o)
             self.prompts[c.cond_id] = prompt
             fp = P.context_fingerprint(prompt)
             recs.append({"cond_id": c.cond_id, "pair_id": c.pair_id, "task_id": c.task_id, "method": c.method, "arm": c.arm,
                          "prompt_sha256": sha256_text(prompt), "shared_sha256": fp["shared_sha256"],
                          "issue_sha256": fp["issue_sha256"], "chunk_order_sha256": fp["chunk_order_sha256"],
                          "n_chunks": fp["n_chunks"]})
-        by_pair: Dict[str, dict] = {}
-        for r in recs:
-            other = by_pair.setdefault(r["pair_id"], r)
-            if other is not r and (other["shared_sha256"], other["issue_sha256"], other["chunk_order_sha256"],
-                                   other["n_chunks"]) != (r["shared_sha256"], r["issue_sha256"], r["chunk_order_sha256"],
-                                                          r["n_chunks"]):
-                raise OrchestrationError(f"O1 y E1 no comparten contexto en {r['pair_id']}")
         if any(r["n_chunks"] != P.EXPECTED_CHUNKS for r in recs):
             raise OrchestrationError("alguna condicion no tiene K = 10 fragmentos")
         return {
@@ -323,7 +310,12 @@ class Orchestrator:
             "max_api_attempts": MAX_API_ATTEMPTS, "retryable_api_codes": sorted(RETRYABLE_API_CODES),
             "max_apply_attempts": self.max_apply_attempts,
             "selection_hash": S.selection_hash(self.task_ids), "tasks": self.task_ids,
-            "e1_instructions_sha256": P.E1_INSTRUCTIONS_SHA256, "o1_instructions_sha256": P.O1_INSTRUCTIONS_SHA256,
+            "e1_instructions_sha256": (
+                P.E1_INSTRUCTIONS_SHA256
+                if self.prompt_version == "v1"
+                else P.sha256_text(P.e1_instructions() if False else (P.PACKAGE_DIR / "instructions_edit_v2.txt").read_text(encoding="utf-8"))
+            ),
+            "prompt_version": self.prompt_version,
             "n_conditions": len(recs), "conditions": recs,
         }
 
@@ -473,6 +465,8 @@ class Orchestrator:
                "usage": self._usage(resp) if resp else None, "model_version": resp.model_version if resp else None,
                "finish_reason": resp.finish_reason if resp else None, "recovered_from_event": recovered,
                "started": started, "finished": self.clock()}
+        if resp is not None and getattr(resp, "parts", None) is not None:       # partes de la respuesta (cliente real); ausente en el piloto original
+            rec["response_parts"] = resp.parts
         data = canonical(rec)
         write_new(d / "generation.json", data)
         self.log.append("generation_sealed", cond_id=c.cond_id, generation_sha256=sha256_bytes(data),
@@ -500,25 +494,9 @@ class Orchestrator:
                                                              "synthetic": self.synthetic, **format_metrics(response, c.arm)}))
             self.log.append("stage_written", cond_id=c.cond_id, stage="format_metrics")
             stats["derived_written"] += 1
-        if c.arm == "O1":
-            if not (d / "normalization.json").exists():
-                self._normalize(c, d, response, rsha)
-                stats["derived_written"] += 1
-        elif not (d / "conversion.json").exists():
+        if not (d / "conversion.json").exists():
             self._convert(c, d, response, rsha)
             stats["derived_written"] += 1
-
-    def _normalize(self, c, d, response, rsha) -> None:
-        o1 = original_style_patch(response)
-        r = normalize_patch(o1)
-        write_new(d / "o1.patch", o1.encode("utf-8"))
-        write_new(d / "o1n.patch", r.patch.encode("utf-8"))
-        write_new(d / "normalization.json", canonical({
-            "cond_id": c.cond_id, "response_sha256": rsha, "synthetic": self.synthetic, "stage": "normalization",
-            "o1_patch_sha256": sha256_text(o1), "o1n_patch_sha256": sha256_text(r.patch), "status": r.status,
-            "changed": r.changed, "detail": r.detail, "category": "ok",
-            "applicability": "pending_phase_3B", "resolution": "pending_phase_3B"}))
-        self.log.append("stage_written", cond_id=c.cond_id, stage="normalization", status=r.status)
 
     def _source(self, task_id: str):
         if task_id not in self._sources:
@@ -576,10 +554,6 @@ class Orchestrator:
 
     def _patch_artifact(self, c: Condition, d: Path):
         """(nombre, bytes|None, registro_previo) del parche que entra en G, o None si aun no existe la etapa previa."""
-        if c.arm == "O1":
-            if not (d / "normalization.json").exists():
-                return None
-            return "o1n.patch", (d / "o1n.patch").read_bytes(), json.loads((d / "normalization.json").read_bytes())
         if not (d / "conversion.json").exists():
             return None
         up = json.loads((d / "conversion.json").read_bytes())
@@ -608,7 +582,7 @@ class Orchestrator:
                "synthetic": self.synthetic, "stage": "applicability", "filter": "G",
                "policy": {"command": GATE.GATE_COMMAND + ["<patch_file>"], "patch_bytes_unmodified": True,
                           "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit",
-                          "same_policy_for_O1n_and_E1": True, "max_attempts": self.max_apply_attempts,
+                          "max_attempts": self.max_apply_attempts,
                           "retry_only": "environment_error"},
                "input_artifact": name, "response_sha256": up["response_sha256"],
                "upstream": {"stage": up["stage"], "status": up["status"], "category": up["category"]},
@@ -649,7 +623,8 @@ class Orchestrator:
         FUN.check_evaluator_allowed(ev, synthetic_run=self.synthetic)
 
         def go():
-            stats = {"evaluated": 0, "skipped": 0, "not_applicable": 0, "pending_gate": 0, "not_evaluable": 0}
+            stats = {"evaluated": 0, "skipped": 0, "not_applicable": 0, "pending_gate": 0, "not_evaluable": 0,
+                     "evaluator_apply_failed": 0, "apply_undetermined": 0}
             run_id = self.manifest["run_id"]
             for c in self.conditions:
                 d = self.out / COND_DIR / c.cond_id
@@ -665,7 +640,10 @@ class Orchestrator:
                     continue
                 self._functional_condition(c, d, app, ev, run_id)
                 stats["evaluated"] += 1
-                stats["not_evaluable"] += json.loads((d / "functional.json").read_bytes())["outcome"] == FUN.NOT_EVALUABLE
+                final = json.loads((d / "functional.json").read_bytes())["outcome"]
+                stats["not_evaluable"] += final == FUN.NOT_EVALUABLE
+                for sec in FUN.SECONDARY_OUTCOMES:
+                    stats[sec] += final == sec
             return stats
         return self._locked(go)
 
@@ -678,15 +656,18 @@ class Orchestrator:
         for n in range(1, self.max_apply_attempts + 1):
             try:
                 resp = ev.evaluate(req)
-                attempts.append({"attempt": n, "outcome": resp.outcome, "detail": resp.detail[:300]})
+                infra_attempt = FUN.is_infrastructure_failure(resp)
+                attempts.append({"attempt": n, "outcome": FUN.INFRA_ERROR if infra_attempt else resp.outcome,
+                                 "reported_outcome": resp.outcome, "detail": resp.detail[:300]})
             except FUN.EvaluatorInfraError as exc:
                 resp = None
                 attempts.append({"attempt": n, "outcome": FUN.INFRA_ERROR, "detail": str(exc)[:300]})
-            if resp is not None and resp.outcome in (FUN.RESOLVED, FUN.NOT_RESOLVED):
-                break
+            if not FUN.is_infrastructure_failure(resp):
+                break                                  # los estados descriptivos (decision E) NO se reintentan
             self.log.append("apply_infra_retry", cond_id=c.cond_id, stage="functional", attempt=n)
-        ok = resp is not None and resp.outcome in (FUN.RESOLVED, FUN.NOT_RESOLVED)
-        outcome = resp.outcome if ok else FUN.NOT_EVALUABLE
+        ok = not FUN.is_infrastructure_failure(resp)
+        cls = FUN.classify_response(resp, req.patch_sha256) if ok else None
+        outcome = cls.outcome if ok else FUN.NOT_EVALUABLE
         evidence = {} if resp is None else dict(resp.evidence)
         edata = json.dumps({"cond_id": c.cond_id, "synthetic": self.synthetic, "evidence": evidence}, sort_keys=True,
                            ensure_ascii=False, default=str)
@@ -699,7 +680,15 @@ class Orchestrator:
                            "base_commit": req.base_commit, "patch_artifact": app["input_artifact"],
                            "patch_sha256": req.patch_sha256},
                "applicability_sha256": sha256_bytes((d / "applicability.json").read_bytes()),
-               "outcome": outcome, "category": "ok" if ok else "infrastructure_not_evaluable", "attempts": attempts,
+               "outcome": outcome, "category": cls.category if ok else "infrastructure_not_evaluable",
+               "outcome_reported": resp.outcome if resp is not None else None,
+               "apply_status_declared": cls.declared_apply_status if ok else FUN.UNKNOWN,
+               "apply_status": cls.apply_status if ok else FUN.UNKNOWN,
+               "apply_evidence": FUN.sanitize_apply_evidence(resp.apply_evidence) if resp is not None else None,
+               "evidence_criterion": FUN.EVIDENCE_CRITERION,
+               "apply_evidence_sufficient": cls.evidence_sufficient if ok else False,
+               "apply_evidence_reasons": cls.reasons if ok else [],
+               "classification_notes": cls.notes if ok else [], "attempts": attempts,
                "n_attempts": len(attempts), "recovered_after_retry": ok and len(attempts) > 1,
                "evidence_sha256": sha256_bytes(edata_b + b"\n"), "evidence_truncated": truncated,
                "started": started, "finished": self.clock()}
@@ -707,37 +696,6 @@ class Orchestrator:
         self.log.append("stage_written", cond_id=c.cond_id, stage="functional", status=outcome)
         if not ok:
             self.log.append("condition_not_evaluable", cond_id=c.cond_id, reason="evaluator_infrastructure", stage="functional")
-
-    # ---- pares y decision ----------------------------------------------------------------------
-    def pair_results(self) -> List[DEC.PairResult]:
-        """Un ``PairResult`` por (tarea, metodo) a partir de G y del formato. ``None`` = no evaluable por infraestructura."""
-        out = []
-        for c in self.conditions:
-            if c.arm != "O1":
-                continue
-            e1 = self.out / COND_DIR / f"{c.pair_id}-E1"
-            o1 = self.out / COND_DIR / c.cond_id
-
-            def passed(d: Path):
-                if (d / "generation_failed.json").exists():
-                    return None
-                f = d / "applicability.json"
-                if not f.exists():
-                    raise OrchestrationError(f"aplicabilidad pendiente en {d.name}: ejecute apply_gate()")
-                s = json.loads(f.read_bytes())["status"]
-                return None if s == "not_evaluable_infrastructure" else s == GATE.APPLICABLE
-
-            parse = None
-            if (e1 / "format_metrics.json").exists():
-                parse = bool(json.loads((e1 / "format_metrics.json").read_bytes())["parse"]["parseable"])
-            out.append(DEC.PairResult(c.task_id, c.method, passed(e1), passed(o1), parse))
-        return out
-
-    def decision_report(self) -> dict:
-        """Decision del protocolo (``decision.evaluate``); exige las 36 condiciones. Con datos sinteticos no es un resultado."""
-        rep = DEC.evaluate(self.pair_results())
-        rep["synthetic"] = self.synthetic
-        return rep
 
     # ---- verificacion --------------------------------------------------------------------------
     def verify(self, recompute: bool = False) -> VerifyReport:
@@ -771,7 +729,7 @@ class Orchestrator:
             if rec is None:
                 rep.errors.append(f"directorio de condicion desconocido: {d.name}")
                 continue
-            arm_files = FILES_COMMON | (FILES_E1 if rec["arm"] == "E1" else FILES_O1)
+            arm_files = FILES_COMMON | FILES_E1
             names = {p.name for p in d.iterdir()}
             for nm in sorted(names):
                 if nm.endswith(".tmp"):
@@ -818,7 +776,7 @@ class Orchestrator:
                     rep.errors.append(f"{cid}: generation.json con otro prompt")
                 if gen_event is None or gen_event["generation_sha256"] != sha256_bytes((d / "generation.json").read_bytes()):
                     rep.errors.append(f"{cid}: generation.json no coincide con el evento que lo sello")
-        for stage in ("format_metrics.json", "conversion.json", "normalization.json"):
+        for stage in ("format_metrics.json", "conversion.json"):
             if stage in names and gen is not None:
                 s = read_json(stage)
                 if s is not None and s.get("response_sha256") != gen["response_sha256"]:
@@ -826,10 +784,6 @@ class Orchestrator:
                 if s is not None and stage == "conversion.json" and s.get("diff_sha256"):
                     if "diff.patch" not in names or sha256_bytes((d / "diff.patch").read_bytes()) != s["diff_sha256"]:
                         rep.errors.append(f"{cid}: diff.patch no coincide con conversion.json")
-                if s is not None and stage == "normalization.json":
-                    for pn, key in (("o1.patch", "o1_patch_sha256"), ("o1n.patch", "o1n_patch_sha256")):
-                        if pn not in names or sha256_bytes((d / pn).read_bytes()) != s[key]:
-                            rep.errors.append(f"{cid}: {pn} no coincide con normalization.json")
             elif stage in names and gen is None:
                 rep.errors.append(f"{cid}: {stage} sin generacion sellada")
         self._verify_stage2(d, rec, names, gen, read_json, rep, recompute)
@@ -841,11 +795,6 @@ class Orchestrator:
                          **format_metrics(response, rec["arm"])}
                 if stored != json.loads(canonical(again)):
                     rep.errors.append(f"{cid}: format_metrics.json no se reproduce al recalcular")
-            if "normalization.json" in names:
-                r = normalize_patch(original_style_patch(response))
-                if read_json("normalization.json").get("status") != r.status:
-                    rep.errors.append(f"{cid}: normalization.json no se reproduce al recalcular")
-
     def _verify_stage2(self, d: Path, rec: dict, names: set, gen, read_json, rep: VerifyReport, recompute: bool) -> None:
         cid = d.name
         app = None
@@ -876,6 +825,19 @@ class Orchestrator:
                     rep.errors.append(f"{cid}: functional.json no corresponde a applicability.json")
                 if not fun["request"]["run_label"].startswith("p1-"):
                     rep.errors.append(f"{cid}: identificador de evaluacion no propio de P1")
+                if fun.get("outcome") not in FUN.FINAL_OUTCOMES:
+                    rep.errors.append(f"{cid}: functional.json con un estado desconocido ({fun.get('outcome')!r})")
+                elif "apply_status" in fun and fun.get("evidence_criterion") != FUN.EVIDENCE_CRITERION:
+                    pass        # registro con un criterio de evidencia anterior (E1, solo sintetico): se acepta, pero no se puede reproducir
+                elif "apply_status" in fun and fun.get("outcome_reported") in (FUN.RESOLVED, FUN.NOT_RESOLVED):
+                    again = FUN.classify_response(
+                        FUN.EvalResponse(fun["outcome_reported"], apply_status=fun.get("apply_status_declared", FUN.UNKNOWN),
+                                         apply_evidence=fun.get("apply_evidence")), fun["request"]["patch_sha256"])
+                    if (again.outcome, again.category) != (fun["outcome"], fun.get("category")) and \
+                            not (fun["outcome"] == FUN.NOT_EVALUABLE):
+                        rep.errors.append(f"{cid}: la clasificacion funcional no se reproduce a partir de la evidencia registrada")
+                elif "apply_status" in fun and fun["outcome"] not in (FUN.NOT_EVALUABLE,):
+                    rep.errors.append(f"{cid}: resultado funcional sin resultado informado del evaluador")
                 if "functional_evidence.json" not in names or \
                         sha256_bytes((d / "functional_evidence.json").read_bytes()) != fun.get("evidence_sha256"):
                     rep.errors.append(f"{cid}: functional_evidence.json no coincide con functional.json")
@@ -892,7 +854,7 @@ class Orchestrator:
             return
         st = out["stages"]
         if not (d / "applicability.json").exists():
-            if (d / "conversion.json").exists() or (d / "normalization.json").exists():
+            if (d / "conversion.json").exists():
                 st["applicability"]["pending"] += 1
                 out["by_arm"][r["arm"]]["pending"] += 1
             return
@@ -910,7 +872,18 @@ class Orchestrator:
             st["functional"]["pending"] += 1
             return
         f = json.loads((d / "functional.json").read_bytes())
-        st["functional"][f["outcome"]] += 1
+        cov = out["functional_coverage"]
+        cov["evaluated"] += 1                                # independiente de los bloques: un functional.json leido
+        if f["outcome"] in st["functional"]:
+            st["functional"][f["outcome"]] += 1          # resolved, not_resolved, not_evaluable (claves historicas)
+        elif f["outcome"] in st["functional_secondary"]:
+            st["functional_secondary"][f["outcome"]] += 1    # estados descriptivos de la decision E
+        else:
+            cov["unrecognised"] += 1                         # estado desconocido: rompe la coherencia (lo senala verify)
+        out.setdefault("_functional_rows", []).append({
+            "arm": r["arm"], "method": r["method"], "outcome": f["outcome"],
+            "reported": f.get("outcome_reported", f["outcome"] if f["outcome"] in (FUN.RESOLVED, FUN.NOT_RESOLVED) else None),
+            "apply_status": f.get("apply_status")})
         out["functional_infrastructure"]["retries"] += f["n_attempts"] - 1
         out["functional_infrastructure"]["recovered_after_retry"] += bool(f["recovered_after_retry"])
         out["functional_infrastructure"]["not_evaluable"] += f["outcome"] == FUN.NOT_EVALUABLE   # NO excluye el par (sin criterio)
@@ -920,10 +893,15 @@ class Orchestrator:
         cdir = self.out / COND_DIR
         manifest = json.loads((self.out / MANIFEST).read_bytes().decode("utf-8"))
         out = {"run_id": manifest["run_id"], "synthetic": manifest["synthetic"], "n_conditions": manifest["n_conditions"],
-               "stages": {"generation": 0, "format_metrics": 0, "conversion_E1": 0, "normalization_O1": 0,
+               "stages": {"generation": 0, "format_metrics": 0, "conversion_E1": 0,
                           "applicability": {"applicable": 0, "not_applicable": 0, "not_evaluable_infrastructure": 0, "pending": 0},
                           "functional": {"resolved": 0, "not_resolved": 0, "not_evaluable": 0, "pending": 0,
-                                         "not_applicable": 0}},
+                                         "not_applicable": 0},
+                          "functional_secondary": {"evaluator_apply_failed": 0, "apply_undetermined": 0}},
+               "functional_coverage": {"evaluated": 0, "in_functional": 0, "in_functional_secondary": 0, "unrecognised": 0,
+                                       "in_breakdown": 0, "consistent": True,
+                                       "note": "functional.not_resolved cuenta los casos CLASIFICADOS como not_resolved (aplicacion acreditada), "
+                                               "no todos los que el evaluador informo como not_resolved; sumar functional y functional_secondary"},
                "by_arm": {a: {"applicable": 0, "not_applicable": 0, "not_evaluable_infrastructure": 0, "pending": 0}
                           for a in ARMS},
                "gate_infrastructure": {"retries": 0, "recovered_after_retry": 0},
@@ -960,7 +938,7 @@ class Orchestrator:
                 if r["arm"] == "E1":
                     out["format"]["e1_parseable"] += bool(f["parse"]["parseable"])
                     out["format"]["e1_with_fences_and_parseable"] += f["fences_and_parseable"]
-            for stage, key in (("conversion.json", "conversion_E1"), ("normalization.json", "normalization_O1")):
+            for stage, key in (("conversion.json", "conversion_E1"),):
                 if (d / stage).exists():
                     out["stages"][key] += 1
                     s = json.loads((d / stage).read_bytes())
@@ -974,7 +952,17 @@ class Orchestrator:
                         out["infrastructure"]["recovered_after_retry"] += bool(s["recovered_after_retry"])
             self._summary_stage2(d, r, out, not_eval)
         fx = out["functional_infrastructure"]
-        evaluated = out["stages"]["functional"]["resolved"] + out["stages"]["functional"]["not_resolved"] + fx["not_evaluable"]
+        out["functional_breakdown"] = FUN.breakdown(out.pop("_functional_rows", []))
+        fn = out["stages"]["functional"]
+        cov = out["functional_coverage"]
+        cov["in_functional"] = fn["resolved"] + fn["not_resolved"] + fn["not_evaluable"]
+        cov["in_functional_secondary"] = sum(out["stages"]["functional_secondary"].values())
+        cov["in_breakdown"] = sum(out["functional_breakdown"]["total"].values())
+        cov["consistent"] = (cov["evaluated"] == cov["in_functional"] + cov["in_functional_secondary"] == cov["in_breakdown"]
+                             and cov["unrecognised"] == 0)
+        # denominador de la pausa: TODOS los parches evaluados (los estados descriptivos cuentan en el denominador, nunca en el numerador)
+        evaluated = (out["stages"]["functional"]["resolved"] + out["stages"]["functional"]["not_resolved"] + fx["not_evaluable"]
+                     + sum(out["stages"]["functional_secondary"].values()))
         fx["pause_recommended"] = bool(evaluated) and fx["not_evaluable"] / evaluated > 0.25      # regla del protocolo (25 %)
         out["not_evaluable_conditions"] = sorted(not_eval)
         pairs = {r["pair_id"] for r in manifest["conditions"] if r["cond_id"] in not_eval}

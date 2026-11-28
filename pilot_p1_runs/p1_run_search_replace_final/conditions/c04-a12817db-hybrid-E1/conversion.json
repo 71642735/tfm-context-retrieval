@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "lib/matplotlib/axes/_axes.py",
+      "start_line": 6886,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c04-a12817db-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "9e349f588d8ab59c580d43458b2200b4d1f6cb39ed93b41e04eb96b96966b8f6",
+  "files": [
+    "lib/matplotlib/axes/_axes.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "5298462c03b563cd69a5f5b859e1968e2f09bc189737b6236bda3a2cd9faa021",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

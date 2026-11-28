@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c16-c77bdced-hybrid-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To provide the public `User.get_safe_mode()` method in `open'",
+    "parseable": false
+  },
+  "response_sha256": "17e9047579b81313ce408f810c783a050e909478a14358e54ae3e340f8ee02b7",
+  "synthetic": false,
+  "wraps_response": false
+}

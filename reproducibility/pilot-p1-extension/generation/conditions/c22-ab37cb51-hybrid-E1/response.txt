@@ -1,0 +1,28 @@
+FILE: requests/models.py
+<<<<<<< SEARCH
+        # In general, we want to try IDNA encoding the hostname if the string contains
+        # non-ASCII characters. This allows users to automatically get the correct IDNA
+        # behaviour. For strings containing only ASCII characters, we need to also verify
+        # it doesn't start with a wildcard (*), before allowing the unencoded hostname.
+        if not unicode_is_ascii(host):
+            try:
+                host = self._get_idna_encoded_host(host)
+            except UnicodeError:
+                raise InvalidURL('URL has an invalid label.')
+        elif host.startswith(u'*'):
+            raise InvalidURL('URL has an invalid label.')
+=======
+        # In general, we want to try IDNA encoding the hostname if the string contains
+        # non-ASCII characters, or if it might be an invalid ASCII label (like starting with a dot).
+        # This allows users to automatically get the correct IDNA behaviour or catch errors.
+        try:
+            if not unicode_is_ascii(host):
+                host = self._get_idna_encoded_host(host)
+            elif host.startswith(u'*'):
+                raise InvalidURL('URL has an invalid label.')
+            else:
+                # Trigger IDNA encoding / validation for ASCII labels as well (e.g. leading dot)
+                self._get_idna_encoded_host(host)
+        except UnicodeError:
+            raise InvalidURL('URL has an invalid label.')
+>>>>>>> REPLACE

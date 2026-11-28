@@ -1,0 +1,27 @@
+FILE: yt_dlp/extractor/commonmistakes.py
+<<<<<<< SEARCH
+        if not self.get_param('verbose'):
+            msg += ' Add -v to the command line to see what arguments and configuration yt-dlp has'
+        raise ExtractorError(msg, expected=True)
+=======
+        if not self.get_param('verbose'):
+            msg += ' Add -v to the command line to see what arguments and configuration yt-dlp has'
+        raise ExtractorError(msg, expected=True)
+
+
+class ConfigError(ExtractorError):
+    def __init__(self, msg):
+        super().__init__(msg, expected=True)
+
+
+class ConfigMistakesIE(CommonMistakesIE):
+    IE_NAME = 'config'
+
+    def _real_extract(self, url):
+        msg = (
+            f'You\'ve passed the config file/path "{url}" as a URL. '
+            'If you are trying to load a config file, use `--config-location` or place it in the default directory. '
+            'See https://github.com/yt-dlp/yt-dlp#configuration for details.'
+        )
+        raise ConfigError(msg)
+>>>>>>> REPLACE

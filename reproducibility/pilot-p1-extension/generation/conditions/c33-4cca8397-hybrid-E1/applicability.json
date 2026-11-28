@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 2.1398,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c33-4cca8397-hybrid-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "hybrid",
+  "n_attempts": 1,
+  "pair_id": "c33-4cca8397-hybrid",
+  "patch_sha256": "f3b837c659b0fe296a19d7e09451661145c64c0b9a7b8e4e2103ffb83cd3271f",
+  "paths": [
+    "src/transformers/models/vision_encoder_decoder/modeling_tf_vision_encoder_decoder.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "9382d6011792472e127b99f41057997f8864cb2c79e8d20cdd70229defb25a3f",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "huggingface__transformers-26752",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

@@ -1,0 +1,70 @@
+2026-11-28 03:14:11,150 - INFO - Creating container for psf__requests-1142...
+2026-11-28 03:14:11,197 - INFO - Container for psf__requests-1142 created: 87931a9ad6a8364a4aa5dd42ac48028dac25097869e5267bd3a52c6dc3a69a0b
+2026-11-28 03:14:11,375 - INFO - Container for psf__requests-1142 started: 87931a9ad6a8364a4aa5dd42ac48028dac25097869e5267bd3a52c6dc3a69a0b
+2026-11-28 03:14:11,377 - INFO - Intermediate patch for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-semantic-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\patch.diff, now applying to container...
+2026-11-28 03:14:11,843 - INFO - >>>>> Applied Patch:
+Checking patch requests/models.py...
+Applied patch requests/models.py cleanly.
+
+2026-11-28 03:14:12,043 - INFO - Git diff before:
+diff --git a/requests/models.py b/requests/models.py
+index 9926045..f79c2d2 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -386,13 +386,14 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+         self.body = body
+ 
+     def prepare_content_length(self, body):
+-        self.headers['Content-Length'] = '0'
+-        if hasattr(body, 'seek') and hasattr(body, 'tell'):
+-            body.seek(0, 2)
+-            self.headers['Content-Length'] = str(body.tell())
+-            body.seek(0, 0)
+-        elif body is not None:
+-            self.headers['Content-Length'] = str(len(body))
++        if body is not None:
++            self.headers['Content-Length'] = '0'
++            if hasattr(body, 'seek') and hasattr(body, 'tell'):
++                body.seek(0, 2)
++                self.headers['Content-Length'] = str(body.tell())
++                body.seek(0, 0)
++            else:
++                self.headers['Content-Length'] = str(len(body))
+ 
+     def prepare_auth(self, auth):
+         """Prepares the given HTTP auth data."""
+2026-11-28 03:14:12,045 - INFO - Eval script for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-semantic-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\eval.sh; copying to container...
+2026-11-28 03:14:14,875 - INFO - Test runtime: 2.56 seconds
+2026-11-28 03:14:14,876 - INFO - Test output for psf__requests-1142 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\07_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c23-8720316e-semantic-E1-x01\gemini-3.5-flash-lite\psf__requests-1142\test_output.txt
+2026-11-28 03:14:15,067 - INFO - Git diff after:
+diff --git a/requests/models.py b/requests/models.py
+index 9926045..f79c2d2 100644
+--- a/requests/models.py
++++ b/requests/models.py
+@@ -386,13 +386,14 @@ class PreparedRequest(RequestEncodingMixin, RequestHooksMixin):
+         self.body = body
+ 
+     def prepare_content_length(self, body):
+-        self.headers['Content-Length'] = '0'
+-        if hasattr(body, 'seek') and hasattr(body, 'tell'):
+-            body.seek(0, 2)
+-            self.headers['Content-Length'] = str(body.tell())
+-            body.seek(0, 0)
+-        elif body is not None:
+-            self.headers['Content-Length'] = str(len(body))
++        if body is not None:
++            self.headers['Content-Length'] = '0'
++            if hasattr(body, 'seek') and hasattr(body, 'tell'):
++                body.seek(0, 2)
++                self.headers['Content-Length'] = str(body.tell())
++                body.seek(0, 0)
++            else:
++                self.headers['Content-Length'] = str(len(body))
+ 
+     def prepare_auth(self, auth):
+         """Prepares the given HTTP auth data."""
+2026-11-28 03:14:15,067 - INFO - Grading answer for psf__requests-1142...
+2026-11-28 03:14:15,082 - INFO - report: {'psf__requests-1142': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_requests.py::RequestsTestCase::test_no_content_length'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_requests.py::RequestsTestCase::test_basic_building', 'test_requests.py::RequestsTestCase::test_entry_points', 'test_requests.py::RequestsTestCase::test_invalid_url', 'test_requests.py::RequestsTestCase::test_params_are_added_before_fragment', 'test_requests.py::RequestsTestCase::test_path_is_not_double_encoded'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for psf__requests-1142: resolved: True
+2026-11-28 03:14:15,084 - INFO - Stopping container sweb.eval.psf__requests-1142.p1-real-20261127T233952Z-c80497f0-c23-8720316e-semantic-E1-x01 through Docker SDK / Podman...
+2026-11-28 03:14:30,376 - INFO - Removing container sweb.eval.psf__requests-1142.p1-real-20261127T233952Z-c80497f0-c23-8720316e-semantic-E1-x01 through Docker SDK / Podman...

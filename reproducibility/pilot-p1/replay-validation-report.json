@@ -1,0 +1,67 @@
+{
+  "conditions": 36,
+  "files": {
+    "prompt.txt": {
+      "identical": 36,
+      "identical_except_timing": 0,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    },
+    "response.txt": {
+      "identical": 36,
+      "identical_except_timing": 0,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    },
+    "format_metrics.json": {
+      "identical": 36,
+      "identical_except_timing": 0,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    },
+    "conversion.json": {
+      "identical": 36,
+      "identical_except_timing": 0,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    },
+    "diff.patch": {
+      "identical": 36,
+      "identical_except_timing": 0,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    },
+    "applicability.json": {
+      "identical": 17,
+      "identical_except_timing": 19,
+      "different": 0,
+      "missing_in_replay": 0,
+      "missing_in_source": 0
+    }
+  },
+  "applicability_status_mismatches": [],
+  "applicable_in_source": 19,
+  "applicable_in_replay": 19,
+  "identical_everywhere": true,
+  "details": [],
+  "replay_run": "p1_run_validation_replay",
+  "source_run": "p1_run_search_replace_final",
+  "generation_stats": {
+    "new_generations": 36,
+    "skipped_generations": 0,
+    "derived_written": 72,
+    "not_evaluable": 0
+  },
+  "gate_stats": {
+    "gate_written": 36,
+    "gate_skipped": 0,
+    "upstream_missing": 0
+  },
+  "replayed_calls": 36,
+  "api_calls": 0
+}

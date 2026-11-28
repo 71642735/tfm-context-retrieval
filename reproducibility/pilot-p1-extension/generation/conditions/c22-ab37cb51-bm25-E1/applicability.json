@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.1206,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c22-ab37cb51-bm25-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "bm25",
+  "n_attempts": 1,
+  "pair_id": "c22-ab37cb51-bm25",
+  "patch_sha256": "1501b7ca482bde28db2dc5617119998059b950472e15699c947bda3c321ade30",
+  "paths": [
+    "requests/models.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "8b3859520a4c2ea0e66bd27a7bbf0fc70bdb1af33dd2f899208dffd24e953c2c",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "psf__requests-5414",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

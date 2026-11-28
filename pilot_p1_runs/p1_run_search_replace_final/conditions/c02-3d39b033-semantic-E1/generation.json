@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c02-3d39b033-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:45:07.400742Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c02-3d39b033-semantic",
+  "prompt_sha256": "f76ee6c1899af84fd062dc1872841b35ac5e6b0ca385fcecf9d3de3d0e661d29",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 374,
+  "response_sha256": "ec8a73bd18a09228b1750b8dbdae40bbcd8c59e346eefa889135679430f603f3",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:45:00.801636Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "pydata__xarray-6992",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 9485,
+    "output": 104,
+    "thinking": 0,
+    "total": 9589
+  }
+}

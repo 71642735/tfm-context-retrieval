@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c13-cbf28b32-hybrid-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'I am sorry, but the provided retrieved context does not incl'",
+    "parseable": false
+  },
+  "response_sha256": "7eba609ccd5856934fa2cc97b97f26392755e7be98e06dbc20f71127fd61d344",
+  "synthetic": false,
+  "wraps_response": false
+}

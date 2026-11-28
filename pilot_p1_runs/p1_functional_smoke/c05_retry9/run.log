@@ -1,0 +1,10 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 1
+antes de c05-97e817ec-semantic-E1 | disco libre 7.61 GB | RAM libre 9.0 GB
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Imagen SWE-bench disponible localmente.
+c05-97e817ec-semantic-E1 {'outcome_reported': 'resolved', 'classified': 'resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 114.6}
+FIN

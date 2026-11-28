@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c14-097d8060-hybrid-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where `WebBaseLoader` does not set the `Use'",
+    "parseable": false
+  },
+  "response_sha256": "7955349432b3403e022cd2a9d5a724a67943bc5f0cb637818a0149cee9483b3c",
+  "synthetic": false,
+  "wraps_response": false
+}

@@ -695,3 +695,15 @@ El alcance de esta evidencia está delimitado por los siguientes aspectos:
 - **Incidencias operativas:** se produjeron una falta de espacio y un cierre inesperado de Python durante SymPy. La tarea se completó posteriormente sin cambios metodológicos; no se identificó con certeza la causa del cierre anterior.
 
 **Conclusión:** la prueba independiente proporciona evidencia sólida y verificable de que el procedimiento de recuperación del TFM es numéricamente reproducible en una muestra que cubre los 20 repositorios originales. Esta afirmación no debe extenderse a las 30 tareas no repetidas ni a la evaluación downstream sin nuevas comprobaciones.
+
+## 8. Verificación del análisis estadístico pareado (2026-11-24)
+
+Esta comprobación es independiente de las secciones 6 y 7 y **no las sustituye ni las modifica** (tampoco `scripts/validate_reproducibility.py` ni `results/reproducibility_validation.csv`). La metodología y los resultados del análisis están en `docs/experiment-log.md`; los comandos, en `docs/commands.md`.
+
+**Comprobaciones realizadas** (en el repositorio original, mismo entorno virtual: Python 3.14.4, numpy 2.5.3, pandas 3.0.6, scipy 1.18.1):
+
+- `results/final_retrieval_results.csv` conserva el mismo SHA-256 (`e2a7fa0d…483e17`) antes y después de ejecutar el análisis, y `git status` no muestra cambios en los resultados originales.
+- Tres ejecuciones con la misma configuración (una en `results/tables/` y dos en directorios temporales) produjeron `retrieval-paired-tests.csv` y `retrieval-paired-tests-meta.json` idénticos byte a byte (SHA-256 `c2a31ae9…a7973d4` y `1c52a92a…eb9c6d`).
+- Las 9 pruebas unitarias de `tests/test_statistical_analysis.py` se superan.
+
+**Alcance, frente a la validación anterior.** La validación de las secciones 6–7 repitió la *recuperación* en un entorno independiente y comparó 360 de las 900 combinaciones (20 de las 50 tareas). La de esta sección solo comprueba que el *cálculo estadístico* es determinista a partir del CSV congelado: misma máquina, mismo entorno, misma semilla (42). No valida la recuperación, ni la evaluación downstream, ni una repetición por terceros o con otras versiones de numpy/scipy (el flujo de números aleatorios del bootstrap podría variar entre versiones; por eso el JSON registra las versiones). Por la misma razón, el análisis hereda la cobertura parcial de la reproducibilidad de la recuperación: las 50 tareas del CSV son las originales, y solo 20 se repitieron.

@@ -1,0 +1,8 @@
+{
+  "cond_id": "c09-e1c6ef43-semantic-E1",
+  "task_id": "keras-team__keras-18871",
+  "method": "semantic",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c09-e1c6ef43-semantic-E1",
+  "infrastructure_error": "Poly: ModuleNotFoundError: No module named 'docker'",
+  "seconds": 1.1
+}

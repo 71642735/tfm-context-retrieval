@@ -1,0 +1,39 @@
+{
+  "arm": "E1",
+  "attempts": [],
+  "category": "model_output_error",
+  "cond_id": "c03-79fd1617-semantic-E1",
+  "filter": "G",
+  "functional": "not_applicable",
+  "git_version": "",
+  "input_artifact": null,
+  "method": "semantic",
+  "n_attempts": 0,
+  "pair_id": "c03-79fd1617-semantic",
+  "patch_sha256": null,
+  "paths": [],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "conversion:search_not_found",
+  "response_sha256": "82bd4d1e0a7fd6ddd99f0769f802966c125d68521ac03658df98bdb008db48c3",
+  "stage": "applicability",
+  "status": "not_applicable",
+  "synthetic": false,
+  "task_id": "pytest-dev__pytest-5262",
+  "upstream": {
+    "category": "model_output_error",
+    "stage": "conversion",
+    "status": "search_not_found"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c06-b5e1818d-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where `kern` is referenced before assignmen'",
+    "parseable": false
+  },
+  "response_sha256": "f38239ca3f2c19231c4250439ed8252ce3f1a2477de4f4b99a31a7e39611d7c8",
+  "synthetic": false,
+  "wraps_response": false
+}

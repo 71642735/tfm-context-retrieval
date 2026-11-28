@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c01-2f48e580-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:50:41.443628Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c01-2f48e580-hybrid",
+  "prompt_sha256": "f13c7f20c510427d287f37df96243961e0b022a28e0b49db0d729a0b201c54c8",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 3946,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 3940,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "be04e93937cca3774902965c105b032de03cf7e0b5e1b6aaf8af7e8d43d9c735",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:50:38.438663Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "psf__requests-2931",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 2250,
+    "output": 1073,
+    "thinking": 0,
+    "total": 3323
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "cond_id": "c14-097d8060-bm25-E1",
+  "task_id": "langchain-ai__langchain-4579",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c14-097d8060-bm25-E1-x02",
+  "outcome_reported": "resolved",
+  "classified": "resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "6b64ef61b30fce786e8bd36e7c7037fc0e09f03bde14823a4bb0cb84f402d895",
+    "patch_applied": true,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\05_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c14-097d8060-bm25-E1-x02\\results\\langchain-ai__langchain-4579_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c14-097d8060-bm25-E1-x02",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "6b64ef61b30fce786e8bd36e7c7037fc0e09f03bde14823a4bb0cb84f402d895",
+      "base_commit": "372a5113ff1cce613f78d58c9e79e7c49aa60fac",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": true,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\05_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c14-097d8060-bm25-E1-x02\\results\\langchain-ai__langchain-4579_result.json"
+    }
+  },
+  "conclusive": true,
+  "seconds": 33.1,
+  "round": 30,
+  "attempt_no": 2,
+  "disk_free_gb_after": 6.1
+}

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "lib/ansible/modules/network/icx/icx_linkagg.py",
+      "start_line": 0,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c11-26723e00-bm25-E1",
+  "detail": "",
+  "diff_sha256": "a4254efb313bb333c5f9d366169cbbb182d897162ff6cbe02404fca294331f83",
+  "files": [
+    "lib/ansible/modules/network/icx/icx_linkagg.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "a508b91894c7953901c3f8c7745ce8aa276924e340c227d0cc700965e5ed69fb",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

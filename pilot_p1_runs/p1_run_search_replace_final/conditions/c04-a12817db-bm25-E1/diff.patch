@@ -1,0 +1,12 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6885,6 +6885,8 @@
+                     zorder=None if fill else mlines.Line2D.zorder))
+             for patch_list in patches:
+                 for patch in patch_list:
++                    if not fill:
++                        continue
+                     if orientation == 'vertical':
+                         patch.sticky_edges.y.append(0)
+                     elif orientation == 'horizontal':

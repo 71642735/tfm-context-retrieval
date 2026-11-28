@@ -1,0 +1,101 @@
+repo,pull_number,instance_id,issue_numbers,base_commit,patch,test_patch,problem_statement,hints_text,created_at,language,Dockerfile,P2P,F2P,F2F,test_command,task_category,is_no_nodes,is_func_only,is_class_only,is_mixed,num_func_changes,num_class_changes,num_nodes,is_single_func,is_single_class,modified_nodes
+keras-team/keras,19201.0,keras-team__keras-19201,['19199'],ec67b760ba25e1ccc392d288f7d8c6e9e153eea2,"diff --git a/keras/backend/jax/distribution_lib.py b/keras/backend/jax/distribution_lib.py
+--- a/keras/backend/jax/distribution_lib.py
++++ b/keras/backend/jax/distribution_lib.py
+@@ -200,12 +200,12 @@ def initialize(job_addresses, num_processes, process_id):
+                 f""{len(job_addresses)} jobs, but num_processes is ""
+                 f""{num_processes}""
+             )
+-        corrdinator_address = job_addresses[0]
++        coordinator_address = job_addresses[0]
+     else:
+-        corrdinator_address = job_addresses
++        coordinator_address = job_addresses
+ 
+     jax.distributed.initialize(
+-        corrdinator_address=corrdinator_address,
++        coordinator_address=coordinator_address,
+         num_processes=num_processes,
+         process_id=process_id,
+     )
+","diff --git a/keras/backend/jax/distribution_lib_test.py b/keras/backend/jax/distribution_lib_test.py
+--- a/keras/backend/jax/distribution_lib_test.py
++++ b/keras/backend/jax/distribution_lib_test.py
+@@ -50,7 +50,7 @@ def test_device_conversion(self):
+     def test_initialize_with_all_job_addresses(self, mock_jax_initialze):
+         backend_dlib.initialize(""10.0.0.1:1234,10.0.0.2:2345"", 2, 0)
+         mock_jax_initialze.assert_called_once_with(
+-            corrdinator_address=""10.0.0.1:1234"", num_processes=2, process_id=0
++            coordinator_address=""10.0.0.1:1234"", num_processes=2, process_id=0
+         )
+ 
+     def test_initialize_validate_job_and_process(self):
+@@ -63,7 +63,7 @@ def test_initialize_validate_job_and_process(self):
+     def test_initialize_with_coordinater_address(self, mock_jax_initialze):
+         backend_dlib.initialize(""10.0.0.1:1234"", 2, 0)
+         mock_jax_initialze.assert_called_once_with(
+-            corrdinator_address=""10.0.0.1:1234"", num_processes=2, process_id=0
++            coordinator_address=""10.0.0.1:1234"", num_processes=2, process_id=0
+         )
+ 
+     def test_distribute_tensor(self):
+","Typo in keras.distribution.initialize()
+Hi,
+
+There is a typo when calling `keras.distribution.initialize` due to a typo in the jax backend. The function pass the `corrdinator_address` argument instead of `coordinator_address` to `jax.distributed.initialize`
+
+```log
+---> 13 keras.distribution.initialize()
+
+File /usr/local/lib/python3.10/site-packages/keras/src/distribution/distribution_lib.py:131, in initialize(job_addresses, num_processes, proceed_id)
+    129 if proceed_id is None and ""KERAS_DISTRIBUTION_PROCESS_ID"" in os.environ:
+    130     proceed_id = int(os.environ[""KERAS_DISTRIBUTION_PROCESS_ID""])
+--> 131 distribution_lib.initialize(job_addresses, num_processes, proceed_id)
+
+File /usr/local/lib/python3.10/site-packages/keras/src/backend/jax/distribution_lib.py:207, in initialize(job_addresses, num_processes, process_id)
+    204 else:
+    205     corrdinator_address = job_addresses
+--> 207 jax.distributed.initialize(
+    208     corrdinator_address=corrdinator_address,
+    209     num_processes=num_processes,
+    210     process_id=process_id,
+    211 )
+
+TypeError: initialize() got an unexpected keyword argument 'corrdinator_address'
+```
+
+
+",,2024-02-19 18:18:24+00:00,Python,"FROM public.ecr.aws/docker/library/python:3.9-slim
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /testbed
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy the project files
+COPY . .
+
+
+# Install JAX and its dependencies first
+RUN pip install --upgrade pip
+RUN pip install ""jax[cpu]"" jaxlib
+
+# Install tensorflow and other required dependencies
+RUN pip install tensorflow
+RUN pip install absl-py numpy rich namex h5py dm-tree ml-dtypes
+
+# Install project in editable mode
+RUN pip install -e .
+
+# Install pytest and additional test dependencies
+RUN pip install pytest pytest-xdist
+
+# Set environment variable to use JAX backend
+ENV KERAS_BACKEND=""jax""
+
+# Run the specific test file","['keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_processes', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_distribute_tensor', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_distribute_variable', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_initialize_validate_job_and_process', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_list_devices', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_e2e_data_parallel_model', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_validation_for_device_mesh', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_variable_assignment_reuse_layout', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_e2e_model_parallel_model', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_distribute_input_data', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_to_jax_layout', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_e2e_model_parallel_with_output_sharding', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_to_jax_mesh', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_device_conversion']","['keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_initialize_with_all_job_addresses', 'keras/backend/jax/distribution_lib_test.py:JaxDistributionLibTest:test_initialize_with_coordinater_address']",,python -m pytest /testbed/keras/backend/jax/distribution_lib_test.py -v --junitxml=test-results.xml,Bug Fix,False,True,False,False,1,0,1,True,False,"[""keras/backend/jax/distribution_lib.py->module->function_definition:initialize""]"

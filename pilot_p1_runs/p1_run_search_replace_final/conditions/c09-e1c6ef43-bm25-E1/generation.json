@@ -1,0 +1,42 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": 429,
+      "outcome": "api_error",
+      "retryable": true
+    },
+    {
+      "attempt": 2,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c09-e1c6ef43-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:46:42.035315Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c09-e1c6ef43-bm25",
+  "prompt_sha256": "1c9f4311f690e52f70def2aee4dedc5ed5e8452efda1229e9d9d0771d79a5e03",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 5218,
+  "response_sha256": "7076227eb8e826c4b904dd595a1c41132a7c25033ca221556b55bbefd9812c6a",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:46:27.472983Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "keras-team__keras-18871",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 4234,
+    "output": 1278,
+    "thinking": 0,
+    "total": 5512
+  }
+}

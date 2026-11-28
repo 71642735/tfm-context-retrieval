@@ -1,0 +1,61 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.9511,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c00-d4108325-bm25-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "bm25",
+  "n_attempts": 1,
+  "pair_id": "c00-d4108325-bm25",
+  "patch_sha256": "5a0c0df190a47ae9ebfd769921829147ec9539bce65887a99e48ab5080cd1784",
+  "paths": [
+    "sklearn/pipeline.py",
+    "sklearn/tests/test_pipeline.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "90f3b1a2f57942930f596193d5985ed10656edaed138ad2f2a060ef42eba9629",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "scikit-learn__scikit-learn-13439",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

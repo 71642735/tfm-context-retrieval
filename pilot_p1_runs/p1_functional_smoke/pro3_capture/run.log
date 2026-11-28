@@ -1,0 +1,12 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 3
+antes de c10-8858e7df-bm25-E1 | disco libre 7.16 GB | RAM libre 11.3 GB
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+c10-8858e7df-bm25-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 54.6}
+antes de c11-26723e00-bm25-E1 | disco libre 7.17 GB | RAM libre 10.9 GB
+c11-26723e00-bm25-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 22.4}
+antes de c11-26723e00-semantic-E1 | disco libre 7.16 GB | RAM libre 10.9 GB
+c11-26723e00-semantic-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 19.2}
+FIN

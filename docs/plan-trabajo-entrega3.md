@@ -453,3 +453,68 @@ sección 15. **El experimento NO está aprobado ni ejecutado**; esta nota no lo 
 - **Prioridad:** proteger el tiempo de revisión del Word y no ampliar el experimento sin aprobación.
 - **Decisiones pendientes:** aprobar o modificar P1 (formato, selección, brazos y umbrales); incluir o no S1; aprobar el
   calendario; comentarlo o no con el director antes del 7/12; etiquetar en Git los resultados originales.
+
+### Actualización del 13/11/2026 — Resultados del piloto P1
+
+Se completó la ejecución exploratoria del piloto P1 con el formato SEARCH/REPLACE v2, sobre 12 tareas y tres estrategias de recuperación (36 condiciones).
+
+**Resultados confirmados:**
+
+- Se realizaron las 36 generaciones previstas con Gemini.
+- Se obtuvieron 19 parches aplicables mediante comprobación local con Git (52,8 %).
+- Por estrategia: BM25, 7/12; UniXcoder, 6/12; RRF, 6/12.
+- La comparación local con los parches originales presentó discrepancias respecto a informes anteriores de SWE-bench. Por tanto, no se considera suficiente para cuantificar una mejora causal concluyente.
+- No se ha realizado una evaluación funcional completa de los nuevos parches. *(Actualizado el 27/11/2026: ver más abajo.)*
+
+**Diagnóstico adicional de recuperación:**
+
+En la tarea `scikit-learn__scikit-learn-13439`, los dos fragmentos relevantes estaban presentes en el corpus, pero quedaron fuera de los primeros 100 resultados de BM25 y UniXcoder. Por ello, tampoco pudieron participar en la fusión RRF.
+
+Este caso se conserva como evidencia exploratoria de las limitaciones de recuperación, sin generalizarlo al conjunto del benchmark.
+
+**Decisión provisional:**
+
+Se considera completado el piloto exploratorio SEARCH/REPLACE v2. No se realizarán nuevas generaciones ni se ampliará el experimento antes de revisar los resultados y decidir su incorporación a la memoria.
+
+El protocolo experimental más amplio de 72 generaciones, descrito anteriormente, sigue siendo una propuesta distinta y no debe confundirse con el piloto exploratorio ejecutado.
+
+**Siguientes prioridades:**
+
+1. Incorporar a la memoria los resultados y limitaciones del piloto.
+2. Realizar el análisis estadístico pareado de las estrategias de recuperación.
+3. Aplicar las correcciones de estructura, teoría y formato indicadas por el director.
+
+Se mantiene la fecha de la tercera entrega: **7 de diciembre de 2026**.
+
+### Actualización del 27/11/2026 — Evaluación funcional del piloto P1
+
+- 36 generaciones; 19 aplicables localmente y 17 no aplicables. **Las 19 aplicables tienen informe oficial** (SWE-bench Verified, PolyBench y SWE-bench Pro).
+- 7 resueltas con aplicación acreditada (Verified); 12 aplicadas y no resueltas (4 Verified; 4 Pro con aplicación acreditada por el log del contenedor, TI-006; 4 PolyBench tras corregir en un lanzador del piloto el defecto de Windows de `copy_file_to_container`, TI-007).
+- 0 no concluyentes respecto a la aplicación: las 19 aplicables tienen aplicación acreditada. Las 17 no aplicables (filtro G) no se evalúan funcionalmente.
+- 24 tests del adaptador y 7 del lanzador superados; control positivo de PolyBench (parche de referencia de keras-18871: `resolved`) separado de las estadísticas.
+- Experimento principal intacto (0 diferencias en las instantáneas). Incidencias de infraestructura (Podman, disco lleno, imagen dañada) resueltas y documentadas en TI-008.
+- Detalle y tiempos: `docs/experiment-log.md`; comandos y rutas: `docs/commands.md`; estado técnico: `pilot_p1/README.md` (§10).
+- **Cierre experimental (27/11/2026) de la muestra original de 12 tareas y 36 generaciones:** no se añaden generaciones ni evaluaciones (detalle, `run_label` repetidos y propuesta de conservación de la evidencia en `docs/experiment-log.md`, «Cierre experimental del piloto»). Pendiente solo: revisar los resultados con el director, decidir su incorporación a la memoria y archivar la evidencia; el experimento principal conserva el mismo defecto de PolyBench en sus resultados (no revisado).
+- Fechas: **fecha límite del trabajo experimental, 1 de diciembre de 2026; entrega, 7 de diciembre de 2026.**
+
+### Actualización del 28/11/2026 — Ampliación del piloto SEARCH/REPLACE a 50 tareas
+
+- **Estado:** generación y comprobación de aplicabilidad completadas (original 19/36, 52,8 %; ampliación 54/114, 47,4 %; total 73/150, 48,7 %, 77 no aplicables). **Pendientes 54 evaluaciones funcionales.** Cifras contrastadas con los artefactos y precauciones de interpretación en `docs/experiment-log.md`.
+- **Consideraciones para incorporar a la memoria** (metodología, discusión de resultados, limitaciones y trabajo futuro; redactarlas una sola vez en Limitaciones y remitir a ellas desde los demás apartados). El objetivo no es construir el mejor agente de programación, sino **comparar estrategias de recuperación de contexto en condiciones controladas**. Restricciones que pueden explicar los resultados (**no se ha medido el efecto individual de ninguna**): modelo ligero (Gemini 3.5 Flash-Lite); contexto limitado a 10 fragmentos; sin exploración autónoma del repositorio; sin retroalimentación ni corrección iterativa; una única generación por condición; incidencias reales de tres benchmarks distintos. Las precauciones metodológicas (no atribuir causalmente a SEARCH/REPLACE el 6,0 % → 48,7 %, aplicabilidad local ≠ resolución funcional, versión declarada del modelo ≠ servicio inalterado, anomalías conservadas, condiciones no modificadas) están en `docs/experiment-log.md`.
+- **Próximos pasos:** (1) auditar los artefactos de la ampliación; (2) obtener y revisar el desglose de aplicabilidad por estrategia, benchmark y ronda; (3) analizar las causas de los parches no aplicables; (4) preparar un lanzador autónomo y reanudable para las 54 evaluaciones funcionales, optimizando el espacio en disco (imágenes de una en una, reutilizadas por tarea; `docs/extension-pilot-p1.md`, apartado 3); (5) analizar la relación entre las métricas de recuperación y los resultados funcionales; (6) preservar y versionar las evidencias experimentales; (7) mantener el **1 de diciembre a las 23:59** como fecha límite experimental y el **7 de diciembre** como fecha de entrega.
+
+### Actualización del 28/11/2026 — Auditoría del experimento downstream original: completada
+
+- **Estado: auditoría completada y cerrada**, con dos reevaluaciones aisladas (`pytest-5809`/BM25 `resolved`; `keras-19201`/semantic `not_resolved`, parche rechazado por el evaluador). **Las cifras originales (141 / 7 / 2) no cambian**; desglose: 141 no aplicables localmente · 1 rechazado por el evaluador oficial · 6 aplicados sin resolver · 2 resueltos. Detalle: `docs/downstream-patch-diagnostics.md` §16; cronología: `docs/experiment-log.md`; incidencia: TI-011; procedimiento: `docs/reproducibility-pilot-p1.md` §12.
+- **Para la memoria:** distinguir «aplicable localmente» de «aplicado por el evaluador oficial» (§16.2); citar el efecto no cuantificado de `response.strip()` y el guardado en Windows en Limitaciones.
+- **No se abre S1 ni se hacen más reevaluaciones del experimento original.** Siguiente: bloqueo de OpenLibrary y continuación de la ampliación de P1 (49 evaluaciones funcionales pendientes antes del 1/12/2026 23:59).
+
+### Actualización del 28/11/2026 — Extensión P1 cerrada: 73 condiciones evaluadas y auditadas
+
+- **Estado:** las **73 condiciones previstas (aplicables según G; 19 originales + 54 de la ampliación) han sido evaluadas y auditadas; 0 pendientes**. Resultado: 23 `resolved`, 46 `not_resolved`, 3 `evaluator_apply_failed` (`keras-19201`; conflicto con el test patch solo como hipótesis) y 1 `apply_undetermined` (indeterminada, no es fallo funcional). Denominadores: 150 generadas, 73 aplicables, 72 con aplicación concluyente, 69 aplicadas oficialmente. Detalle, tasas e incidencias: `docs/extension-pilot-p1.md` §9; cronología: `docs/experiment-log.md`; incidencias de entorno: TI-010, TI-012 y TI-013. Esto sustituye al «pendientes 54 evaluaciones funcionales» de la actualización anterior de esta sección.
+- **Cerrado el trabajo experimental de P1** (generaciones y evaluaciones; fecha límite 1/12/2026 23:59 cumplida). **Pendiente:** (1) commit y fusión de la rama `pilot-p1-functional-closure` (sin commit desde `34504bc`; la evidencia anonimizada de la ampliación está preparada en `reproducibility/pilot-p1-extension/`); (2) incorporar a la memoria las tablas, los pies de figura con las definiciones de denominador y las limitaciones (§9.7 de `extension-pilot-p1.md`; «aplicable localmente» frente a «aplicado oficialmente»); (3) revisión final de la memoria antes de la entrega del 7/12/2026.
+
+### Actualización del 28/11/2026 — Análisis estadístico downstream y diagnóstico de SEARCH/REPLACE completados
+
+- **Estado:** análisis pareado de la evaluación downstream (McNemar exacto, bootstrap pareado, Holm; mismas convenciones que el análisis de recuperación del 24/11/2026, que no se modificó) y diagnóstico descriptivo de las causas de no aplicabilidad y no resolución, ambos **exploratorios, posteriores a los resultados, no prerregistrados y ajenos al diseño experimental original**. Detalle: `docs/experiment-log.md` (secciones del 28/11/2026), `docs/downstream-patch-diagnostics.md` §17, tablas `results/tables/downstream-*` y `p1-diagnosis-*`. Hallazgo para la memoria: las 77 no aplicables fallan en la conversión de SEARCH/REPLACE a diff, no en `git apply`.
+- **Pendiente:** incorporar a la memoria las tablas, los pies de figura con denominadores y las limitaciones (`docs/pendientes-memoria-entrega3.md`, §5 y §6); revisión final, commit y fusión de la rama `pilot-p1-functional-closure`.

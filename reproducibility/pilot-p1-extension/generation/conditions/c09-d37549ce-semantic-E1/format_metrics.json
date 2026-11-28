@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c09-d37549ce-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'I searched the retrieved context for the definition of `_reg'",
+    "parseable": false
+  },
+  "response_sha256": "82b3aef1873c78b3e0185b2446ca5d46ba1660e6c2f4614af14672e103b19775",
+  "synthetic": false,
+  "wraps_response": false
+}

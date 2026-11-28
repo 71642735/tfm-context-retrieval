@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "langchain/agents/chat/output_parser.py",
+      "start_line": 15,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c31-3b71ff81-bm25-E1",
+  "detail": "",
+  "diff_sha256": "9e5434fa780fd814d2e9955a311cc6c1c1187b2e6d06743f03029778f0f7a466",
+  "files": [
+    "langchain/agents/chat/output_parser.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "3a73a701a040d9ea02a7aded1c33a259d4a2e1fa6c75c5dbe7cda0b1a1641fe2",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

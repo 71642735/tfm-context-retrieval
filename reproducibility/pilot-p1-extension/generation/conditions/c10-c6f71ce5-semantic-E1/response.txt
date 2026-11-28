@@ -1,0 +1,147 @@
+To fix the issue where boolean weights cause incorrect calculations in weighted mean due to boolean dot product behavior, we need to convert boolean weights or the sum of weights (or ensure weights are converted to int/float). Let's locate where `weighted` calculations (like sum of weights using `dot`) happen. Wait, let's search for `weighted` or `sum_of_weights` in the codebase, but since the retrieved context doesn't contain the `weighted` module/file directly, let's look at the available files or search where `weighted` might be defined.
+
+Wait, let's check the files in the retrieved context:
+1. `xarray/core/dataarray.py`
+2. `xarray/core/computation.py`
+3. `xarray/core/dataset.py`
+4. `xarray/core/common.py`
+
+Ah, the issue description states:
+> Internally the `sum_of_weights` is calculated as
+> ```python
+> xr.dot(dta.notnull(), wgt)
+> ```
+> i.e. the dot product of two boolean arrays. This yields:
+> ```
+> <xarray.DataArray ()>
+> array(True)
+> ```
+> We'll need to convert it to int or float:
+> ```python
+> xr.dot(dta.notnull(), wgt * 1)                                                                                                                                                                         
+> ```
+
+Since the `weighted` implementation is likely in a file like `xarray/core/weighted.py`, but it is not present in the retrieved context, can we check if `weighted.py` is available or if we can edit `xarray/core/computation.py` or wherever `weighted` is implemented? Wait! The retrieved context ONLY lists chunks from:
+- `xarray/core/dataarray.py`
+- `xarray/core/computation.py`
+- `xarray/core/dataset.py`
+- `xarray/core/common.py`
+
+Wait, instruction says:
+"- Use only the issue description and the retrieved context above.
+- Do not assume access to any other repository files."
+
+Wait, if `xarray/core/weighted.py` is not in the retrieved context, let's check if `dot` itself or `weighted` can be addressed or if `weighted` is not viewable. Wait, let's check if there are any occurrences of weighted or if `dot` can cast or handle it, or if `weighted` is in one of the retrieved files. Let's check the chunks. None of the chunks are from `weighted.py`.
+Wait, can we check if `dot` converts boolean inputs to int/float or if `dot` itself should cast boolean inputs, or if `dot` is where `xr.dot(dta.notnull(), wgt)` is called?
+Wait, the issue states:
+"Internally the `sum_of_weights` is calculated as
+```python
+xr.dot(dta.notnull(), wgt)
+```
+"
+Wait, if `xr.dot` is called as `xr.dot(dta.notnull(), wgt)`, could `dot` or `duck_array_ops` or similar be modified, or is `dot` converting inputs or multiplying by 1 if they are boolean? Or wait, if `dot` automatically converts boolean arrays to int/float (or if `einsum` does), or if `dot` is what performs it? Wait, let's look at `dot` in `xarray/core/computation.py`:
+```python
+def dot(*arrays, dims=None, **kwargs):
+```
+Wait, if someone calls `xr.dot(dta.notnull(), wgt)`, both are `DataArray` objects (or `Variable`). If `dot` converts boolean arrays to integer/float (e.g. via `astype` or multiplying/casting), would that fix it generally for all calls to `xr.dot` involving booleans, or specifically for weighted operations? Wait, let's check what `dot` does with inputs:
+```python
+    if any(not isinstance(arr, (Variable, DataArray)) for arr in arrays):
+        raise TypeError(
+            "Only xr.DataArray and xr.Variable are supported."
+            "Given {}.".format([type(arr) for arr in arrays])
+        )
+```
+If we cast boolean arrays to int (or float, or if we ensure `arr` with boolean dtype is cast/converted or if `wgt` is converted), wait, does numpy/xarray `dot` of two booleans return a boolean? Yes, in numpy, `np.dot` or `np.einsum` on boolean arrays returns a boolean array (e.g., `True` or `False`), which is incorrect for counting/summing weights (since `True + True` in boolean arithmetic is `True`, not `2`).
+Wait, should `dot` convert boolean arrays to integers? Or should `dot` cast boolean arrays? Let's check if casting boolean arrays to `int` in `dot` makes sense. If you take the dot product of two boolean arrays (which represents an inner product / sum of products), returning a boolean is almost never what is expected for a dot product (sum of products), because summing booleans logically should yield an integer count.
+Wait, let's check if `dot` converts boolean arrays. Let's look at `dot` in `xarray/core/computation.py`:
+```python
+    if any(not isinstance(arr, (Variable, DataArray)) for arr in arrays):
+        raise TypeError(
+            "Only xr.DataArray and xr.Variable are supported."
+            "Given {}.".format([type(arr) for arr in arrays])
+        )
+```
+If we convert any array with boolean dtype to integer (or if we do it inside `dot`), let's see how `arrays` can be processed or if we can map over `arrays` to cast booleans, or if there's a specific place.
+Wait, let's check if `arr.dtype` can be checked or if there's a method on Variable/DataArray. Since `arrays` can be `Variable` or `DataArray`, they have `.dtype`. If `arr.dtype == bool` (or `np.dtype(bool)`), can we cast them or convert them? Wait, let's check how `Variable` or `DataArray` handles dtype or casting. Can we do `arr.astype(int)` or similar?
+Let's check if `DataArray` and `Variable` have `.astype`. Yes, both have `.astype()`.
+Wait, let's check if casting all boolean arrays to `int` inside `dot` is correct and safe.
+Let's read Chunk 2 carefully:
+```python
+def dot(*arrays, dims=None, **kwargs):
+    from .dataarray import DataArray
+    from .variable import Variable
+
+    if any(not isinstance(arr, (Variable, DataArray)) for arr in arrays):
+        raise TypeError(
+            "Only xr.DataArray and xr.Variable are supported."
+            "Given {}.".format([type(arr) for arr in arrays])
+        )
+
+    if len(arrays) == 0:
+        raise TypeError("At least one array should be given.")
+```
+
+If we convert boolean arrays to integer inside `dot`:
+```python
+    arrays = tuple(
+        arr.astype(int) if arr.dtype == bool else arr for arr in arrays
+    )
+```
+Wait, let's check if `arr.dtype == bool` works for both `DataArray` and `Variable`. Yes, both `DataArray` and `Variable` have a `.dtype` attribute.
+Let's check if this resolves the issue described:
+"Internally the `sum_of_weights` is calculated as
+```python
+xr.dot(dta.notnull(), wgt)
+```
+i.e. the dot product of two boolean arrays. This yields:
+```
+<xarray.DataArray ()>
+array(True)
+```
+We'll need to convert it to int or float:
+```python
+xr.dot(dta.notnull(), wgt * 1)                                                                                                                                                                         
+```
+"
+
+If `xr.dot` automatically casts boolean input arrays to integer using `astype(int)`, then `xr.dot(dta.notnull(), wgt)` will become `xr.dot(dta.notnull().astype(int), wgt.astype(int))` (or simply casting each array if its dtype is bool), which will correctly perform arithmetic dot product returning an integer/float instead of a boolean!
+
+Let's verify where in `dot` this can be placed. Right after checking that all arrays are `Variable` or `DataArray` and `len(arrays) > 0`:
+
+```python
+FILE: xarray/core/computation.py
+<<<<<<< SEARCH
+    if len(arrays) == 0:
+        raise TypeError("At least one array should be given.")
+
+    if isinstance(dims, str):
+=======
+    if len(arrays) == 0:
+        raise TypeError("At least one array should be given.")
+
+    arrays = tuple(
+        arr.astype(int) if arr.dtype == bool else arr for arr in arrays
+    )
+
+    if isinstance(dims, str):
+>>>>>>> REPLACE
+```
+
+Let's double-check if there are any other places or if this is clean, concise, and directly addresses the root cause described in the issue ("Internally the `sum_of_weights` is calculated as `xr.dot(dta.notnull(), wgt)`... We'll need to convert it to int or float"). Doing this inside `xr.dot` ensures that any dot product involving boolean arrays correctly computes the arithmetic sum of products rather than logical operations, fixing weighted mean (and any other weighted/dot operations with boolean weights or data arrays).
+
+Let's output the edit block now.FILE: xarray/core/computation.py
+<<<<<<< SEARCH
+    if len(arrays) == 0:
+        raise TypeError("At least one array should be given.")
+
+    if isinstance(dims, str):
+=======
+    if len(arrays) == 0:
+        raise TypeError("At least one array should be given.")
+
+    arrays = tuple(
+        arr.astype(int) if arr.dtype == bool else arr for arr in arrays
+    )
+
+    if isinstance(dims, str):
+>>>>>>> REPLACE

@@ -1,0 +1,60 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "-p1",
+        "<patch_file>"
+      ],
+      "detail": "",
+      "duration_s": 1.0282,
+      "returncode": 0,
+      "status": "applicable",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-fae5cc47-hybrid-E1",
+  "filter": "G",
+  "functional": "pending",
+  "git_version": "git version 2.52.0.windows.1",
+  "input_artifact": "diff.patch",
+  "method": "hybrid",
+  "n_attempts": 1,
+  "pair_id": "c06-fae5cc47-hybrid",
+  "patch_sha256": "8b25a4dca4674d374e91b1a97d3e441ce613647ad3cbb0be49ecd29bc9e69a3c",
+  "paths": [
+    "yt_dlp/__init__.py"
+  ],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "git apply --check -p1 acepta el parche",
+  "recovered_after_retry": false,
+  "response_sha256": "61de356d956365fd5c952f9ac31025c1dde2a88b4c54cdaa39f9dea0728953f4",
+  "stage": "applicability",
+  "status": "applicable",
+  "synthetic": false,
+  "task_id": "yt-dlp__yt-dlp-5933",
+  "unmaterialized": [],
+  "upstream": {
+    "category": "ok",
+    "stage": "conversion",
+    "status": "patch_ready"
+  }
+}

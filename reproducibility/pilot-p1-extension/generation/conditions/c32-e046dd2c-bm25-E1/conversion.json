@@ -1,0 +1,41 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "keras/src/models/model.py",
+      "start_line": 257,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "keras/src/models/model.py",
+      "start_line": 217,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c32-e046dd2c-bm25-E1",
+  "detail": "",
+  "diff_sha256": "685b78d6dd276199cf50d96975d042892cea05ed46aa30cd7952e219998aca74",
+  "files": [
+    "keras/src/models/model.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "8ba5e1968fcdeca8abda8822585264dca6aaa6712a4241b62d046c184d87f789",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "task_id": "scikit-learn__scikit-learn-13439",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: tests/test_pipeline.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-13439",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 12",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-13439",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: pipeline.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5809",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: testing/test_pastebin.py: patch does not apply",
+    "format_hint": "git_diff"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5809",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 20",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5809",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: test_pastebin.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pydata__xarray-6992",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: xarray/core/dataset.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pydata__xarray-6992",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: xarray/core/dataset.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pydata__xarray-6992",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: xarray/core/dataset.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5262",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5262",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: _pytest/capture.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "pytest-dev__pytest-5262",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: src/_pytest/capture.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24177",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 16",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24177",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: lib/matplotlib/axes/_axes.py: patch does not apply",
+    "format_hint": "git_diff"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24177",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 67",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24627",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: matplotlib/figure.py: No such file or directory",
+    "format_hint": "git_diff"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24627",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: matplotlib/figure.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "matplotlib__matplotlib-24627",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: lib/matplotlib/figure.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "sympy__sympy-19637",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: core/sympify.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "sympy__sympy-19637",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "sympy__sympy-19637",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "huggingface__transformers-29675",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: src/transformers/generation/configuration_utils.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "huggingface__transformers-29675",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "huggingface__transformers-29675",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: src/transformers/generation/configuration_utils.py: patch does not apply",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "yt-dlp__yt-dlp-4841",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "yt-dlp__yt-dlp-4841",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: extractor/discoveryplus.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "yt-dlp__yt-dlp-4841",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: yt_dlp/extractor/discoveryplus.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "keras-team__keras-18871",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 6",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "keras-team__keras-18871",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 100",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "keras-team__keras-18871",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 100",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: config/configdata.py: No such file or directory",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "method": "hybrid",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: corrupt patch at line 54",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+    "method": "bm25",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+    "method": "hybrid",
+    "status": "applicable",
+    "reason": "git apply --check -p1 acepta el parche",
+    "format_hint": "unified_or_other"
+  },
+  {
+    "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+    "method": "semantic",
+    "status": "not_applicable",
+    "reason": "error: No valid patches in input (allow with \"--allow-empty\")",
+    "format_hint": "unified_or_other"
+  }
+]

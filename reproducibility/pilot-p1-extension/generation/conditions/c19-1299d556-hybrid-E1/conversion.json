@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "django/utils/dateformat.py",
+      "start_line": 315,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c19-1299d556-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "7fa3c4cf16915be1a2922f8cc0cd8f2a3d960bea58d4bf745c620ed773ba07d8",
+  "files": [
+    "django/utils/dateformat.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "3e67ba033957c600e8dd7c141305c91b81993db9358cd223d6be8d5558d3669c",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

@@ -1,0 +1,8 @@
+FILE: yt_dlp/extractor/dailymotion.py
+<<<<<<< SEARCH
+        for f in formats:
+            f['url'] = f['url'].format('#')[0]
+=======
+        for f in formats:
+            f['url'] = f['url'].split('#')[0]
+>>>>>>> REPLACE

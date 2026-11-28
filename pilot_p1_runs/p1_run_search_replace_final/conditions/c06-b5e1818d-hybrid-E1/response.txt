@@ -1,0 +1,9 @@
+FILE: sympy/core/sympify.py
+<<<<<<< SEARCH
+    hit = False
+    quoted = '"' in s or "'" in s
+=======
+    hit = False
+    kern = None
+    quoted = '"' in s or "'" in s
+>>>>>>> REPLACE

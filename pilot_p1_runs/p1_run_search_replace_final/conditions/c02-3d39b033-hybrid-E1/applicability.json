@@ -1,0 +1,39 @@
+{
+  "arm": "E1",
+  "attempts": [],
+  "category": "model_output_error",
+  "cond_id": "c02-3d39b033-hybrid-E1",
+  "filter": "G",
+  "functional": "not_applicable",
+  "git_version": "",
+  "input_artifact": null,
+  "method": "hybrid",
+  "n_attempts": 0,
+  "pair_id": "c02-3d39b033-hybrid",
+  "patch_sha256": null,
+  "paths": [],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "conversion:search_not_found",
+  "response_sha256": "1987040e42b516a3965bd0ccbbaea59393e63e6ee3900fde0ec2f3f612966752",
+  "stage": "applicability",
+  "status": "not_applicable",
+  "synthetic": false,
+  "task_id": "pydata__xarray-6992",
+  "upstream": {
+    "category": "model_output_error",
+    "stage": "conversion",
+    "status": "search_not_found"
+  }
+}

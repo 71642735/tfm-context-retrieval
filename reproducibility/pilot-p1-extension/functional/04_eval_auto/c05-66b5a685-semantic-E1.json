@@ -1,0 +1,51 @@
+{
+  "cond_id": "c05-66b5a685-semantic-E1",
+  "task_id": "keras-team__keras-19201",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c05-66b5a685-semantic-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "evaluator_apply_failed",
+  "apply_status": "not_applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": false,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "08936b7ccabf789bb0c6a97ecfab2bc31dd3243476120e954769b09c2507d80d",
+    "patch_applied": false,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\04_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-semantic-E1-x01\\results\\keras-team__keras-19201_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c05-66b5a685-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "08936b7ccabf789bb0c6a97ecfab2bc31dd3243476120e954769b09c2507d80d",
+      "base_commit": "ec67b760ba25e1ccc392d288f7d8c6e9e153eea2",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": false,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\04_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-semantic-E1-x01\\results\\keras-team__keras-19201_result.json"
+    }
+  },
+  "conclusive": true,
+  "seconds": 24.6,
+  "round": 20,
+  "attempt_no": 1,
+  "disk_free_gb_after": 6.14
+}

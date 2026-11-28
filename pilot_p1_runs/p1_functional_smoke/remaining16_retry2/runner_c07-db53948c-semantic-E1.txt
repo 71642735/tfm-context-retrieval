@@ -1,0 +1,54 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv-polybench\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\src\\downstream\\polybench_runner.py', '--instance-id', 'huggingface__transformers-29675', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_search_replace_final\\conditions\\c07-db53948c-semantic-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\remaining16_retry2\\logs\\poly\\p1-real-20261113T114428Z-3dc279d3-c07-db53948c-semantic-E1-r2']
+returncode: 1
+--- stdout ---
+Error importing huggingface_hub.hf_api: 
+
+--- stderr ---
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\src\downstream\polybench_runner.py", line 5, in <module>
+    from datasets import load_dataset
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\datasets\__init__.py", line 18, in <module>
+    from .arrow_dataset import Dataset
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\datasets\arrow_dataset.py", line 63, in <module>
+    from huggingface_hub import (
+  File "<frozen importlib._bootstrap>", line 1229, in _handle_fromlist
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\huggingface_hub\__init__.py", line 1230, in __getattr__
+    submod = importlib.import_module(submod_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\huggingface_hub\hf_api.py", line 36, in <module>
+    import httpcore2
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\httpcore2\__init__.py", line 53, in <module>
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\httpcore2\_backends\anyio.py", line 8, in <module>
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\streams\tls.py", line 20, in <module>
+    from .. import (
+  File "<frozen importlib._bootstrap>", line 1229, in _handle_fromlist
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\_lazyimport.py", line 47, in __getattr__
+    imported = import_module(target_mod, module_name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\_core\_resources.py", line 4, in <module>
+    from ._tasks import CancelScope
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\_core\_tasks.py", line 15, in <module>
+    from ..abc import TaskGroup, TaskStatus
+  File "<frozen importlib._bootstrap>", line 1229, in _handle_fromlist
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\_lazyimport.py", line 47, in __getattr__
+    imported = import_module(target_mod, module_name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\importlib\__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\anyio\abc\_tasks.py", line 13, in <module>
+    from typing_extensions import TypeVar
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1032, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1131, in get_data
+MemoryError
+

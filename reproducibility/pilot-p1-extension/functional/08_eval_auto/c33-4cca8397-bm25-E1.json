@@ -1,0 +1,51 @@
+{
+  "cond_id": "c33-4cca8397-bm25-E1",
+  "task_id": "huggingface__transformers-26752",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c33-4cca8397-bm25-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "f2a6bedb8853803cfdb08c0edc51a1dd1ea3733b6287aa6c197b36c40079b0a0",
+    "patch_applied": true,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-bm25-E1-x01\\results\\huggingface__transformers-26752_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c33-4cca8397-bm25-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "f2a6bedb8853803cfdb08c0edc51a1dd1ea3733b6287aa6c197b36c40079b0a0",
+      "base_commit": "3bc65505fc0801e3d9ff741ec725fb0cb4d863d6",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": true,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-bm25-E1-x01\\results\\huggingface__transformers-26752_result.json"
+    }
+  },
+  "conclusive": true,
+  "seconds": 103.4,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.57
+}

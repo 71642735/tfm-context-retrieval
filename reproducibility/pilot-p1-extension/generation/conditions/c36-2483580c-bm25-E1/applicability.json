@@ -1,0 +1,39 @@
+{
+  "arm": "E1",
+  "attempts": [],
+  "category": "model_output_error",
+  "cond_id": "c36-2483580c-bm25-E1",
+  "filter": "G",
+  "functional": "not_applicable",
+  "git_version": "",
+  "input_artifact": null,
+  "method": "bm25",
+  "n_attempts": 0,
+  "pair_id": "c36-2483580c-bm25",
+  "patch_sha256": null,
+  "paths": [],
+  "policy": {
+    "command": [
+      "git",
+      "apply",
+      "--check",
+      "-p1",
+      "<patch_file>"
+    ],
+    "max_attempts": 3,
+    "patch_bytes_unmodified": true,
+    "retry_only": "environment_error",
+    "tree": "copia temporal de los ficheros que toca el parche, leidos como blobs del base_commit"
+  },
+  "reason": "conversion:empty_diff",
+  "response_sha256": "733466f20d1034d08ff47c3de62a451c20d089baca6c9a1aa9e35f545f8acf1f",
+  "stage": "applicability",
+  "status": "not_applicable",
+  "synthetic": false,
+  "task_id": "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+  "upstream": {
+    "category": "model_output_error",
+    "stage": "conversion",
+    "status": "empty_diff"
+  }
+}

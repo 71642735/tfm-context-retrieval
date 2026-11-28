@@ -1,0 +1,23 @@
+[p1-launcher] DockerManager.copy_file_to_container sustituido (borrado del temporal tras cerrarlo); runner original sin modificar
+[polybench] instance_id=keras-team__keras-19201
+[polybench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\original_recheck_keras19201\work\dataset.csv
+[polybench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\original_recheck_keras19201\work\predictions.jsonl
+Total resolved: 0/1
+Total pass rate: 0.00%
+
+Pass rate by language:
+Python: 0/1 (0.0%)
+
+Pass rate by task category:
+Bug Fix: 0/1 (0.0%)
+
+File retrieval metrics by language:
+          file_recall  file_precision  file_f1
+language                                      
+Python            0.0             0.0      0.0
+
+File retrieval metrics overall:
+file_recall       0.0
+file_precision    0.0
+file_f1           0.0
+TFM_POLYBENCH_RESULT={"instance_id": "keras-team__keras-19201", "resolved": false, "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\original_recheck_keras19201\\work\\results\\keras-team__keras-19201_result.json"}

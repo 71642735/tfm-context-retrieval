@@ -1,0 +1,27 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\src\\downstream\\probench_runner.py', '--instance-id', 'instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c15-f0faed4d-semantic-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01', '--probench-root', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\external\\SWE-bench_Pro']
+returncode: 0
+--- stdout ---
+[probench] LF workspace compatibility already applied
+[probench] instance_id=instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+[probench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\06_eval_auto\logs\pro\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01\dataset.csv
+[probench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\06_eval_auto\logs\pro\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01\predictions.json
+[probench] evaluator=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-bench_Pro\swe_bench_pro_eval.py
+Running local-docker evaluation for instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4
+Using Docker Hub image: jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda
+Overall accuracy:  0.0
+
+TFM_PROBENCH_RESULT={"instance_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4", "resolved": false, "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-semantic-E1-x01\\results\\eval_results.json"}
+
+--- stderr ---
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+Accuracy: 0.00%:   0%|          | 0/1 [00:03<?, ?it/s]
+Accuracy: 0.00%: 100%|██████████| 1/1 [00:03<00:00,  3.29s/it]
+Accuracy: 0.00%: 100%|██████████| 1/1 [00:03<00:00,  3.29s/it]
+
+

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "xarray/core/dataset.py",
+      "start_line": 4102,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c02-3d39b033-semantic-E1",
+  "detail": "",
+  "diff_sha256": "c353bc1d1ef6a1cefd44f70012d4dd39e06211daf178c43d6ac0687195ff8553",
+  "files": [
+    "xarray/core/dataset.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "ec8a73bd18a09228b1750b8dbdae40bbcd8c59e346eefa889135679430f603f3",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

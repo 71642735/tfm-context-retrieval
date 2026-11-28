@@ -2173,3 +2173,511 @@ generaciones reales (no concedida)**. No se ha implementado nada todavía ni eje
 - **4. Informe de la sensibilidad.** Informa de la aplicabilidad por brazo y de cualquier cambio de categoría de decisión, sin sustituir la decisión primaria; el veredicto
   de G se reutiliza solo si el parche crudo normalizado es idéntico al primario, tras verificar la identidad. *Limitaciones:* descriptiva y solo G. *Estado:* autorizada
   para implementación sintética; aprobación definitiva pendiente.
+
+
+---
+
+## Implementación sintética de la decisión E: estados funcionales y evidencia de aplicación (2026-11-13)
+
+**Implementado y probado solo con datos sintéticos y evaluadores falsos; sin commit.** La decisión E está autorizada únicamente para implementación
+sintética (`docs/downstream-patch-diagnostics.md`, 15.4, «Decisiones autorizadas para orientar la implementación sintética de la fase 3B.2»); la
+aprobación definitiva del protocolo P1 sigue pendiente. **No se ejecutó ningún evaluador real, API, contenedor ni descarga**, y no se tocó el
+experimento original (los 150 parches, `results/`, `logs/downstream/`, los 21 repositorios y los 20 archivos sin rastrear permanecen idénticos).
+
+- **Qué se implementó** (`pilot_p1/functional.py`, `pilot_p1/orchestrator.py`, `pilot_p1/tests/test_functional_states.py`):
+  - Se mantienen `resolved`, `not_resolved` y `not_evaluable` (este último por compatibilidad; equivale a `not_evaluable_infrastructure` del protocolo) y se
+    añaden `evaluator_apply_failed` y `apply_undetermined` como estados **descriptivos**.
+  - El evaluador informa `apply_status` (`applied`, `not_applied`, `unknown`) y un registro `apply_evidence`; `classify_response` aplica reglas conservadoras:
+    `resolved` exige aplicación acreditada; `not_resolved` con aplicación acreditada permanece `not_resolved`; un rechazo acreditado es `evaluator_apply_failed`;
+    sin evidencia suficiente o con evidencia contradictoria, `apply_undetermined`; un error de infraestructura identificable (incluso declarado en la evidencia)
+    se reintenta (hasta 3 intentos) y acaba en `not_evaluable`. Los estados descriptivos **no se reintentan** y **no cuentan en el numerador de la pausa del 25 %**.
+  - `functional.json` registra el resultado informado, el estado declarado y el efectivo, la evidencia (acotada), su suficiencia y las notas de clasificación;
+    `verify` reproduce la clasificación a partir de la evidencia y detecta registros manipulados; los registros sin los campos nuevos siguen siendo válidos.
+  - El resumen añade `stages.functional_secondary` y `functional_breakdown` (por brazo, estrategia y brazo × estrategia, con los **dos escenarios extremos** de los
+    indeterminados: todos como `not_resolved` y todos como `evaluator_apply_failed`). Es descriptivo y no interviene en G, en la comparación primaria ni en los umbrales.
+- **Criterio mínimo de suficiencia de la evidencia** (definido para las pruebas sintéticas; no se asume que los evaluadores reales lo cumplan): `apply_status` es
+  `applied` o `not_applied`; `source` y `evaluator` no vacíos; `patch_sha256` coincide con el parche enviado; al menos una observación (`exit_code` entero,
+  `result_field` booleano o `output_excerpt` no vacío); y sin contradicción (con `exit_code`, `applied` exige 0 y `not_applied` distinto de 0). Justificación técnica
+  actual: son los elementos mínimos para atribuir el resultado a la aplicación del parche (qué, quién, sobre qué parche y qué se observó) sin exigir un formato que
+  los evaluadores reales todavía no han demostrado producir. `command` y la versión del evaluador se recomiendan y se conservan.
+- **Decisiones técnicas nuevas:** el denominador de la pausa del 25 % incluye **todos** los parches evaluados (los estados descriptivos cuentan en el denominador pero
+  nunca como infraestructura); el evaluador falso acredita aplicación sintética en `resolved`/`not_resolved` para conservar el comportamiento previo.
+- **Alternativas técnicas descartadas:** mezclar los estados nuevos en `stages.functional` (rompería los resúmenes y pruebas existentes: se separaron en
+  `functional_secondary`); renombrar `not_evaluable` (decidido conservarlo); que el evaluador decida el estado final (se clasifica en el orquestador para que sea
+  simétrico, reproducible y verificable); aceptar `resolved` sin evidencia (contradice la regla conservadora); aceptar el estado declarado ante evidencia contradictoria;
+  excluir los descriptivos del denominador de la pausa (inflaría la fracción de infraestructura); exigir `command` y versión para la suficiencia (demasiado estricto para
+  evaluadores aún no verificados); reintentar los fallos de aplicación (no son infraestructura).
+- **Pruebas:** 31 nuevas (`test_functional_states.py`: tabla de clasificación y suficiencia, recuentos y extremos, estados producidos por el orquestador sin reintentos,
+  pausa del 25 %, igualdad entre brazos, reanudación, decisión primaria sin cambios, evidencia acotada, integridad y registros antiguos). Suite completa
+  (`python -B -m unittest discover -s pilot_p1/tests -t .`, Windows, Python 3.14.4, sin red): **395 pruebas superadas, 0 fallidas, 0 omitidas** (364 + 31), ≈ 26 min.
+- **Limitaciones pendientes:** [PENDIENTE] qué evidencia dejan realmente PolyBench (`patch_applied`) y Pro (salida de `git apply -v`) y cómo extraerla (adaptadores reales, fuera
+  de esta fase); el criterio mínimo solo está validado con datos sintéticos; `pilot_p1/README.md` aún no refleja esta implementación (no se modificó en esta tarea).
+
+## Análisis estadístico pareado de la recuperación (2026-11-24)
+
+**Alcance.** Complemento de la evaluación de recuperación solicitado por el director: contrastar si las diferencias de F1 entre BM25, UniXcoder y RRF son estadísticamente apreciables. No repite experimentos, no ejecuta modelos y solo lee `results/final_retrieval_results.csv` (sin modificarlo).
+
+**Carácter exploratorio.** El análisis **no está prerregistrado**: antes de fijar el diseño se consultaron p-valores exploratorios. Las decisiones de diseño se justificaron por las propiedades de los datos (F1 acotado, muchos ceros y empates, n pequeño), no por los resultados.
+
+**Metodología.**
+
+- Métrica: F1 por tarea. Datos: 50 tareas pareadas en cada una de las 18 celdas (3 métodos × 3 K × 2 niveles); sin duplicados ni valores ausentes (el módulo aborta si los hubiera).
+- 18 contrastes: 3 parejas (BM25–UniXcoder, BM25–RRF, RRF–UniXcoder) × K∈{5, 10, 20} × nivel∈{file, line}. Diferencia = F1(A) − F1(B) por tarea, redondeada a 12 decimales para que el ruido de coma flotante no cree falsos no-empates.
+- Wilcoxon de rangos con signo, bilateral, `zero_method="wilcox"` (descarta diferencias nulas), `method="auto"`, `correction` por defecto de SciPy (`False`): **sin corrección de continuidad**. Con n=50 y ceros/empates (9–28 diferencias nulas por contraste) el método efectivo fue la aproximación normal con corrección de la varianza por empates en los 18 contrastes (la exacta solo se usa sin ceros ni empates); queda registrado en la columna `wilcoxon_method`.
+- IC 95 % de la diferencia media por bootstrap pareado: 10.000 remuestreos de tareas con reemplazo, IC percentil (2,5–97,5 %), `numpy.random.default_rng(42)`, mismos índices en los 18 contrastes. Los IC **no** están ajustados por multiplicidad.
+- Corrección de Holm sobre la familia completa de 18 contrastes; α = 0,05.
+- Implementación: `src/evaluation/statistical_analysis.py`; pruebas: `tests/test_statistical_analysis.py` (9). Salidas: `results/tables/retrieval-paired-tests.csv` y `retrieval-paired-tests-meta.json` (semilla, parámetros, SHA-256 de la entrada y versiones: Python 3.14.4, numpy 2.5.3, pandas 3.0.6, scipy 1.18.1). Comandos en `docs/commands.md`.
+
+**Resultados.** V/D/E = tareas en que A gana / pierde / empata.
+
+| Nivel | K | Comparación (A vs B) | Δ F1 medio (A−B) | IC 95 % | V/D/E | p bruto | p Holm |
+| --- | --: | --- | --: | --- | --: | --: | --: |
+| file | 5 | BM25 vs UniXcoder | +0,0905 | [+0,0206; +0,1662] | 19/12/19 | 0,0259 | 0,3625 |
+| file | 5 | BM25 vs RRF | +0,0073 | [-0,0530; +0,0714] | 13/16/21 | 0,9827 | 1,0000 |
+| file | 5 | RRF vs UniXcoder | +0,0833 | [+0,0290; +0,1398] | 22/8/20 | 0,0066 | 0,1184 |
+| file | 10 | BM25 vs UniXcoder | +0,0834 | [+0,0208; +0,1521] | 25/16/9 | 0,0197 | 0,2998 |
+| file | 10 | BM25 vs RRF | +0,0215 | [-0,0347; +0,0798] | 18/15/17 | 0,4584 | 1,0000 |
+| file | 10 | RRF vs UniXcoder | +0,0619 | [+0,0211; +0,1036] | 25/13/12 | 0,0114 | 0,1933 |
+| file | 20 | BM25 vs UniXcoder | +0,0419 | [+0,0065; +0,0797] | 24/16/10 | 0,0529 | 0,5292 |
+| file | 20 | BM25 vs RRF | +0,0077 | [-0,0177; +0,0352] | 19/18/13 | 0,6949 | 1,0000 |
+| file | 20 | RRF vs UniXcoder | +0,0341 | [+0,0056; +0,0634] | 25/16/9 | 0,0432 | 0,4754 |
+| line | 5 | BM25 vs UniXcoder | +0,0452 | [+0,0029; +0,0919] | 17/9/24 | 0,1124 | 1,0000 |
+| line | 5 | BM25 vs RRF | +0,0143 | [-0,0151; +0,0457] | 13/11/26 | 0,5677 | 1,0000 |
+| line | 5 | RRF vs UniXcoder | +0,0310 | [+0,0032; +0,0654] | 16/6/28 | 0,0262 | 0,3625 |
+| line | 10 | BM25 vs UniXcoder | +0,0445 | [+0,0081; +0,0857] | 22/10/18 | 0,0379 | 0,4552 |
+| line | 10 | BM25 vs RRF | +0,0145 | [-0,0100; +0,0410] | 16/14/20 | 0,4528 | 1,0000 |
+| line | 10 | RRF vs UniXcoder | +0,0300 | [-0,0012; +0,0662] | 19/9/22 | 0,1161 | 1,0000 |
+| line | 20 | BM25 vs UniXcoder | +0,0314 | [+0,0077; +0,0564] | 25/9/16 | 0,0187 | 0,2998 |
+| line | 20 | BM25 vs RRF | +0,0071 | [-0,0161; +0,0292] | 20/12/18 | 0,2540 | 1,0000 |
+| line | 20 | RRF vs UniXcoder | +0,0243 | [+0,00004; +0,0520] | 19/12/19 | 0,1892 | 1,0000 |
+
+- **Ninguno de los 18 contrastes alcanza significación estadística tras la corrección de Holm** (menor p ajustado: 0,1184). Sin corregir, 8 de los 18 tienen p bruto < 0,05 (todos con UniXcoder).
+- BM25 y RRF presentan valores medios superiores a UniXcoder en las 6 configuraciones, y el IC 95 % de esas diferencias excluye el cero salvo en un caso: RRF frente a UniXcoder a **nivel de línea con K=10** (IC [−0,0012; +0,0662]). En línea con K=20 el límite inferior de RRF frente a UniXcoder es positivo pero prácticamente nulo (+0,00004). Estos IC no están ajustados por multiplicidad y, tras Holm, la ventaja sobre UniXcoder no puede afirmarse como significativa.
+- BM25 frente a RRF: diferencias medias pequeñas (+0,007 a +0,021 a favor de BM25) con IC que incluyen el cero y p brutos de 0,25 a 0,98. Con estos datos no se puede afirmar que difieran; tampoco que sean equivalentes (no se ha realizado ninguna prueba de equivalencia, y un resultado no significativo no la demuestra).
+
+**Limitaciones.**
+
+- Las 50 tareas proceden de 20 repositorios (hasta 3 por repositorio). Se trata cada tarea como independiente; la agrupación por repositorio no se modela, de modo que los errores estándar, los IC y los p-valores pueden ser demasiado optimistas. Un bootstrap por clúster con 20 repositorios desiguales sería inestable y no se ha realizado.
+- La inferencia se limita a esta muestra de 50 tareas Python, no representativa de ContextBench, y a una única configuración de UniXcoder.
+- Con n=50 y muchos empates, la potencia es limitada y la corrección de Holm sobre 18 contrastes correlacionados es conservadora.
+- Análisis exploratorio y no prerregistrado; solo F1 (coverage y precision no se contrastan).
+
+## Fase 3B.2 — adaptador del evaluador oficial de P1 (2026-11-26)
+
+Autorizada la implementación del adaptador (no su ejecución). Cambios: `p1_official_adapter.py` (nuevo, fuera de `pilot_p1/`) y una rama en
+`pilot_p1/functional.py::check_evaluator_allowed` que habilita explícitamente al adaptador solo en ejecuciones reales. Decisiones: reutilizar los
+runners existentes sin modificarlos; `run_id` = `run_label` con prefijo `p1-`; logs solo en el directorio del piloto; evidencia de aplicación =
+`git apply --check` local sobre el parche exacto y el commit base (`gate_check`), etiquetada `p1_local_git_apply` / `official_apply_observed=False`
+(no es la aplicación del evaluador oficial). Detalle en `pilot_p1/README.md`, §10. Pruebas: `tests/test_p1_official_adapter.py` (8, mocks, OK);
+`pilot_p1.tests.test_functional`: 42 pruebas, 16 fallos y 12 errores NO atribuibles a este cambio (el `orchestrator.py` sin confirmar en el árbol de trabajo ya no tiene `decision_report` ni la clave `by_arm["O1"]`, que sí existen en HEAD); la prueba de `check_evaluator_allowed` pasa. Pendiente de decidir por separado: reconciliar `orchestrator.py` con esas pruebas. No se han ejecutado evaluaciones funcionales, ni generado parches, ni llamado al LLM; las 36
+generaciones y los resultados del experimento principal no se han tocado. **Pendiente (antes de ejecutar):** comprobar imágenes/red (Podman, Pro),
+`.venv-polybench`, que `orchestrator.verify()` acepte el directorio de logs, y la aprobación definitiva de la decisión E.
+
+### Comprobaciones previas a la evaluación funcional (2026-11-26)
+
+- **Cambios de esta fase:** solo `p1_official_adapter.py` y `tests/test_p1_official_adapter.py` (nuevos), la rama del adaptador en `pilot_p1/functional.py::check_evaluator_allowed`, `pilot_p1/README.md` (§10) y estas notas (`docs/commands.md`, `docs/experiment-log.md`). `orchestrator.py`, `prompts.py` y el resto de `M` del árbol son anteriores. Sin cambios rastreados en `src/`, `results/`, `logs/` ni `repos/`, y ningún fichero de esos directorios es más reciente que el adaptador.
+- **Fallos de `test_functional`:** en una copia temporal sin la rama del adaptador (ya eliminada) fallan las mismas 24 pruebas que con ella. Las otras 4 (`FullSimulationWithGate`) no pudieron reproducirse en la copia (se omiten) y tienen las mismas causas. Causa: el `orchestrator.py` sin confirmar pasó a solo E1 (36 condiciones; sin O1, `decision_report` ni `pair_results`) y las pruebas siguen esperando 72. No dependen del adaptador ni de `evaluate_functional`/`classify_response`.
+- **Evidencia local:** `git apply --check` queda registrada con `source=p1_local_git_apply` y `official_apply_observed=False`, pero `classify_response` (criterio E2) la trata como aplicación acreditada: `apply_status=applied` y resultado `resolved`/`not_resolved`; un rechazo local da `evaluator_apply_failed`. La distinción solo consta en `apply_evidence`, no en el estado. Pendiente de decidir.
+
+### Corrección: evidencia local frente a aplicación del evaluador oficial (2026-11-26)
+
+Autorizada la corrección mínima. `git apply --check` local pasa a ser solo precomprobación (`local_apply_check`) y `assess_apply_evidence` la rechaza como
+evidencia de aplicación (`LOCAL_PRECHECK_SOURCE`, `pilot_p1/functional.py`). El adaptador ya no omite la ejecución oficial ante un rechazo local ni falla por un
+error de git local. Evidencia oficial: `patch_successfully_applied` del informe SWE-bench (Verified). Poly/Pro no la exponen (los runners no se modifican): sus
+resultados quedan como `apply_undetermined` con el resultado comunicado en `outcome_reported`; **consecuencia esperada: los 8 parches Poly/Pro no tendrán
+aplicación acreditada**. Pruebas: `tests.test_p1_official_adapter` 9 OK. `orchestrator.py` y las pruebas preexistentes no se tocaron.
+
+### Aplicación efectiva en PolyBench (2026-11-26)
+
+*[Superado: los 4 parches de Poly no podían acreditar aplicación por el defecto de Windows de `copy_file_to_container` (TI-007); resuelto con el lanzador de compatibilidad. Ver «Cierre experimental del piloto».]*
+
+Autorizada la solución solo para Poly (detalle y hechos verificados en `docs/technical-issues.md`, TI-006): el adaptador lee `patch_applied` y `generation` del informe oficial. Los 4 parches de Poly pueden acreditar aplicación o rechazo efectivo; los 4 de Pro siguen `apply_undetermined` (resultado comunicado conservado). Pruebas: `tests.test_p1_official_adapter` 11 OK. Entorno `.venv-polybench` recuperado después (ver abajo).
+
+### Recuperación del entorno de PolyBench (2026-11-26)
+
+`.venv-polybench` no arrancaba (Python 3.11.9 base ausente). Reinstalado Python 3.11.9 por usuario en su ruta original con el instalador oficial (firma válida; sin PATH ni lanzador `py`). `.venv-polybench` vuelve a importar `poly_bench_evaluation`; dependencias y demás entornos sin tocar. Comandos y detalle en `docs/technical-issues.md` (TI-006). Sin evaluaciones ejecutadas.
+
+### Primera ejecución real de la evaluación funcional: una condición por benchmark (2026-11-26, 3B.2)
+
+*[Entrada histórica superada: se conserva por trazabilidad. Cifras y estado definitivos: «Cierre experimental del piloto» al final de este documento.]*
+
+Decisión E definitiva autorizada. Driver: `pilot_p1_runs/p1_functional_smoke/run_smoke.py` (`python pilot_p1_runs/p1_functional_smoke/run_smoke.py`, entorno original; usa los `diff.patch` existentes y `OfficialAdapter`; salidas, `run.log` y `c*.json` en esa carpeta). Condiciones: Verified `c01-637f2a94-bm25-E1` (pytest-5809), Poly `c09-e1c6ef43-bm25-E1` (keras-18871), Pro `c11-26723e00-bm25-E1` (ansible-7e1a…). Ejecución 15:58–16:12 UTC; sin LLM ni parches nuevos.
+
+| Condición | Resultado | Tiempo |
+|---|---|---|
+| Verified c01 | **infraestructura**: `UnicodeEncodeError` (cp1252, `│`) al escribir `test_output.txt` en `swebench.run_instance`; las pruebas sí corrieron (525 s) | 555 s |
+| Poly c09 | **infraestructura**: runner con código de salida 1 (causa no determinada: el adaptador no conserva el stderr del runner; la imagen de keras-18871 se descargó durante la ejecución) | 213 s |
+| Pro c11 | `not_resolved` oficial; clasificación `apply_undetermined` (limitación conocida de Pro: sin evidencia oficial de aplicación; `local_apply_check` = applicable, `official_apply_observed=False`) | 40 s |
+
+Aislamiento comprobado: instantánea de `logs/`, `results/`, `src/`, `external/SWE-bench_Pro`, `external/SWE-PolyBench` antes/después sin diferencias (0 de 11 700 ficheros), y HEAD/estado de `repos/` (pytest, keras, ansible) sin cambios. `patch_applied` en Poly **no pudo comprobarse** (no hubo informe). Pendiente: decidir cómo resolver las dos incidencias (ejecutar con UTF-8 activado; conservar el stderr del runner de Poly).
+
+### Reintento de Verified y Poly con PYTHONUTF8=1 (2026-11-26, 16:25–16:27 UTC)
+
+*[Parcialmente superado: `apply_undetermined` de Poly c09 bm25 sustituido por el resultado de `poly4_launcher/` (aplicado, `not_resolved`).]*
+
+Comando (raíz, entorno original): `$env:PYTHONUTF8='1'; python pilot_p1_runs/p1_functional_smoke/run_retry1.py`. Mismos `diff.patch`; `run_label` con sufijo `-r2`; salidas en `pilot_p1_runs/p1_functional_smoke/retry1/` (las del primer intento intactas); stderr del runner de Poly en `retry1/runner_c09-….txt`. Pro no se repitió.
+
+| Condición | Resultado oficial | Clasificación P1 | Tiempo |
+|---|---|---|---|
+| Verified c01 (pytest-5809) | `resolved` | `resolved`, aplicación acreditada (`patch_successfully_applied=True`) | 39 s |
+| Poly c09 (keras-18871) | `not_resolved` | `apply_undetermined`: `patch_applied=False` con `generation=False` (falló el test patch del evaluador, no el parche del modelo) | 28 s |
+
+`patch_applied`/`generation` se interpretan correctamente (desconocido, no rechazo). Aislamiento comprobado de nuevo (0 diferencias en `logs/`, `results/`, `src/` y evaluadores; `repos/` intactos). Detalle y causas pendientes en `docs/technical-issues.md` (TI-007).
+
+### Evaluación funcional de las 16 condiciones restantes (2026-11-27) — parcial, detenida por caída de Podman
+
+*[Entrada histórica superada: se conserva por trazabilidad. Cifras y estado definitivos: «Cierre experimental del piloto» al final de este documento.]*
+
+Los 19 parches aplicables (11 Verified, 4 Poly, 4 Pro) = 3 iniciales + 16 restantes. Todo con `.venv` y `PYTHONUTF8=1`, mismos `diff.patch`, adaptador `OfficialAdapter`; salidas en `pilot_p1_runs/p1_functional_smoke/` (una carpeta por intento, ninguna se sobrescribe). Comando: `$env:PYTHONUTF8='1'; .\.venv\Scripts\python.exe pilot_p1_runs/p1_functional_smoke/<driver>.py`.
+
+| Intento (carpeta / driver) | Resultado |
+|---|---|
+| `remaining16_attempt0_wrong_python/` | 16 errores de infraestructura de lanzamiento: se usó el Python del sistema (sin `docker`), no `.venv`. Error mío de lanzamiento; 1–2 s por condición |
+| `remaining16/` (`run_remaining16.py`) | 2 resueltas (Verified c01 hybrid 162 s, c01 semantic 25 s); 14 con error de infraestructura (descarga de imagen con VPN activa; Podman caído después) |
+| `remaining16_retry2/` (`run_remaining16_retry2.py`, sufijo `-r2`) | 2 resueltas (Verified c00 bm25 91 s, c00 hybrid 25 s); 12 con error (Podman caído de nuevo tras c00) |
+| `remaining12_retry3/` (`run_remaining12_retry3.py`, sufijo `-r3`; `podman info` entre condiciones) | 3 con resultado oficial; 1 error de infraestructura (c05); detenido antes de c06 por Podman caído |
+
+Resultados oficiales acumulados (Verified, aplicación acreditada por `patch_successfully_applied=True`): c00 bm25 `resolved`, c00 hybrid `resolved`, c01 bm25/hybrid/semantic `resolved`, c02 semantic `not_resolved` (135 s), c04 bm25 `not_resolved` (102 s), c04 hybrid `not_resolved` (93 s). Poly c09 bm25 `not_resolved` / `apply_undetermined`; Pro c11 bm25 `not_resolved` / `apply_undetermined` (limitaciones TI-006/TI-007 vigentes).
+
+**Pendientes (9, sin resultado por infraestructura, no son fallos del modelo):** Verified c05 semantic (SWE-bench no devolvió informe, 151 s), c06 bm25 y hybrid; Poly c07 semantic, c09 hybrid y semantic; Pro c10 bm25, c11 hybrid y semantic. Podman se detuvo antes de c06 en el último intento.
+
+Recuperación de Podman (mismo procedimiento las tres veces, sin tocar máquina, imágenes ni volúmenes): `wsl --terminate podman-machine-default; wsl --shutdown; podman machine start; podman info`. RAM libre antes del tercer intento: 11,5 GB de 31,6 GB; bajó a 7,4 GB tras c05.
+
+Aislamiento: instantáneas de `logs/`, `results/`, `src/`, `external/SWE-bench_Pro`, `external/SWE-PolyBench` y `repos/` (51 806 ficheros) tras cada intento: 0 diferencias (comprobado también al terminar).
+
+### Condiciones con imagen ya descargada: c05, c09 y c11 (2026-11-27, 19:30–21:48 aprox.)
+
+*[Parcialmente superado: las clasificaciones `apply_undetermined` de Poly c09 y Pro c11 se sustituyeron por las de `poly4_launcher/` y de la captura de logs de Pro; c05 se recuperó después.]*
+
+Tras liberar espacio en disco (temporales 1,2 GB, caché de pip 0,85 GB, caché de npm 5,21 GB; `C:` pasó de 0,7 a 12,9 GB libres) y recuperar Podman con el procedimiento de TI-008, se ejecutaron una a una, con comprobación de disco (parada si < 3 GB), RAM y `podman info` entre condiciones. Driver `run_remaining5_retry5.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-r5`, salidas en `remaining5_retry5/`). Disco libre constante (12,89 GB), RAM libre 13,0–13,6 GB, Podman operativo todo el tiempo.
+
+| Condición | Resultado oficial | Clasificación P1 | Tiempo |
+|---|---|---|---|
+| Poly c09 hybrid (keras-18871) | `not_resolved` | `apply_undetermined` (`patch_applied=False`, `generation=False`: limitación del test patch, TI-007) | 25,8 s |
+| Poly c09 semantic | `not_resolved` | `apply_undetermined` (igual) | 21,0 s |
+| Pro c11 hybrid (ansible) | `not_resolved` | `apply_undetermined` (Pro sin evidencia de aplicación, TI-006) | 18,5 s |
+| Pro c11 semantic | `not_resolved` | `apply_undetermined` (igual) | 13,5 s |
+| Verified c05 semantic (matplotlib-24627) | — | error de infraestructura | 13,7 s |
+
+c05: Podman devolvió `500 ... mounting storage for container ...` al arrancar el contenedor (`run_instance.log`); es el segundo intento fallido de c05 con la misma imagen. No es un fallo del modelo. Causa no investigada.
+
+**Estado acumulado (19 aplicables):** 14 con resultado oficial; 5 pendientes: c05 semantic (error de almacenamiento de Podman), c06 bm25 y hybrid (imagen `sympy-19637` sin descargar), c07 semantic (imagen `transformers-29675` sin descargar) y c10 bm25 (imagen `qutebrowser` sin descargar). Aislamiento: 0 diferencias (51 806 ficheros) tras este intento.
+
+### Condiciones con descarga de imagen: c06, c07 y c10 (2026-11-27, 21:51–21:56)
+
+*[Parcialmente superado: c07 (error de infraestructura) se resolvió en `c07_retry7/` y luego `poly4_launcher/`; c10 (`apply_undetermined`) con la captura de logs de Pro.]*
+
+Una condición cada vez (`run_remaining4_retry6.py`, `.venv`, `PYTHONUTF8=1`, sufijo `-r6`, salidas en `remaining4_retry6/`), con control de disco (parada si < 3 GB), RAM y `podman info`; el evaluador descargó cada imagen justo antes de su condición. Podman operativo durante todo el intento y tras él.
+
+| Condición | Resultado oficial | Clasificación P1 | Tiempo | Disco libre tras la condición |
+|---|---|---|---|---|
+| Verified c06 bm25 (sympy-19637) | `resolved` | `resolved`, aplicación acreditada | 63,6 s | 11,79 GB |
+| Verified c06 hybrid | `not_resolved` | `not_resolved`, aplicación acreditada | 24,2 s | 11,81 GB |
+| Poly c07 semantic (transformers-29675) | — | error de infraestructura: runner con código 1, `RemoteDisconnected` de la API Docker | 94,3 s | 9,09 GB |
+| Pro c10 bm25 (qutebrowser) | `not_resolved` | `apply_undetermined` (Pro sin evidencia de aplicación, TI-006) | 80,1 s | 7,62 GB |
+
+Las descargas consumieron ≈1,0 GB (sympy), ≈2,7 GB (transformers, tras el fallo) y ≈1,5 GB (qutebrowser); el disco libre pasó de 12,79 a 7,62 GB. RAM libre: 13,2 → 7,1 GB al llegar a c10. c07 no es un fallo del modelo; causa no investigada.
+
+**Estado acumulado (19 aplicables):** 17 con resultado oficial; 2 pendientes por infraestructura: c05 semantic (error de almacenamiento de Podman, TI-008) y c07 semantic (desconexión de la API Docker). Aislamiento: 0 diferencias (51 806 ficheros).
+
+### Reintento de c07 (2026-11-27, 22:00 aprox.)
+
+*[Entrada histórica superada: se conserva por trazabilidad. Cifras y estado definitivos: «Cierre experimental del piloto» al final de este documento.]*
+
+`run_c07_retry7.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-r7`, salidas en `c07_retry7/`; imagen ya descargada). Poly c07 semantic (transformers-29675): `not_resolved` / `apply_undetermined` (`patch_applied=False`, `generation=False`: limitación del test patch de Poly, TI-007), 25,5 s; disco libre 7,61 GB. El intento anterior (`remaining4_retry6/`, `RemoteDisconnected`) se conserva.
+
+**Estado final (19 aplicables):** 18 con resultado oficial; 1 pendiente por infraestructura: Verified c05 semantic (error de almacenamiento de Podman, TI-008, pendiente de autorización). Aislamiento: 0 diferencias (51 806 ficheros).
+
+### Reintento de c05 tras eliminar el contenedor huérfano (2026-11-27, 22:21)
+
+*[Superado: c05 se recuperó borrando y descargando de nuevo la imagen (ver «Recuperación de c05»).]*
+
+Eliminado exclusivamente el contenedor `49644e78ae58` (verificado: intento c05 `-r3`, `Exited`, imagen `matplotlib-24627`) con `podman rm -f`; `podman info` y `podman system df` funcionan (0 contenedores, 20 imágenes). `run_c05_retry8.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-r8`, salidas en `c05_retry8/`): **vuelve a fallar** (12,5 s) con `500 ... mounting storage for container ...: can't stat (or find?) lower layer ...`. Error de infraestructura, no del modelo. Detenido; sin más investigación.
+
+**Estado final (19 aplicables):** 18 con resultado oficial; 1 sin resultado: Verified c05 semantic. Aislamiento: 0 diferencias (51 806 ficheros). Disco libre 7,61 GB.
+
+| Benchmark | Estrategia | Condiciones | Resultado oficial | Aplicación acreditada | No concluyentes |
+|---|---|---|---|---|---|
+| Verified | bm25 | 4 | 3 `resolved`, 1 `not_resolved` | 4 | 0 |
+| Verified | hybrid | 4 | 2 `resolved`, 2 `not_resolved` | 4 | 0 |
+| Verified | semantic | 3 | 1 `resolved`, 1 `not_resolved` | 2 | 1 sin resultado (c05, infraestructura) |
+| Poly | bm25 / hybrid / semantic | 1 / 1 / 2 | 4 `not_resolved` (comunicado) | 0 | 4 `apply_undetermined` (test patch, TI-007) |
+| Pro | bm25 / hybrid / semantic | 2 / 1 / 1 | 4 `not_resolved` (comunicado) | 0 | 4 `apply_undetermined` (TI-006) |
+
+### Recuperación de c05 (2026-11-27, 22:30 aprox.)
+
+*[Parcialmente superado: las clasificaciones `apply_undetermined` de Poly y Pro citadas en su «Estado final» se resolvieron después.]*
+
+Procedimiento autorizado: se registró la identidad de la imagen `matplotlib-24627` (id `576160b02ee5…`, digest `sha256:526b4c5c1b786ecf4dbfecb7c3ef847a0749d2de721932871abb46d8ca3dd6d8`, 10 capas); `podman rmi` solo de esa imagen, sin `-f`; `podman pull` de la misma referencia. Tras la descarga, mismo id y mismo digest, 10 capas. Disco libre durante la operación: mínimo 7,61 GB (límite de seguridad 3 GB). No se eliminaron otras imágenes, contenedores ni volúmenes.
+
+Reintento: `run_c05_retry9.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-r9`, salidas en `c05_retry9/`): Verified c05 semantic (matplotlib-24627) → `resolved`, aplicación acreditada (`patch_successfully_applied=True`), 114,6 s, disco libre 7,2 GB. Los intentos anteriores (`remaining16*`, `remaining12_retry3/`, `remaining5_retry5/`, `c05_retry8/`) se conservan como errores de infraestructura.
+
+**Estado final (19 aplicables): 19 con resultado oficial.** Verified (11): bm25 3 `resolved` / 1 `not_resolved`; hybrid 2 / 2; semantic 2 `resolved` / 1 `not_resolved` (c05 `resolved`, c01 `resolved`, c02 `not_resolved`); todos con aplicación acreditada. Poly (4) y Pro (4): `not_resolved` comunicado, `apply_undetermined` (TI-007 y TI-006). Aislamiento: 0 diferencias (51 806 ficheros).
+
+### Prototipo de captura del log del contenedor de Pro: c11 hybrid (2026-11-27)
+
+*[Superado por «Extensión de la captura de logs a Pro»: el intento 1 (`-rc1`) quedó conservador por un error de diseño ya corregido.]*
+
+Objetivo: acreditar la aplicación del parche en Pro sin modificar el evaluador (detalle, hechos y limitaciones en TI-006). Adaptador modificado (`container_log_runner`, opt-in; 11 tests existentes OK); mismos parche e imagen (ansible-7e1a…); `.venv`, `PYTHONUTF8=1`; salidas separadas, sin tocar los intentos previos (`remaining5_retry5/`). Disco libre 7,2 GB constante (límite 3 GB).
+
+| Intento | Carpeta / driver | Resultado |
+|---|---|---|
+| 1 (`-rc1`) | `c11hybrid_capture1/`, `run_c11hybrid_capture1.py` | `not_resolved`; log capturado, `git apply` aplicado, pero identidad del parche comparada con `tfm_patch.diff` (CRLF) → `apply_undetermined` (21,3 s) |
+| 2 (`-rc2`, identidad con `workspace/patch.diff`) | `c11hybrid_capture2/`, `run_c11hybrid_capture2.py` | `not_resolved`, **`applied`**, evidencia suficiente (22,5 s) |
+
+Evidencia del intento 2: `p1_pro_container_log`, `container_id` `722944673b38…`, sha256 del parche montado = original (`8b4e4a77…`), líneas `Checking patch lib/ansible/modules/network/icx/icx_linkagg.py...` / `Applied patch … cleanly.` (1 sección esperada, 1 aplicada, 0 `error:`); log completo en `c11hybrid_capture2/logs/pro/<run_label>/container_log.txt`. Aislamiento: 0 diferencias (51 806 ficheros). Pendiente de autorización: tests propios y extensión a c10 bm25, c11 bm25 y c11 semantic.
+
+### Extensión de la captura de logs a Pro: c10 bm25, c11 bm25, c11 semantic (2026-11-27)
+
+*[Parcialmente superado: el recuento «4 no concluyentes» (PolyBench) se resolvió con el lanzador; ver «Cierre experimental del piloto».]*
+
+Parser reforzado (coincidencia por fichero y multiplicidad) y 10 tests nuevos (21 en `tests/test_p1_official_adapter.py`, todos OK). Ejecución secuencial con `run_pro3_capture.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-rc3`, salidas en `pro3_capture/`; los intentos anteriores se conservan); disco libre 7,16 GB constante (límite 3 GB), Podman operativo. Aislamiento: 0 diferencias (51 806 ficheros). La fuente de la evidencia es `p1_pro_container_log`; `result_field` es un booleano derivado del log del contenedor, no un campo emitido por el evaluador (TI-006).
+
+| Condición | Resultado oficial | Clasificación P1 | Parche aplicado (log del contenedor) | Tiempo |
+|---|---|---|---|---|
+| Pro c10 bm25 (qutebrowser) | `not_resolved` | `not_resolved`, aplicación acreditada | `qutebrowser/config/qtargs.py` 1/1, 0 errores | 54,6 s |
+| Pro c11 bm25 (ansible) | `not_resolved` | `not_resolved`, aplicación acreditada | `icx_linkagg.py` 1/1, 0 errores | 22,4 s |
+| Pro c11 semantic | `not_resolved` | `not_resolved`, aplicación acreditada | `icx_linkagg.py` 1/1, 0 errores | 19,2 s |
+| Pro c11 hybrid (`c11hybrid_capture2/`) | `not_resolved` | `not_resolved`, aplicación acreditada | `icx_linkagg.py` 1/1, 0 errores | 22,5 s |
+
+**Estado acumulado (19 aplicables):** 7 `resolved` con aplicación acreditada (Verified); 8 aplicadas y `not_resolved` (4 Verified y 4 Pro); 4 no concluyentes respecto a la aplicación (PolyBench, TI-007). Los recuentos de «8 no concluyentes» en `README`, `plan-trabajo-entrega3.md` y `commands.md` quedan desactualizados (ahora 4) hasta su próxima actualización.
+
+### Sonda diagnóstica de PolyBench (2026-11-27)
+
+`poly_probe/probe.py` (`.venv-polybench`, `PYTHONUTF8=1`; imagen local `polybench_python_keras-team__keras-18871`; test patch del `dataset.csv` de la condición c09; contenedor temporal `p1probe_*` creado y eliminado; sin descargas, sin evaluación del parche del modelo; disco libre 7,1 GB constante, límite 3 GB). Dos ejecuciones conservadas: `probe_run1*` (se detiene en la excepción) y `probe.log`/`probe_result.json` (continúa tras ella).
+
+Resultado: **causa identificada** (detalle exacto en TI-007): `PermissionError [WinError 32]` en el `finally` de `DockerManager.copy_file_to_container` (borrado del temporal con el fichero aún abierto), tras un `put_archive` correcto y antes de cualquier `exec_run`; el evaluador lo oculta como `test patch apply error` (`patch_applied=False`, `generation=False`). Con el fichero ya copiado, `exec_run` da códigos de salida enteros correctos y `git apply -v --ignore-whitespace --reject` aplica el test patch limpiamente (`exit_code 0`, ` M keras/saving/saving_api_test.py`). Solución mínima propuesta (lanzador del piloto que corrige solo el orden del borrado, con control positivo del parche de referencia) pendiente de autorización. Aislamiento: 0 diferencias (51 806 ficheros).
+
+### Lanzador de compatibilidad de PolyBench y control positivo (2026-11-27)
+
+Implementado `p1_polybench_launcher.py` (solo piloto; sustituye en proceso `DockerManager.copy_file_to_container` cambiando únicamente el momento del borrado del temporal, tras cerrarlo; ejecuta el runner original con `runpy`; detalle exacto en TI-007) y `tests/test_p1_polybench_launcher.py` (7 tests: OK con `.venv` —5 + 2 omitidos— y con `.venv-polybench` —7, incluido el que reproduce el `PermissionError` original—). Los 21 tests del adaptador siguen OK.
+
+Control positivo (`poly_control/`, 23:05–23:06; no forma parte de las estadísticas del piloto): `.\.venv-polybench\Scripts\python.exe -X utf8 p1_polybench_launcher.py --instance-id keras-team__keras-18871 --patch-path pilot_p1_runs/p1_functional_smoke/poly_control/gold.patch --work-dir pilot_p1_runs/p1_functional_smoke/poly_control/work` (`PYTHONUTF8=1`; parche de referencia del dataset; imagen local; evaluador oficial). Resultado: `patch_applied=True`, `generation=True`, `resolved=True`, `all_f2p_passed=True`, `no_p2p_failed=True`, 14 pruebas pasadas, 0 fallidas, ≈45 s; sin descargas, sin contenedores residuales, disco libre 7,08 GB. Aislamiento: 0 diferencias (51 806 ficheros). Las 4 condiciones de Poly del piloto **no** se han reevaluado (pendiente de autorización; el adaptador aún no usa el lanzador).
+
+### Reevaluación de las 4 condiciones de PolyBench con el lanzador de compatibilidad (2026-11-27, 23:10–23:12)
+
+Lanzador integrado en el adaptador solo para Poly (`POLY_LAUNCHER`, TI-007); test de integración (Poly usa el lanzador y el entorno de Poly; el lanzador ejecuta el mismo `polybench_runner.py`; Pro no lo usa). Tests: adaptador 24 OK (`.venv`), lanzador 7 OK (`.venv-polybench`; 5 + 2 omitidos con `.venv`). `run_poly4_launcher.py` (`.venv`, `PYTHONUTF8=1`, sufijo `-rp1`, salidas en `poly4_launcher/`; intentos anteriores y control positivo en `poly_control/` conservados y separados). Mismos parches e imágenes locales; disco libre 7,13 GB constante (límite 3 GB); sin descargas; Podman operativo.
+
+| Condición | `patch_applied` / `generation` | Resultado oficial | Clasificación P1 | Pruebas | Tiempo |
+|---|---|---|---|---|---|
+| Poly c07 semantic (transformers-29675) | True / True | `not_resolved` | `not_resolved`, aplicación acreditada | F2P fallida: `tests/trainer/test_trainer_seq2seq.py:Seq2seqTrainerTester:test_bad_generation_config_fail_early`; P2P sin fallos | 34,7 s |
+| Poly c09 bm25 (keras-18871) | True / True | `not_resolved` | `not_resolved`, aplicación acreditada | 13 pasadas; F2P fallida: `saving_api_test.py:SaveModelTestsWarning:test_h5_deprecation_warning`; P2P sin fallos | 33,1 s |
+| Poly c09 hybrid | True / True | `not_resolved` | `not_resolved`, aplicación acreditada | ídem | 27,8 s |
+| Poly c09 semantic | True / True | `not_resolved` | `not_resolved`, aplicación acreditada | ídem | 33,4 s |
+
+Los informes oficiales traen `with_logs=True` y ya no aparece `test patch apply error`; la aplicación del parche del modelo es ahora observación oficial (`patch_applied`+`generation`). Aislamiento: 0 diferencias (51 806 ficheros).
+
+**Tabla definitiva de las 36 generaciones originales** (filtro G local; resultado = último informe oficial de cada condición, intentos fallidos conservados en sus carpetas):
+
+| Benchmark | Estrategia | Generaciones | No aplicables (G) | Aplicables | `resolved` (aplicado) | `not_resolved` (aplicado) | No concluyentes |
+|---|---|---|---|---|---|---|---|
+| Verified | bm25 | 7 | 3 | 4 | 3 | 1 | 0 |
+| Verified | hybrid | 7 | 3 | 4 | 2 | 2 | 0 |
+| Verified | semantic | 7 | 4 | 3 | 2 | 1 | 0 |
+| Poly | bm25 | 3 | 2 | 1 | 0 | 1 | 0 |
+| Poly | hybrid | 3 | 2 | 1 | 0 | 1 | 0 |
+| Poly | semantic | 3 | 1 | 2 | 0 | 2 | 0 |
+| Pro | bm25 | 2 | 0 | 2 | 0 | 2 | 0 |
+| Pro | hybrid | 2 | 1 | 1 | 0 | 1 | 0 |
+| Pro | semantic | 2 | 1 | 1 | 0 | 1 | 0 |
+| **Total** | | **36** | **17** | **19** | **7** | **12** | **0** |
+
+Las 19 aplicables tienen aplicación acreditada: 7 resueltas (todas Verified) y 12 aplicadas y no resueltas (4 Verified, 4 PolyBench, 4 Pro); 0 no concluyentes. Las 17 no aplicables no se evalúan funcionalmente (G). El piloto no se cierra todavía: pendiente revisar los resultados.
+
+### Cierre experimental del piloto (2026-11-27)
+
+**Cierre experimental de la muestra original de 12 tareas y 36 generaciones.** No se añaden generaciones ni evaluaciones. De las 36 generaciones, 19 son aplicables localmente (filtro G) y 17 no aplicables; las 19 aplicables tienen informe oficial y aplicación acreditada: **7 `resolved`** (todas Verified) y **12 `not_resolved`** (4 Verified, 4 PolyBench, 4 Pro); **0 no concluyentes**. La tabla definitiva por benchmark y estrategia es la de «Reevaluación de las 4 condiciones de PolyBench con el lanzador de compatibilidad». Los reintentos y sondas no son generaciones (no existe ningún `generation.json` fuera de `p1_run_search_replace_final/conditions/`; 76 registros funcionales de intento corresponden a 19 condiciones) y el control positivo de PolyBench (`poly_control/`, parche de referencia) queda excluido de las estadísticas. Experimento principal intacto (instantáneas con 0 diferencias tras cada ejecución).
+
+**`run_label` repetidos (auditoría).** 16 `run_label` aparecen dos veces: en `remaining16_attempt0_wrong_python/` (lanzamiento con el Python del sistema, sin `docker`: `ModuleNotFoundError` en 1–2 s por condición; la carpeta solo contiene los 16 JSON, `run.log` y `started.txt`) y en `remaining16/` (relanzamiento con `.venv`, que no llevaba sufijo `-rN`). **No hay colisión:** en el primer intento ningún evaluador llegó a ejecutarse (no se crearon contenedores ni logs con esa etiqueta) y cada intento escribe en su propia carpeta, de modo que el par (carpeta, `run_label`) es único (verificado: 0 repeticiones dentro de una misma carpeta). El resto de intentos usan sufijos distintos (`-r2` … `-r9`, `-rc1` … `-rc3`, `-rp1`).
+
+**Higiene (auditoría).** Los logs que el evaluador de PolyBench escribió en `run_logs_python/` (raíz) se movieron a `pilot_p1_runs/p1_functional_smoke/poly_evaluator_run_logs/` con `ORIGEN.txt` (procedencia y fechas conservadas); `pilot_p1/functional.py` se restauró a saltos de línea LF (391 CRLF convertidos; contenido idéntico salvo CR y AST idéntico; sin cambios lógicos).
+
+**Conservación de la evidencia (propuesta; ejecutada después: ambas carpetas se versionaron completas y anonimizadas en el commit `999433c`).** `pilot_p1_runs/` está en `.gitignore`. Revisión previa de datos sensibles sobre sus 1 921 ficheros: sin claves, tokens ni credenciales (0 coincidencias de claves de Google/OpenAI/GitHub/HF/AWS, `Bearer`, claves privadas); los correos que aparecen son autores del código de terceros y configuraciones regionales; no hay datos corporativos; sí aparece el nombre de usuario de Windows en rutas absolutas (83 ficheros). Propuesta: versionar solo `pilot_p1_runs/p1_run_search_replace_final/` (1,2 MB: generaciones, parches, aplicabilidad) y un subconjunto de `p1_functional_smoke/` (≈1,6 MB: JSON por condición, informes `*_result.json`, `container_log.txt`, drivers, sondas), con `git add -f` o excepciones en `.gitignore`, dejando fuera los logs voluminosos (`test_output.txt`, `tfm_stdout.log`, `stdout.log`; ≈3,2 MB) y las carpetas de fases anteriores y el `worktree_scikit_13439` (15,8 MB); opcionalmente archivar el conjunto completo (≈6 MB) en un `.zip` fuera del control de versiones. Anonimizar antes las rutas con el usuario de Windows si se publica.
+
+### Mejora de la reproducibilidad del piloto (2026-11-27)
+
+Segundo commit sobre la rama `pilot-p1-functional-closure`; sin generaciones ni evaluaciones nuevas y sin modificar resultados ni el experimento principal. Añadido: dependencias de ambos entornos (`reproducibility/pilot-p1/requirements-*.txt`, Python 3.14.4 y 3.11.9), guía `docs/reproducibility-pilot-p1.md` (versiones de Windows, Podman 6.0.2 y WSL 2.7.3.0, modelo y parámetros, evaluadores externos con repositorios y commits exactos y sus modificaciones de compatibilidad, correcciones de Windows/Podman, tests antiguos y su relación con el protocolo O1/E1, información no recuperable), registro de digests de imágenes (`image-digests.md`: 4 IDs verificados durante las ejecuciones y 10 actuales), `pilot_p1/run_generation.py` (lanzador reconstruido; solo `check` ejecutado: reproduce `manifest_core_sha256 f6751ffa…`), `pilot_p1/final_table.py` (reconstruye la tabla; verificado: coincide exactamente con la tabla definitiva, 36 / 17 / 19 / 7 / 12 / 0) y tests (`test_p1_final_table` 5, `test_p1_run_generation` 6). Rutas personales de `docs/commands.md` sustituidas por rutas genéricas. No recuperable: el script histórico de generación, los parámetros de muestreo (no se fijaron) y los IDs de 6 imágenes en el momento de las ejecuciones.
+
+### Preparación de la ampliación del piloto a 50 tareas (2026-11-28)
+
+Sin llamadas a la API, sin descargas ni eliminación de imágenes y sin evaluaciones funcionales; muestra original y artefactos originales intactos. Protocolo, rondas anidadas (20: 12/5/3, 30: 17/7/6, 50: 29/12/9), orden de evaluación, regla de parada del 1 de diciembre y gestión secuencial de imágenes en `docs/extension-pilot-p1.md`. Adaptados con compatibilidad `select_tasks.py`, `run_generation.py` y `final_table.py` (salida original idéntica byte a byte) y añadidos `replay_validation.py`, `image_plan.py`, `pilot_p1/data/extension_selection.json` y `tests/test_p1_extension.py`. Validación sin API: la conversión SEARCH/REPLACE → diff y el filtro G rehechos sobre las 36 respuestas conservadas, en `pilot_p1_runs/p1_run_validation_replay`, **coinciden con los históricos en las 36 condiciones** (prompts, respuestas, métricas de formato, conversión y parches idénticos byte a byte; `applicability.json` idéntico salvo la duración medida en 19; los 19 aplicables y los 17 no aplicables coinciden). Pendiente de autorización: generaciones nuevas (clave de API y gasto).
+
+### Ampliación: generación de las 114 condiciones, no iniciada por falta de clave de API (2026-11-28)
+
+Autorizadas las 114 generaciones y el gasto, se hizo un commit de la preparación (`17b2d07`), se añadió el lanzador autónomo y reanudable `pilot_p1/run_extension.py` (prueba con 3 condiciones, vigilancia de versión del modelo y de consumo, filtro G y tablas de aplicabilidad; 10 tests con orquestador falso) y se lanzó en la terminal del usuario. Terminó de inmediato por `config_error`: no hay clave de API (`GEMINI_API_KEY`/`GOOGLE_API_KEY`) en el proceso, en las variables de usuario ni de máquina, ni en la sesión de la terminal; no existe `.env`. Incidencia técnica: bloqueo de configuración, sin ninguna llamada a la API y sin generaciones. Pendiente: que el usuario defina la clave en su sesión y relance el mismo comando (reanudable).
+
+### Ampliación: incidencia de las 3 primeras generaciones y correcciones (2026-11-28)
+
+Lanzada la ejecución con la clave, se generaron las 3 condiciones de `django__django-10880` (bm25: `MAX_TOKENS`, 4.092 tokens de texto libre; hybrid: `MAX_TOKENS`, sin texto; semantic: `STOP`, 12 tokens, sin texto; aviso del SDK por partes `function_call`; razonamiento 0) y el lanzador se detuvo por un criterio de prueba demasiado estricto. Diagnóstico solo con artefactos (sin nuevas llamadas): comportamiento del modelo, no del lanzador ni de la configuración (mismo cliente, parámetros, prompt y `model_version` que el piloto); el cliente descartaba las partes no textuales. Corregido sin tocar la petición: registro de partes de la respuesta, validación técnica de la prueba, umbral de control del 40 % desde 10 condiciones (no excluye resultados). Las 3 generaciones se conservan sin regenerar; su evidencia de partes no se registró y no es recuperable sin repetir la llamada (no autorizada). Detalle en `docs/extension-pilot-p1.md`.
+
+### Ampliación a 50 tareas: generación y aplicabilidad completadas (2026-11-28)
+
+Ejecución autónoma (`pilot_p1.run_extension`) de las 114 condiciones de las 38 tareas nuevas (run `pilot_p1_runs/p1_run_extension_50`), con conversión y filtro G; la muestra original de 12 tareas permanece cerrada y se informa por separado. **Pendiente: la evaluación funcional de las 54 condiciones aplicables.**
+
+| Conjunto | Generaciones | Aplicables (filtro G local) | No aplicables |
+|---|---|---|---|
+| Piloto original (12 tareas) | 36 | 19 (52,8 %) | 17 |
+| Ampliación (38 tareas) | 114 | 54 (47,4 %) | 60 |
+| **Total SEARCH/REPLACE (50 tareas)** | **150** | **73 (48,7 %)** | **77** |
+
+**Contraste de las cifras con los artefactos** (`generation.json`, `applicability.json`, `conversion.json` y `p1_extension_logs/`): coinciden 36/19, 114/54, 150/73/77 y los porcentajes; **846.520 tokens** (entrada 775.755, salida 70.765, razonamiento 0; la estimación previa era ≈ 913 k: −7 % en total, pero la salida real superó en un 34 % la estimada, 70,8 k frente a ≈ 53 k); **`model_version` `gemini-3.5-flash-lite` en las 114** (la misma que declaró el piloto); 0 `generation_failed.json`; 54 aplicables = 54 evaluaciones funcionales pendientes. **Matices que no figuran en «sin fallos de ejecución» (no son discrepancias numéricas):**
+- 10 condiciones necesitaron más de un intento de API (reintentos de errores transitorios 429/503 resueltos dentro de la política del protocolo).
+- Anomalías de salida conservadas sin repetir ni excluir: **14 `empty_response` (12,3 %)** y **4 `MAX_TOKENS` (3,5 %)** (15 sin respuesta útil en total, 13,2 %), frente a 1/36 (2,8 %) y 0/36 en el piloto. De las 111 condiciones con partes registradas, 103 partes son de texto y 3 de `function_call`; las 3 primeras condiciones (`django-10880`) no tienen partes registradas (TI-009). El umbral de control del 40 % no se activó.
+- Causas de las 60 no aplicables según `conversion.json` (**descriptivo y preliminar; el análisis causal queda pendiente**): `parse_error` 41, `search_not_found` 17, `empty_diff` 2; todas con categoría `model_output_error`.
+- Línea base de la comparación: 9/150 parches originales (unified diff) aplicables = 6,0 %.
+- El desglose de aplicabilidad por estrategia, benchmark y ronda está generado (`pilot_p1_runs/p1_extension_logs/applicability_tables.md`) pero **aún no se ha auditado**.
+
+**Precauciones de interpretación:**
+1. **No atribuir causalmente al formato SEARCH/REPLACE** el incremento de aplicabilidad del 6,0 % al 48,7 %: los procedimientos de comprobación y los momentos de ejecución difieren.
+2. Aplicabilidad local (`git apply --check`) y resolución funcional son cosas distintas; solo la segunda se mide con los evaluadores oficiales.
+3. La misma `model_version` declarada **no garantiza** que el servicio haya permanecido internamente inalterado (la ampliación se generó ≈ 2 semanas después del piloto).
+4. Las generaciones anómalas se conservan, sin repetirlas ni excluirlas.
+5. Las condiciones experimentales no se modifican tras observar los resultados.
+
+### Ampliación: lanzador de evaluación funcional y primera tarea real (2026-11-28)
+
+Preparado `pilot_p1/run_extension_eval.py` (autónomo, reanudable, control de `C:` y del hueco interno del disco virtual de Podman, registro de imágenes con id y digests, eliminación opcional solo de las descargadas por él). Pendientes confirmados contra `applicability_tables.md`: 7 / 12 / 35 condiciones por ronda (54; acumuladas 7, 19, 54). Primera tarea real, `psf__requests-2931` (ronda 20): `c01-2f48e580-bm25-E1` → `not_resolved`, aplicación acreditada, 64,7 s, imagen descargada de 1,24 GB (de 8,88 a 7,64 GB libres). Sin llamadas a Gemini; resultados y evidencias en `pilot_p1_runs/p1_extension_functional/`.
+
+### Ampliación: primer lanzamiento nocturno de la evaluación funcional, detenido por caída de Podman (2026-11-28)
+
+Evaluadas 2 de las 54 condiciones (`c01-2f48e580-bm25-E1` de `psf__requests-2931` y `c03-c0ecedb8-bm25-E1` de `astropy__astropy-13398`: ambas `not_resolved` con aplicación acreditada, 64,7 s y 108 s). Tras la segunda, `podman images` falló y el lanzador se detuvo; Podman seguía sin responder al diagnosticar. Resultados y registros guardados; la imagen de `requests-2931` se había registrado y eliminado correctamente (id y digests antes del `rmi`) y la de Astropy no se registró. Corregido con reintentos limitados de las consultas de solo lectura y reconciliación del registro al reanudar (detalle en `docs/extension-pilot-p1.md`, apartado 8). Pendiente: recuperar Podman y relanzar (52 condiciones).
+
+Actualización (2026-11-28): WSL actualizado de 2.7.3.0 a 3.0.5.0 (Podman 6.0.2 sin cambios) por un aviso de incompatibilidad notificado por el usuario; Podman responde y quedan 52 condiciones pendientes (5 en la ronda 20, 12 en la 30 y 35 en la 50). La causa de la caída no está demostrada.
+
+### Ampliación: infraestructura restablecida y tarea `keras-19201` evaluada (2026-11-28)
+
+Causa y arreglo de los contenedores que no arrancaban tras WSL 3.0.5.0 en TI-010 (`pids_limit = 0` en la VM; reversión documentada). Evaluadas con el lanzador corregido las 3 condiciones aplicables de `keras-team__keras-19201` (ronda 20): las tres `evaluator_apply_failed` (`patch_applied=False`, `generation=True`, rechazo efectivo del parche por el evaluador oficial, a pesar de ser aplicables en el filtro G local). El parche del modelo modifica `keras/backend/jax/distribution_lib_test.py`, el mismo fichero que el test patch, que PolyBench aplica antes; es coherente con un conflicto entre ambos, pero no se ha verificado con la salida del evaluador. Se conservan los 3 intentos fallidos previos de infraestructura (contenedor residual). Quedan 49 evaluaciones pendientes.
+
+### Auditoría de validez del experimento downstream original y reevaluaciones aisladas (2026-11-28)
+
+**Auditoría (solo lectura; cerrada).** Se revisaron los diagnósticos, los logs oficiales y el código de evaluación para decidir si las correcciones de P1 afectaban a los resultados originales (141 `invalid_patch`, 7 `not_resolved`, 2 `resolved`). Detalle, tablas y estados (demostrado / hipótesis / pendiente): `docs/downstream-patch-diagnostics.md` §16. Conclusión: **no cambia ninguna cifra**; sí cambia la lectura de los 7: **6 aplicados oficialmente sin resolver y 1 localmente aplicable pero rechazado por el evaluador oficial**. Desglose completo: 141 no aplicables localmente · 1 rechazado por el evaluador oficial · 6 aplicados oficialmente sin resolver · 2 resueltos.
+
+**Reevaluaciones aisladas (una ejecución cada una; sin llamadas a Gemini, sin descargar imágenes, sin regenerar ni modificar parches).**
+
+| Condición | Resultado oficial | Evidencia |
+|---|---|---|
+| `pytest-dev__pytest-5809` / BM25, parche **definitivo** conservado (el evaluado en octubre era otra versión del fichero, distinta solo en el número de línea de un hunk) | `resolved`; aplicado, 33 s | sha256 disco `e1586692…13a1`, LF `bb21d212…1e38`; `report.json` y logs en `reproducibility/original-audit/pytest-5809-bm25/` |
+| `keras-team__keras-19201` / semantic, parche original | `not_resolved`; **no aplicado** (`patch_applied=false`, `generation=true`) | sha256 disco `373bdabc…b8c5`, LF `bf87352a…7a0e`; `reproducibility/original-audit/keras-19201-semantic/` |
+
+**Trazabilidad.** Antes de ejecutar se guardó un manifiesto SHA-256 de 21 ficheros originales (logs de PolyBench y SWE-bench, `patch.diff`, `downstream_results_final.jsonl`); después se verificó que **ninguno cambió**. Las ejecuciones escribieron solo en `pilot_p1_runs/original_recheck_keras19201/` y `…_pytest5809/` (locales, sin versionar); la copia anonimizada con hashes está en `reproducibility/original-audit/`. No quedaron contenedores. **Tablas, figuras y scripts del pipeline no se han modificado**; lo que debe actualizarse en la memoria está en §16.2 del documento de diagnóstico. El efecto de `response.strip()` sobre las respuestas antes de guardarlas **sigue sin cuantificarse**.
+
+Incidencia asociada: `docs/technical-issues.md` TI-011. Procedimiento: `docs/reproducibility-pilot-p1.md` §12. No se abre S1 ni se hacen más reevaluaciones del experimento original; se vuelve al bloqueo de OpenLibrary de la ampliación de P1.
+
+### Ampliación: bloqueo de OpenLibrary-910b0857 y precarga de imágenes por la CLI (2026-11-28)
+
+`c15-f0faed4d-bm25-E1` (ronda 30) fallaba por infraestructura (3 intentos, 01:05–01:08 UTC): el evaluador de Pro no obtenía la imagen y el error de descarga del SDK no se registraba. El lanzador precarga ahora las imágenes de Poly y Pro con `podman pull` (3 intentos, salida real guardada, espacio comprobado, registro y eliminación segura conservados); detalle y tests en `docs/technical-issues.md` TI-012. Primera comprobación real con c15: la precarga muestra la causa real, que es independiente del SDK: `unpacking failed … insufficient UIDs or GIDs available in user namespace (requested 120012366)` (rango subuid de la VM de 1 000 000). El lanzador se detuvo (salida 3) tras 3 intentos sin consumir intentos de evaluación y sin dejar imagen parcial; pendiente de autorización cambiar la configuración de la VM. No se ha modificado ningún parche, evaluador, resultado ni criterio; sin llamadas a Gemini.
+
+### Cierre de la extensión P1: 73 condiciones evaluadas y auditadas (2026-11-28)
+
+La evaluación funcional de la ampliación terminó (7 tareas finales: 14 `not_resolved` y 3 `resolved`) y se hizo una auditoría final de solo lectura: **73 condiciones aplicables (G), 73 con resultado, 0 pendientes, sin duplicados, inconsistencias, evidencias ausentes ni fallos de trazabilidad** (parche en disco ↔ `applicability.json` ↔ evidencia). Resultado global: **23 `resolved`, 46 `not_resolved`, 3 `evaluator_apply_failed` (keras-19201; conflicto con el test patch solo como hipótesis) y 1 `apply_undetermined` (se mantiene indeterminada)**; denominadores 150 generadas, 73 aplicables, 72 con aplicación concluyente y 69 aplicadas oficialmente (tasas de resolución: 15,3 %, 31,5 %, 31,9 % y 33,3 %). Desgloses por estrategia, benchmark, muestra y ronda, incidencias (9 intentos fallidos de infraestructura en 5 condiciones, todas clasificadas), cambios de entorno y limitaciones: `docs/extension-pilot-p1.md` §9. Datos: `reproducibility/pilot-p1/extension-pooled-results.csv`, `audit_extension_final.py` y `extension-final-audit.txt`.
+
+**Imagen sobrante de `langchain-5609` eliminada.** Tras comprobar que sus 3 condiciones (`c31-3b71ff81`) estaban clasificadas con evidencia guardada y que no quedaban pendientes, el lanzador (`--remove-downloaded`, sin evaluar nada) eliminó `ghcr.io/…/langchain-ai__langchain-5609:latest` (`rc=0`, 10,4 GB, id `d8bdb57e94db`, digest `sha256:9a50d3a9…`); el lanzador solo había quitado antes la etiqueta `polybench_python_…`. Registro de imágenes: 28 entradas, 28 eliminadas. Las imágenes del Nivel 2 y `hello` se conservaron en ese momento (el Nivel 2 se eliminó después, ver TI-013; queda `hello`); sin compactar el disco virtual ni modificar código, parches o resultados.
+
+**Evidencia publicable de la ampliación preparada (2026-11-28).** `reproducibility/pilot-p1-extension/`: 1290 ficheros (114 generaciones, 54 evaluaciones y sus logs; 12 MB), anonimizada con el criterio de la muestra original (solo el usuario de Windows en 105 ficheros de texto; parches, respuestas, prompts, informes y `dataset.csv` tal cual) y con `ANONIMIZACION_SHA256.txt` (0 discrepancias). Sin credenciales ni datos del autor; cobertura de las 54 condiciones y coherencia con el CSV y con las cifras auditadas comprobadas. Originales intactos; sin commit.
+
+**Imágenes del Nivel 2 eliminadas (2026-11-28).** Con 0 condiciones pendientes y los resultados conservados, se eliminaron las 7 imágenes restantes (10 referencias, `rc=0`, sin `-f` ni `prune`); queda `hello`. IDs, digests y tamaños en `_logs/ti013_nivel2_antes_de_eliminar.json`. Dentro de la VM se liberaron 17,27 GiB (usado 21,27 → 4,00 GiB); `C:` libre sin cambios (4,41 GiB) porque el disco virtual no se compactó. Detalle en `docs/technical-issues.md` TI-013.
+
+## Análisis pareado de la evaluación downstream: estrategias y procedimiento (2026-11-28)
+
+**Alcance.** Complemento del análisis de recuperación del 24 de noviembre, con su misma metodología general. Contrasta si la aplicabilidad local, la aplicación oficial y la resolución difieren entre BM25, UniXcoder y RRF, y compara el experimento original con SEARCH/REPLACE (mismas 150 condiciones). El objeto principal del TFM sigue siendo la recuperación de contexto; la tarea descendente es una comprobación bajo condiciones controladas, no un agente de programación (`docs/pendientes-memoria-entrega3.md`). No repite experimentos, no ejecuta modelos y solo lee resultados existentes; **no repite ni modifica el análisis de recuperación** (`retrieval-paired-tests*.csv` y `statistical_analysis.py` quedan intactos; SHA-256 comprobados antes y después).
+
+**Carácter exploratorio.** No prerregistrado: los recuentos descriptivos se conocían antes de fijar el diseño. Los IC no están ajustados por multiplicidad.
+
+**Metodología.**
+
+- Unidad de análisis: la tarea (50 tareas pareadas en cada contraste), con las 3 estrategias como bloque. Criterios, sobre las **150 condiciones generadas**: **resolución** (`resolved`; primario); **aplicabilidad local** (el parche supera el filtro local) y **aplicación oficial** (`resolved` o `not_resolved`: el evaluador oficial aplicó el parche) como secundarios. Denominadores: 150 generadas, 73 aplicables según el filtro local, 72 con aplicación concluyente y 69 aplicadas oficialmente.
+- **Única adaptación respecto al 24 de noviembre: McNemar exacto en lugar de Wilcoxon**, porque los resultados son binarios (0/1 por tarea y estrategia). Es la prueba exacta bilateral sobre los **pares discordantes** (tareas en que una estrategia tiene éxito y la otra no): binomial con p = 0,5; las tareas concordantes no aportan información. **Si no hay pares discordantes se registra p = 1.** La columna `p_min_exact` da el menor p alcanzable con ese número de discordantes (2·0,5^n) y documenta la potencia.
+- Diferencia de proporciones A − B por tarea, con IC 95 % por bootstrap pareado (10.000 remuestreos de tareas, `numpy.random.default_rng(42)`, percentil 2,5–97,5, mismas funciones que el análisis de recuperación) y V/D/E = tareas en que A gana / pierde / empata (victorias y derrotas son los pares discordantes).
+- Pares y orden como en el análisis de recuperación: BM25–UniXcoder, BM25–RRF, RRF–UniXcoder. Holm y α = 0,05.
+- **Familias de contrastes para Holm.** (a) *Estrategias:* familia **primaria** de los 3 contrastes de resolución (m = 3) y familia **secundaria** de los 6 de aplicabilidad local y aplicación oficial (m = 6); la columna `p_holm_all9` aplica Holm sobre los 9, la convención de «familia completa» del 24 de noviembre, como comprobación conservadora. Separar el criterio primario evita que se penalice por contrastes secundarios. (b) *Procedimiento (original frente a SEARCH/REPLACE):* una única familia de 12 contrastes (3 criterios × [3 McNemar exactos por estrategia + 1 contraste global por tarea]).
+- **Original frente a SEARCH/REPLACE, respetando la agrupación por tarea.** Las 3 condiciones de una tarea no son independientes, así que no se aplica McNemar sobre las 150 condiciones agrupadas. Por estrategia se usa McNemar exacto (una condición por tarea y estrategia: 50 pares independientes entre tareas). El contraste global trabaja a nivel de tarea: la diferencia de proporciones de éxito por tarea (SEARCH/REPLACE − original, en tercios) con media, IC bootstrap de tareas, V/D/E por tarea y **Wilcoxon** (como el 24 de noviembre). Para el original, la aplicación oficial sigue la auditoría: aplicadas = `resolved` o `not_resolved` salvo `keras-19201`/semantic (rechazada por el evaluador).
+- **Condición indeterminada** (`apply_undetermined`, OpenLibrary-910b0857, RRF): cuenta como **ausencia de aplicación y de resolución confirmadas, no como fallo funcional demostrado**. Sensibilidad en 4 escenarios: principal (0/0); aplicada y no resuelta (resultado comunicado por el evaluador); tarea excluida (n = 49); cota superior (aplicada y resuelta, no observada).
+- **Sensibilidad de Pro (original):** las 2 condiciones de Pro del original (aplicación oficial inferida, no acreditada) se reanalizan como aplicadas (principal) y como no aplicadas.
+- **Descriptivos por benchmark e IC:** razones con IC por bootstrap de **tareas** (las condiciones de una tarea se remuestrean juntas); no se usan IC de Wilson como si las 150 condiciones fueran independientes.
+- **Relación recuperación–resultados:** descriptiva y exploratoria, sin contrastes ni p-valores: F1 a K = 10 (fichero y línea, como el 24 de noviembre) por grupo de resultado y por estrato F1 = 0 / F1 > 0, con IC bootstrap de tareas.
+- **Identidad del contexto.** Antes de comparar procedimientos se comparó, condición a condición, el contexto proporcionado al modelo: **el bloque de contexto recuperado es idéntico en las 150 condiciones** (10 fragmentos en todas), igual que el preámbulo; las instrucciones difieren en las 150 por diseño; el enunciado de la incidencia es idéntico en 42 y difiere solo en caracteres CR en las otras 108 (36 tareas; los prompts originales los conservan y los de SEARCH/REPLACE no).
+- Implementación: `src/evaluation/downstream_paired_analysis.py`, que importa `holm_adjust`, `bootstrap_indices`, `bootstrap_ci` y `wilcoxon_test` de `statistical_analysis.py`; pruebas: `tests/test_downstream_paired_analysis.py` (25). Salidas nuevas: `results/tables/downstream-paired-tests.csv`, `downstream-sensitivity-indeterminate.csv`, `downstream-procedure-comparison.csv`, `downstream-procedure-sensitivity.csv`, `downstream-by-benchmark.csv`, `downstream-retrieval-relation-groups.csv`, `downstream-retrieval-relation-strata.csv`, `downstream-context-identity.csv` y `downstream-paired-tests-meta.json` (semilla, parámetros, SHA-256 de las entradas, familias, limitaciones y versiones). Comandos en `docs/commands.md`.
+
+**Resultados: estrategias.** Proporción sobre las 50 tareas por estrategia (cada tarea aporta una condición): resolución BM25 0,20 (10/50), UniXcoder 0,16 (8/50), RRF 0,10 (5/50); aplicabilidad local BM25 0,56, UniXcoder 0,44, RRF 0,46; aplicación oficial BM25 0,54, UniXcoder 0,42, RRF 0,42. Δ = diferencia de proporciones (A − B); V/D/E por tarea; Holm por familia (m = 3 para la resolución, m = 6 para los secundarios).
+
+| Criterio | Comparación (A vs B) | Δ (A−B) | IC 95 % | V/D/E | p bruto | p Holm (familia) | p Holm (9) |
+|---|---|---|---|---|---|---|---|
+| resolución | BM25 vs UniXcoder | +0,04 | [−0,08; +0,16] | 6/4/40 | 0,754 | 0,906 | 1,000 |
+| resolución | BM25 vs RRF | +0,10 | [+0,02; +0,20] | 5/0/45 | 0,0625 | 0,188 | 0,563 |
+| resolución | RRF vs UniXcoder | −0,06 | [−0,16; +0,04] | 2/5/43 | 0,453 | 0,906 | 1,000 |
+| aplic. local | BM25 vs UniXcoder | +0,12 | [−0,04; +0,28] | 12/6/32 | 0,238 | 1,000 | 1,000 |
+| aplic. local | BM25 vs RRF | +0,10 | [−0,02; +0,24] | 8/3/39 | 0,227 | 1,000 | 1,000 |
+| aplic. local | RRF vs UniXcoder | +0,02 | [−0,12; +0,18] | 8/7/35 | 1,000 | 1,000 | 1,000 |
+| aplic. oficial | BM25 vs UniXcoder | +0,12 | [−0,04; +0,28] | 12/6/32 | 0,238 | 1,000 | 1,000 |
+| aplic. oficial | BM25 vs RRF | +0,12 | [0,00; +0,26] | 9/3/38 | 0,146 | 0,876 | 1,000 |
+| aplic. oficial | RRF vs UniXcoder | 0,00 | [−0,16; +0,16] | 8/8/34 | 1,000 | 1,000 | 1,000 |
+
+- **Ningún contraste alcanza significación tras Holm** (menor p ajustado: 0,188). El IC sin ajustar excluye el cero solo para BM25 frente a RRF en la resolución (Δ = +0,10; 5 victorias, 0 derrotas); sin corregir su p exacto es 0,0625, el **mínimo alcanzable con 5 discordantes**, de modo que ese contraste no podía ser significativo ni siquiera sin corrección.
+- **Baja potencia.** Solo 14 de las 50 tareas se resuelven con alguna estrategia y 36 con ninguna (no aportan información a los contrastes); los discordantes de la resolución son 10, 5 y 7 (`p_min_exact` 0,002, 0,0625 y 0,0156). Un resultado no significativo no demuestra equivalencia.
+- **Sensibilidad de la condición indeterminada.** En los 4 escenarios no cambia la significación de ningún contraste y no invierte ninguna diferencia no nula. Solo se mueven los p de los contrastes con RRF: en la resolución, BM25 frente a RRF pasa de 0,0625 (principal, aplicada-no-resuelta y excluida) a 0,219 en la cota superior; en la aplicación oficial, BM25 frente a RRF pasa de 0,146 a 0,227 si se cuenta como aplicada. La conclusión (sin diferencias demostradas entre estrategias) es robusta a este tratamiento.
+
+**Resultados: original frente a SEARCH/REPLACE (150 condiciones emparejadas, mismo contexto).** Proporciones sobre las 50 tareas por estrategia; «global» = proporción sobre las 150 condiciones, con la tarea como unidad (diferencia de proporciones por tarea; V/D/E por tarea). Holm sobre la familia de 12.
+
+| Criterio | Alcance | Original | SEARCH/REPLACE | Δ (SR−orig.) | IC 95 % | V/D/E | Prueba | p bruto | p Holm |
+|---|---|---|---|---|---|---|---|---|---|
+| resolución | BM25 | 0,04 | 0,20 | +0,16 | [+0,06; +0,28] | 9/1/40 | McNemar | 0,0215 | 0,043 |
+| resolución | UniXcoder | 0,00 | 0,16 | +0,16 | [+0,06; +0,26] | 8/0/42 | McNemar | 0,0078 | 0,023 |
+| resolución | RRF | 0,00 | 0,10 | +0,10 | [+0,02; +0,18] | 5/0/45 | McNemar | 0,0625 | 0,0625 |
+| resolución | global | 0,013 | 0,153 | +0,140 | [+0,067; +0,220] | 14/1/35 | Wilcoxon | 0,0013 | 0,0053 |
+| aplic. local | BM25 | 0,06 | 0,56 | +0,50 | [+0,36; +0,64] | 25/0/25 | McNemar | 6·10⁻⁸ | 7·10⁻⁷ |
+| aplic. local | UniXcoder | 0,04 | 0,44 | +0,40 | [+0,26; +0,54] | 20/0/30 | McNemar | 2·10⁻⁶ | 2·10⁻⁵ |
+| aplic. local | RRF | 0,08 | 0,46 | +0,38 | [+0,24; +0,52] | 20/1/29 | McNemar | 2·10⁻⁵ | 1,3·10⁻⁴ |
+| aplic. local | global | 0,060 | 0,487 | +0,427 | [+0,327; +0,527] | 35/1/14 | Wilcoxon | 2·10⁻⁷ | 2·10⁻⁶ |
+| aplic. oficial | BM25 | 0,06 | 0,54 | +0,48 | [+0,34; +0,62] | 24/0/26 | McNemar | 1·10⁻⁷ | 1,3·10⁻⁶ |
+| aplic. oficial | UniXcoder | 0,02 | 0,42 | +0,40 | [+0,26; +0,54] | 20/0/30 | McNemar | 2·10⁻⁶ | 2·10⁻⁵ |
+| aplic. oficial | RRF | 0,08 | 0,42 | +0,34 | [+0,20; +0,48] | 18/1/31 | McNemar | 8·10⁻⁵ | 3,8·10⁻⁴ |
+| aplic. oficial | global | 0,053 | 0,460 | +0,407 | [+0,307; +0,507] | 34/1/15 | Wilcoxon | 3·10⁻⁷ | 2,5·10⁻⁶ |
+
+- **La mejora de la aplicabilidad es grande y muy consistente en las tres estrategias** (casi todas las discordancias a favor de SEARCH/REPLACE). En la resolución es significativa tras Holm para BM25, UniXcoder y el contraste global, y no para RRF (5 discordantes: p mínimo 0,0625).
+- **No se atribuye al formato de salida.** La comparación mide el efecto conjunto del cambio de procedimiento: prompt (instrucciones nuevas), formato SEARCH/REPLACE con conversión determinista a diff en lugar de un diff escrito por el modelo, filtro de aplicación (G en lugar del `git apply --check` original), caracteres CR del enunciado en 36 tareas, momento de la generación y entorno. No existe un brazo que cambie solo el formato.
+- **Sensibilidad de Pro (original).** Si las 2 condiciones de Pro del original (aplicación oficial inferida) se tratan como no aplicadas, la aplicación oficial del original en RRF baja de 0,08 a 0,04 (Δ de +0,34 a +0,38) y la global de 0,053 a 0,040 (Δ de +0,407 a +0,420); no cambia la significación de ningún contraste.
+
+**Resultados descriptivos por benchmark** (SEARCH/REPLACE; original entre paréntesis). IC 95 % de la resolución sobre lo generado por bootstrap de tareas. El nº de tareas es distinto (29, 12, 9) y cada benchmark tiene su evaluador: no se comparan entre sí.
+
+| Benchmark | Tareas / generadas | Aplicables locales | Aplicadas oficialmente | Resueltas | Resueltas / generadas (IC 95 %) | Resueltas / aplicadas oficialmente |
+|---|---|---|---|---|---|---|
+| Verified | 29 / 87 | 35 (6) | 35 (6) | 18 (2) | 0,207 [0,092; 0,333] (0,023) | 0,514 |
+| Poly | 12 / 36 | 22 (1) | 19 (0) | 5 (0) | 0,139 [0,056; 0,222] (0,000) | 0,263 |
+| Pro | 9 / 27 | 16 (2) | 15 (2) | 0 (0) | 0,000 [0,000; 0,000] (0,000) | 0,000 |
+| **Total** | 50 / 150 | 73 (9) | 69 (8) | 23 (2) | 0,153 [0,080; 0,240] (0,013) | 0,333 |
+
+Un IC bootstrap **degenerado** con cero eventos (Pro: [0; 0]) **no significa ausencia de incertidumbre**: refleja que ningún remuestreo de las 9 tareas contiene un evento; con una muestra tan pequeña la incertidumbre es grande. Las proporciones condicionadas (resueltas / aplicadas) tienen denominadores distintos entre estrategias y no son muestras directamente comparables.
+
+**Resultados exploratorios: recuperación y resultados descendentes** (SEARCH/REPLACE, 150 condiciones agrupadas por tarea; F1 a K = 10; descriptivo, sin contrastes). Media de F1 en los grupos «sí» / «no» y diferencia con IC bootstrap de tareas:
+
+| Resultado | F1 fichero (sí / no) | Δ [IC 95 %] | F1 línea (sí / no) | Δ [IC 95 %] |
+|---|---|---|---|---|
+| resuelta (23 / 127) | 0,306 / 0,191 | +0,115 [0,000; +0,225] | 0,213 / 0,083 | +0,130 [+0,044; +0,206] |
+| aplicable local (73 / 77) | 0,262 / 0,159 | +0,103 [+0,015; +0,189] | 0,178 / 0,032 | +0,145 [+0,079; +0,213] |
+| aplicada oficialmente (69 / 81) | 0,247 / 0,176 | +0,071 [−0,016; +0,158] | 0,161 / 0,054 | +0,107 [+0,034; +0,181] |
+
+Por estratos: a nivel de línea, resolvieron 3 de 78 condiciones con F1 = 0 (0,038) y 20 de 72 con F1 > 0 (0,278); la aplicación oficial fue 0,218 (17/78) y 0,722 (52/72). A nivel de fichero, la resolución fue 0,040 (2/50) con F1 = 0 y 0,210 (21/100) con F1 > 0. Los resultados son más frecuentes cuando la recuperación incluye parte del contexto relevante, pero **la asociación no es causal**: se mezclan estrategias, benchmarks y dificultad de las tareas, y las tablas por estrategia (`downstream-retrieval-relation-*.csv`) son aún más pequeñas.
+
+**Limitaciones.**
+
+- **No se puede verificar** que los 10 fragmentos de cada prompt sean exactamente los 10 primeros de la clasificación utilizada para calcular las métricas de recuperación: las clasificaciones no se conservaron. Solo se verifica que el contexto es idéntico entre ambos procedimientos y que hay 10 fragmentos en cada prompt.
+- Las 50 tareas proceden de 20 repositorios (hasta 3 por repositorio): la independencia entre tareas es **aproximada** y no se modela la agrupación por repositorio (un bootstrap por clúster con 20 repositorios desiguales sería inestable).
+- **Baja potencia** (pocos pares discordantes, `p_min_exact`) y carácter exploratorio y no prerregistrado; los IC no están ajustados por multiplicidad.
+- Los resultados sobre las 150 condiciones generadas y los condicionados a la aplicabilidad (73, 72, 69) no son muestras equivalentes; los segundos solo se describen, con sus denominadores.
+- La condición indeterminada y las 3 rechazadas por el evaluador (`keras-19201`) cuentan como **ausencia de resolución y de aplicación confirmadas**, no como fallo funcional demostrado; la sensibilidad no cambia las conclusiones.
+- El contraste original frente a SEARCH/REPLACE es no causal (cambios simultáneos de procedimiento y entorno), y la aplicación oficial de 2 condiciones de Pro del original se infiere pero no está acreditada.
+- La relación entre recuperación y resultados es descriptiva y exploratoria; el contexto es el mismo para ambos procedimientos, pero no se conoce el efecto individual de las restricciones del diseño (modelo ligero, K = 10, una sola generación, sin exploración, sin recuperación iterativa ni autocorrección).
+
+## Diagnóstico descriptivo de SEARCH/REPLACE: causas observables (2026-11-28)
+
+**Alcance y carácter.** Diagnóstico de solo lectura sobre las 150 condiciones SEARCH/REPLACE, con evidencias existentes; **exploratorio, post hoc, no prerregistrado y ajeno al diseño experimental original**; sin evaluaciones, modelos ni inferencia, y sin tocar resultados ni el análisis estadístico del 24 de noviembre y del 28 de noviembre. Metodología (categorías fijadas antes de contar, niveles verificada / plausible / indeterminada, excluyentes y no excluyentes), tablas, ejemplos y limitaciones: `docs/downstream-patch-diagnostics.md` §17. Código `src/evaluation/search_replace_diagnosis.py` (21 pruebas) y tablas `results/tables/p1-diagnosis-*`.
+
+**Resultados principales (denominadores entre paréntesis).**
+- **Las 77 no aplicables fallan durante la conversión de SEARCH/REPLACE a diff, no durante `git apply`** (hecho verificado: en ninguna se llegó a ejecutar `git apply`). Causas registradas: `parse_error` 52 (prosa antes o fuera de los bloques 35, respuesta vacía 15 —sin texto; 3 con una parte `function_call` que la petición no solicitaba (no declara herramientas)—, truncada 1, otro formato 1), `search_not_found` 21 (dos ausencias distintas: el texto SEARCH no está en el contexto proporcionado al modelo en los 21 y tampoco en el fichero del repositorio, contrastado con `git show`: en 18 ni normalizando espacios y en 3 solo salvo espacios; el fichero existe en los 21), `empty_diff` 3 y `ambiguous_match` 1. Las etiquetas `model_output_error`/`model_fault` del protocolo no demuestran por sí solas la causa.
+- **Las 46 aplicadas y no resueltas** (12 de la muestra original: Verified 4, Poly 4, Pro 4; 34 de la ampliación: Verified 13, Poly 10, Pro 11; esto corrige una cifra de la planificación previa): resultado observable de los tests, ningún F2P pasa 38, todos los F2P pasan con regresión P2P 3, sin resultados por test 5; regresión P2P en 7 (independiente de los F2P). La interpretación es plausible en 22 (13 con la zona correcta y lógica incorrecta o incompleta; 9 con contexto sin la zona de la referencia) e indeterminada en 24. No se atribuye ningún fallo a la recuperación solo por su F1.
+- **Casos especiales:** las 3 rechazadas (`keras-19201`) añaden en el fichero de test exactamente líneas del test patch (conflicto con el test patch: hipótesis respaldada, no demostrada); la condición indeterminada (`c15-f0faed4d-hybrid-E1`) sigue indeterminada (sin `git apply -v` en el log y error de recolección en la tarea); las 3 resueltas con F1 de línea nulo editan las mismas líneas que la referencia sin que el contexto las cubra (el F1, de ContextBench, y las líneas del parche de referencia son referencias distintas); de las 5 no resueltas con F1 de línea ≥ 0,3 (umbral operativo, no validado), 4 tienen el contexto con la zona de la referencia y un parche distinto; en Pro no hay resoluciones (0 de 16) y los campos `interface` y `requirements` del benchmark no estaban en ningún prompt.
+- **Implicaciones sin atribución causal:** no se midió el efecto individual de las restricciones del diseño (modelo ligero, K = 10, una generación, sin exploración dinámica, sin recuperación iterativa, sin autocorrección con los tests); el objetivo del TFM sigue siendo evaluar estrategias de recuperación de contexto, no construir un agente completo.
+
+**Revisión individual de las 46 aplicadas y no resueltas (2026-11-28).** Revisión cualitativa y exploratoria (post hoc, no prerregistrada, ajena al diseño original) de cada condición, hecha por un asistente de IA, sin validación independiente ni acuerdo entre revisores. Tabla `results/tables/p1-diagnosis-review.csv`, módulo `src/evaluation/review_dossiers.py` (7 pruebas) y resultados en `docs/downstream-patch-diagnostics.md` §17.8: localización correcta 10, parcial 18, otra zona 18; tipo incompleta 16, alternativa que no resuelve 16, lógica incorrecta 11, ajena 3; contexto aparentemente suficiente 16, insuficiente para la zona 12, indeterminado 18; 13 de Pro esperan símbolos o firmas nuevos (no explícitos en el enunciado en 10; inferibles del contexto, sin demostrarlo, en 4; presentes en el `interface` de Pro, omitido del prompt, en 6); 7 regresiones P2P. Las 22 interpretaciones plausibles previas se confirman (15) o se matizan (7), ninguna se contradice.
+
+**Cruce descriptivo de incompletas y alternativas (2026-11-28).** Recuento exploratorio de las 32 condiciones (16 y 16) a partir de `p1-diagnosis-review.csv`, sin tabla nueva ni contrastes (`docs/downstream-patch-diagnostics.md` §17.9). Las 13 condiciones de Pro con símbolos nuevos están todas entre ellas (9 incompletas y 4 alternativas); el contexto «insuficiente para la zona» se concentra en las alternativas (9 de 16) y 7 incompletas tienen contexto aparentemente suficiente. No se atribuye causalidad.

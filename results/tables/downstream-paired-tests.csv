@@ -1,0 +1,10 @@
+criterion,family,method_a,method_b,n_tasks,prop_a,prop_b,mean_diff,ci95_low,ci95_high,wins_a,wins_b,ties,n_discordant,p_min_exact,mcnemar_method,p_raw,p_holm,p_holm_all9,significant_holm
+resolved,primary,BM25,UniXcoder,50,0.2,0.16,0.04,-0.08,0.16,6,4,40,10,0.001953125,exact,0.75390625,0.90625,1.0,False
+resolved,primary,BM25,RRF,50,0.2,0.1,0.1,0.02,0.2,5,0,45,5,0.0625,exact,0.0625,0.1875,0.5625,False
+resolved,primary,RRF,UniXcoder,50,0.1,0.16,-0.06,-0.16,0.04,2,5,43,7,0.015625,exact,0.453125,0.90625,1.0,False
+local,secondary,BM25,UniXcoder,50,0.56,0.44,0.12,-0.04,0.28,12,6,32,18,7.62939453125e-06,exact,0.237884521484375,1.0,1.0,False
+local,secondary,BM25,RRF,50,0.56,0.46,0.1,-0.02,0.24,8,3,39,11,0.0009765625,exact,0.2265625,1.0,1.0,False
+local,secondary,RRF,UniXcoder,50,0.46,0.44,0.02,-0.12,0.18,8,7,35,15,6.103515625e-05,exact,1.0,1.0,1.0,False
+official,secondary,BM25,UniXcoder,50,0.54,0.42,0.12,-0.04,0.28,12,6,32,18,7.62939453125e-06,exact,0.237884521484375,1.0,1.0,False
+official,secondary,BM25,RRF,50,0.54,0.42,0.12,0.0,0.26,9,3,38,12,0.00048828125,exact,0.14599609375,0.8759765625,1.0,False
+official,secondary,RRF,UniXcoder,50,0.42,0.42,0.0,-0.16,0.16,8,8,34,16,3.0517578125e-05,exact,1.0,1.0,1.0,False

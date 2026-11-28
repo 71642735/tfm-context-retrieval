@@ -1,0 +1,9 @@
+{
+ "task_id": "pytest-dev__pytest-5809",
+ "patch_path": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\logs\\downstream\\pytest-dev__pytest-5809\\bm25\\patch.diff",
+ "patch_sha256_disk": "e1586692926cd1e880ff560d9cd727cf3406e4cd53b86a793d54f1b3c29613a1",
+ "patch_sha256_read_text_LF": "bb21d2127d66fb1e23a13a4fab211f64f3646b674d788706d05a8358a7201e38",
+ "resolved": true,
+ "patch_successfully_applied": true,
+ "seconds": 33.0
+}

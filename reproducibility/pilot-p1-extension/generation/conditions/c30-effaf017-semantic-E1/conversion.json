@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'I cannot produce the solution because the specific file cont'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c30-effaf017-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'I cannot produce the solution because the specific file cont'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "a4b98cfe3b31f098585fb6b305d197e20668c59b9b429a7286012159870695f9",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

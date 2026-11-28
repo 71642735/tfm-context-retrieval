@@ -1,0 +1,63 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": 429,
+      "outcome": "api_error",
+      "retryable": true
+    },
+    {
+      "attempt": 2,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c26-dd3e7a70-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:55:31.469373Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c26-dd3e7a70-semantic",
+  "prompt_sha256": "4dba7d946594889414d6bad41d7df765d743349cfa5d563a08fcb85c20178e18",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 1836,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 2,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 570,
+        "thought": false
+      },
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 1266,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "4c84846e92d65b3cdc0aff93e37672680ee8979fdea772de8d31fd179352c5aa",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:55:19.631925Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "mwaskom__seaborn-3069",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 8536,
+    "output": 450,
+    "thinking": 0,
+    "total": 8986
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c00-ad30920e-bm25-E1",
+  "external_fence_lines": 4,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: \"Let's search for files related to `Count` or aggregate SQL c\"",
+    "parseable": false
+  },
+  "response_sha256": "3d6e857ced28f4f295c93c13727a1450716e4318def35c71c703389ecd557614",
+  "synthetic": false,
+  "wraps_response": false
+}

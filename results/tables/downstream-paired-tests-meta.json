@@ -1,0 +1,62 @@
+{
+  "description": "Análisis exploratorio pareado de la evaluación downstream (SEARCH/REPLACE y experimento original). No prerregistrado: se conocían los recuentos descriptivos antes de fijar el diseño. Mantiene la metodología del análisis de recuperación del 2026-11-24 (50 tareas, bootstrap pareado, semilla 42, Holm, alfa 0,05); la única adaptación es McNemar exacto en lugar de Wilcoxon, porque los resultados son binarios.",
+  "inputs": {
+    "original_results": {
+      "file": "results/downstream_results_final.jsonl",
+      "sha256": "52ca6d51dedeb2b1b39521717ade76a0b7913d10712cd4c01c95709e34d1c30d"
+    },
+    "search_replace_results": {
+      "file": "reproducibility/pilot-p1/extension-pooled-results.csv",
+      "sha256": "e5b30feece4053d6e256902205303471f88a7b5b1f8a109962480ab4c435a6e4"
+    },
+    "retrieval_results": {
+      "file": "results/final_retrieval_results.csv",
+      "sha256": "e2a7fa0d32c3a87e16dffd4e1df50c687b6f643ac001ec3b68c8c55272483e17"
+    }
+  },
+  "seed": 42,
+  "n_bootstrap": 10000,
+  "alpha": 0.05,
+  "criteria": {
+    "resolved": "resolved (primario)",
+    "local": "aplicabilidad local (secundario)",
+    "official": "aplicación oficial: resolved o not_resolved (secundario)"
+  },
+  "denominators": "150 condiciones generadas (50 tareas x 3 estrategias); 73 aplicables según el filtro local; 72 con estado de aplicación concluyente; 69 aplicadas oficialmente",
+  "unit": "tarea (bloque de las 3 estrategias); cada contraste empareja 50 tareas",
+  "mcnemar": "exacto bilateral (binomial sobre los pares discordantes, p = 0,5); sin pares discordantes p = 1; p_min_exact = menor p alcanzable con ese número de discordantes",
+  "effect": "diferencia de proporciones (A - B) con IC percentil por bootstrap pareado de tareas; victorias/derrotas/empates = pares discordantes a favor de A, de B y concordantes",
+  "holm_families": {
+    "strategy_contrasts": "familia primaria: 3 contrastes de resolución (m = 3); familia secundaria: 6 contrastes de aplicabilidad local y aplicación oficial (m = 6); la columna p_holm_all9 aplica Holm sobre los 9 (convención de familia completa del análisis de recuperación)",
+    "procedure_comparison": "una familia de 12 contrastes: 3 criterios x (3 McNemar exactos por estrategia + 1 contraste global por tarea con Wilcoxon sobre la diferencia de proporciones por tarea)"
+  },
+  "indeterminate_condition": "apply_undetermined cuenta como ausencia de aplicación y de resolución confirmadas, no como fallo funcional demostrado; escenarios: principal: ausencia de aplicación y de resolución confirmadas (aplicación = 0, resolución = 0); aplicada_no_resuelta: aplicación = 1 y resolución = 0 (resultado comunicado por el evaluador: not_resolved); excluida: se excluye la tarea completa (n = 49); cota_superior: aplicación = 1 y resolución = 1 (cota superior, no observada)",
+  "original_official_application": "criterio de la auditoría: aplicadas = resolved o not_resolved salvo keras-19201/semantic (rechazada por el evaluador); la aplicación de las 2 condiciones de Pro se infiere pero no está acreditada (sensibilidad en downstream-procedure-sensitivity.csv)",
+  "bootstrap_descriptive": "IC por bootstrap de tareas (las condiciones de una tarea se remuestrean juntas); con 0 eventos el IC sale degenerado [0, 0] y eso NO implica ausencia de incertidumbre",
+  "context_identity": {
+    "conditions": 150,
+    "context_identical": 150,
+    "chunks_10_both": 150,
+    "preamble_identical": 150,
+    "issue_identical": 42,
+    "issue_identical_ignoring_cr": 150,
+    "instructions_identical": 0,
+    "note": "el contexto recuperado es idéntico; el enunciado difiere solo en caracteres CR (original) en algunas condiciones; las instrucciones difieren por diseño"
+  },
+  "limitations": [
+    "Las 50 tareas proceden de 20 repositorios (hasta 3 por repositorio): la independencia entre tareas es aproximada y no se modela la agrupación por repositorio.",
+    "Análisis exploratorio, no prerregistrado; los IC no están ajustados por multiplicidad y un resultado no significativo no demuestra equivalencia.",
+    "Potencia muy baja: pocos pares discordantes en la resolución (p_min_exact indica el menor p alcanzable) y 36 de las 50 tareas no resuelven con ninguna estrategia.",
+    "Los resultados condicionados a la aplicabilidad no son muestras equivalentes entre estrategias; solo se describen, con sus denominadores.",
+    "El contraste original frente a SEARCH/REPLACE mide el efecto conjunto del cambio de procedimiento (prompt, formato y conversión a diff, filtro de aplicación, fines de línea del enunciado, momento de generación y entorno); no es atribuible al formato de salida.",
+    "No se puede verificar que los 10 fragmentos de cada prompt sean exactamente los 10 primeros de la clasificación usada para calcular las métricas de recuperación (las clasificaciones no se conservaron); solo se verifica que el contexto es idéntico entre ambos procedimientos.",
+    "La relación entre recuperación y resultados es descriptiva y exploratoria, sin contrastes de hipótesis.",
+    "Un IC bootstrap degenerado con cero eventos no implica ausencia de incertidumbre."
+  ],
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  }
+}

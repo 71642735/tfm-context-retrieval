@@ -1,0 +1,53 @@
+{
+  "cond_id": "c11-26723e00-hybrid-E1",
+  "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "method": "hybrid",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-hybrid-E1-rc1",
+  "outcome_reported": "not_resolved",
+  "classified": "apply_undetermined",
+  "apply_status": "unknown",
+  "evidence_sufficient": false,
+  "reasons": [
+    "apply_status no acredita aplicacion ni rechazo (unknown o no valido)"
+  ],
+  "notes": [],
+  "apply_evidence": null,
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-hybrid-E1-rc1",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "8b4e4a77bb6ddf2c29f91a2a63b5c02b862126b1c4e84f8e6968dac369e782dd",
+      "base_commit": "20ec92728004bc94729ffc08cbc483b7496c0c1f",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "ae04b858a00618d624ad84698976a126cd13d74a44c5f026390e2739518849dd",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\c11hybrid_capture1\\logs\\pro\\p1-real-20261113T114428Z-3dc279d3-c11-26723e00-hybrid-E1-rc1\\container_log.txt",
+      "container_patch_sha256": "167ca03993cdc7664a5b4f73ee39a9884a68705146a8ae89ffee505cb801b480",
+      "container_patch_identical_to_original": false,
+      "apply_observation": {
+        "applied": true,
+        "reason": "todas las secciones del parche constan como aplicadas y sin errores",
+        "sections_expected": 1,
+        "files_expected": [
+          "lib/ansible/modules/network/icx/icx_linkagg.py"
+        ],
+        "applied_lines": [
+          "lib/ansible/modules/network/icx/icx_linkagg.py"
+        ],
+        "error_lines": []
+      }
+    }
+  },
+  "seconds": 21.3,
+  "ram_free_gb_after": 12.1,
+  "disk_free_gb_after": 7.19
+}

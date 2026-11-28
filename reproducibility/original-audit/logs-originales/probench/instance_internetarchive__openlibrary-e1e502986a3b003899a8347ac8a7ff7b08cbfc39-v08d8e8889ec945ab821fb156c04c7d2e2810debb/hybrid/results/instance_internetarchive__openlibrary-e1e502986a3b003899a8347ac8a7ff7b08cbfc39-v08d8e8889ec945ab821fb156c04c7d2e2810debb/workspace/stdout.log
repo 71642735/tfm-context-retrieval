@@ -1,0 +1,73 @@
+Running selected tests: openlibrary/plugins/upstream/tests/test_table_of_contents.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.1, pytest-8.3.2, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+plugins: cov-4.1.0, asyncio-0.24.0, anyio-4.10.0, rerunfailures-15.1
+asyncio: mode=Mode.STRICT, default_loop_scope=None
+collecting ... collected 13 items
+
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_db_well_formatted PASSED [  7%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_db_empty PASSED [ 15%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_db_string_rows PASSED [ 23%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_to_db PASSED [ 30%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_db_complex PASSED [ 38%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_markdown PASSED [ 46%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTableOfContents::test_from_markdown_empty_lines PASSED [ 53%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_dict PASSED [ 61%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_dict_missing_fields PASSED [ 69%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_dict PASSED [ 76%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_dict_missing_fields PASSED [ 84%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_markdown RERUN [ 92%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_markdown RERUN [ 92%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_markdown RERUN [ 92%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_markdown FAILED [ 92%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_markdown RERUN [100%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_markdown RERUN [100%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_markdown RERUN [100%]
+openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_markdown FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________________ TestTocEntry.test_from_markdown ________________________
+openlibrary/plugins/upstream/tests/test_table_of_contents.py:196: in test_from_markdown
+    assert entry == TocEntry(
+E   assert TocEntry(level=0, label=None, title='Just title', pagenum='| {"authors": [{"name": "Author 1"}]}', authors=None, subtitle=None, description=None) == TocEntry(level=0, label=None, title='Just title', pagenum=None, authors=[{'name': 'Author 1'}], subtitle=None, description=None)
+E     
+E     Matching attributes:
+E     ['level', 'label', 'title', 'subtitle', 'description']
+E     Differing attributes:
+E     ['pagenum', 'authors']
+E     
+E     Drill down into differing attribute pagenum:
+E       pagenum: '| {"authors": [{"name": "Author 1"}]}' != None
+E     
+E     Drill down into differing attribute authors:
+E       authors: None != [{'name': 'Author 1'}]
+________________________ TestTocEntry.test_to_markdown _________________________
+openlibrary/plugins/upstream/tests/test_table_of_contents.py:202: in test_to_markdown
+    assert entry.to_markdown() == " | Chapter 1 | 1"
+E   AssertionError: assert '  | Chapter 1 | 1' == ' | Chapter 1 | 1'
+E     
+E     -  | Chapter 1 | 1
+E     +   | Chapter 1 | 1
+E     ? +
+=========================== short test summary info ============================
+FAILED openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_from_markdown - assert TocEntry(level=0, label=None, title='Just title', pagenum='| {"authors": [{"name": "Author 1"}]}', authors=None, subtitle=None, description=None) == TocEntry(level=0, label=None, title='Just title', pagenum=None, authors=[{'name': 'Author 1'}], subtitle=None, description=None)
+  
+  Matching attributes:
+  ['level', 'label', 'title', 'subtitle', 'description']
+  Differing attributes:
+  ['pagenum', 'authors']
+  
+  Drill down into differing attribute pagenum:
+    pagenum: '| {"authors": [{"name": "Author 1"}]}' != None
+  
+  Drill down into differing attribute authors:
+    authors: None != [{'name': 'Author 1'}]
+FAILED openlibrary/plugins/upstream/tests/test_table_of_contents.py::TestTocEntry::test_to_markdown - AssertionError: assert '  | Chapter 1 | 1' == ' | Chapter 1 | 1'
+  
+  -  | Chapter 1 | 1
+  +   | Chapter 1 | 1
+  ? +
+==================== 2 failed, 11 passed, 6 rerun in 0.21s =====================

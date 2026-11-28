@@ -1,0 +1,42 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "sklearn/pipeline.py",
+      "start_line": 202,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "sklearn/tests/test_pipeline.py",
+      "start_line": 549,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c00-d4108325-bm25-E1",
+  "detail": "",
+  "diff_sha256": "5a0c0df190a47ae9ebfd769921829147ec9539bce65887a99e48ab5080cd1784",
+  "files": [
+    "sklearn/pipeline.py",
+    "sklearn/tests/test_pipeline.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "90f3b1a2f57942930f596193d5985ed10656edaed138ad2f2a060ef42eba9629",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

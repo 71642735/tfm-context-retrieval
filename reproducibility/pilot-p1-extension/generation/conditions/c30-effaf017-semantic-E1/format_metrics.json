@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c30-effaf017-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'I cannot produce the solution because the specific file cont'",
+    "parseable": false
+  },
+  "response_sha256": "a4b98cfe3b31f098585fb6b305d197e20668c59b9b429a7286012159870695f9",
+  "synthetic": false,
+  "wraps_response": false
+}

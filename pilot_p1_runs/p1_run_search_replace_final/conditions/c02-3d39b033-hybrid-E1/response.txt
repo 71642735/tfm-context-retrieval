@@ -1,0 +1,14 @@
+FILE: xarray/core/dataset.py
+<<<<<<< SEARCH
+        data_vars = {
+            key: value
+            for key, value in self._dataset._variables.items()
+            if key not in self._dataset._coord_names
+        }
+=======
+        data_vars = {
+            key: value
+            for key, value in self._dataset._variables.items()
+            if key not in self._dataset._coord_names and key in self._dataset._variables
+        }
+>>>>>>> REPLACE

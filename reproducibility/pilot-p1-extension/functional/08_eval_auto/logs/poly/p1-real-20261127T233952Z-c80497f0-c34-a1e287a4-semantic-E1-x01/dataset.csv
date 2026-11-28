@@ -1,0 +1,229 @@
+repo,pull_number,instance_id,issue_numbers,base_commit,patch,test_patch,problem_statement,hints_text,created_at,language,Dockerfile,P2P,F2P,F2F,test_command,task_category,is_no_nodes,is_func_only,is_class_only,is_mixed,num_func_changes,num_class_changes,num_nodes,is_single_func,is_single_class,modified_nodes
+yt-dlp/yt-dlp,9862.0,yt-dlp__yt-dlp-9862,['9843'],39bc699d2e6e39b26af028cc09a7b1d460d00e31,"diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -2219,6 +2219,7 @@ Some of yt-dlp's default options are different from that of youtube-dl and youtu
+ * yt-dlp versions between 2021.11.10 and 2023.06.21 estimated `filesize_approx` values for fragmented/manifest formats. This was added for convenience in [f2fe69](https://github.com/yt-dlp/yt-dlp/commit/f2fe69c7b0d208bdb1f6292b4ae92bc1e1a7444a), but was reverted in [0dff8e](https://github.com/yt-dlp/yt-dlp/commit/0dff8e4d1e6e9fb938f4256ea9af7d81f42fd54f) due to the potentially extreme inaccuracy of the estimated values. Use `--compat-options manifest-filesize-approx` to keep extracting the estimated values
+ * yt-dlp uses modern http client backends such as `requests`. Use `--compat-options prefer-legacy-http-handler` to prefer the legacy http handler (`urllib`) to be used for standard http requests.
+ * The sub-modules `swfinterp`, `casefold` are removed.
++* Passing `--simulate` (or calling `extract_info` with `download=False`) no longer alters the default format selection. See [#9843](https://github.com/yt-dlp/yt-dlp/issues/9843) for details.
+ 
+ For ease of use, a few more compat options are available:
+ 
+diff --git a/yt_dlp/YoutubeDL.py b/yt_dlp/YoutubeDL.py
+--- a/yt_dlp/YoutubeDL.py
++++ b/yt_dlp/YoutubeDL.py
+@@ -2190,9 +2190,8 @@ def _select_formats(self, formats, selector):
+                                    or all(f.get('acodec') == 'none' for f in formats)),  # OR, No formats with audio
+         }))
+ 
+-    def _default_format_spec(self, info_dict, download=True):
+-        download = download and not self.params.get('simulate')
+-        prefer_best = download and (
++    def _default_format_spec(self, info_dict):
++        prefer_best = (
+             self.params['outtmpl']['default'] == '-'
+             or info_dict.get('is_live') and not self.params.get('live_from_start'))
+ 
+@@ -2200,7 +2199,7 @@ def can_merge():
+             merger = FFmpegMergerPP(self)
+             return merger.available and merger.can_merge()
+ 
+-        if not prefer_best and download and not can_merge():
++        if not prefer_best and not can_merge():
+             prefer_best = True
+             formats = self._get_formats(info_dict)
+             evaluate_formats = lambda spec: self._select_formats(formats, self.build_format_selector(spec))
+@@ -2959,7 +2958,7 @@ def is_wellformed(f):
+                     continue
+ 
+             if format_selector is None:
+-                req_format = self._default_format_spec(info_dict, download=download)
++                req_format = self._default_format_spec(info_dict)
+                 self.write_debug(f'Default format spec: {req_format}')
+                 format_selector = self.build_format_selector(req_format)
+ 
+","diff --git a/test/test_YoutubeDL.py b/test/test_YoutubeDL.py
+--- a/test/test_YoutubeDL.py
++++ b/test/test_YoutubeDL.py
+@@ -4,6 +4,7 @@
+ import os
+ import sys
+ import unittest
++from unittest.mock import patch
+ 
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ 
+@@ -520,7 +521,33 @@ def test_format_filtering(self):
+             ydl.process_ie_result(info_dict)
+         self.assertEqual(ydl.downloaded_info_dicts, [])
+ 
+-    def test_default_format_spec(self):
++    @patch('yt_dlp.postprocessor.ffmpeg.FFmpegMergerPP.available', False)
++    def test_default_format_spec_without_ffmpeg(self):
++        ydl = YDL({})
++        self.assertEqual(ydl._default_format_spec({}), 'best/bestvideo+bestaudio')
++
++        ydl = YDL({'simulate': True})
++        self.assertEqual(ydl._default_format_spec({}), 'best/bestvideo+bestaudio')
++
++        ydl = YDL({})
++        self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
++
++        ydl = YDL({'simulate': True})
++        self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
++
++        ydl = YDL({'outtmpl': '-'})
++        self.assertEqual(ydl._default_format_spec({}), 'best/bestvideo+bestaudio')
++
++        ydl = YDL({})
++        self.assertEqual(ydl._default_format_spec({}), 'best/bestvideo+bestaudio')
++        self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
++
++    @patch('yt_dlp.postprocessor.ffmpeg.FFmpegMergerPP.available', True)
++    @patch('yt_dlp.postprocessor.ffmpeg.FFmpegMergerPP.can_merge', lambda _: True)
++    def test_default_format_spec_with_ffmpeg(self):
++        ydl = YDL({})
++        self.assertEqual(ydl._default_format_spec({}), 'bestvideo*+bestaudio/best')
++
+         ydl = YDL({'simulate': True})
+         self.assertEqual(ydl._default_format_spec({}), 'bestvideo*+bestaudio/best')
+ 
+@@ -528,13 +555,13 @@ def test_default_format_spec(self):
+         self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
+ 
+         ydl = YDL({'simulate': True})
+-        self.assertEqual(ydl._default_format_spec({'is_live': True}), 'bestvideo*+bestaudio/best')
++        self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
+ 
+         ydl = YDL({'outtmpl': '-'})
+         self.assertEqual(ydl._default_format_spec({}), 'best/bestvideo+bestaudio')
+ 
+         ydl = YDL({})
+-        self.assertEqual(ydl._default_format_spec({}, download=False), 'bestvideo*+bestaudio/best')
++        self.assertEqual(ydl._default_format_spec({}), 'bestvideo*+bestaudio/best')
+         self.assertEqual(ydl._default_format_spec({'is_live': True}), 'best/bestvideo+bestaudio')
+ 
+ 
+","`--simulate` doesn't accurately simulate downloading under certain conditions
+### DO NOT REMOVE OR SKIP THE ISSUE TEMPLATE
+
+- [X] I understand that I will be **blocked** if I *intentionally* remove or skip any mandatory\* field
+
+### Checklist
+
+- [X] I'm reporting a bug unrelated to a specific site
+- [X] I've verified that I have **updated yt-dlp to nightly or master** ([update instructions](https://github.com/yt-dlp/yt-dlp#update-channels))
+- [X] I've checked that all provided URLs are playable in a browser with the same IP and same login details
+- [X] I've checked that all URLs and arguments with special characters are [properly quoted or escaped](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#video-url-contains-an-ampersand--and-im-getting-some-strange-output-1-2839-or-v-is-not-recognized-as-an-internal-or-external-command)
+- [X] I've searched [known issues](https://github.com/yt-dlp/yt-dlp/issues/3766) and the [bugtracker](https://github.com/yt-dlp/yt-dlp/issues?q=) for similar issues **including closed ones**. DO NOT post duplicates
+- [X] I've read the [guidelines for opening an issue](https://github.com/yt-dlp/yt-dlp/blob/master/CONTRIBUTING.md#opening-an-issue)
+
+### Provide a description that is worded well enough to be understood
+
+When running a yt-dlp command with `--simulate` (and without an `-f` arg), the default format selection differs from an unsimulated run under any of these conditions:
+- ffmpeg is not available
+- the outtmpl is `-`
+- the URL is for a livestream (and `--live-from-start` was not passed)
+
+A dry-run/simulate option should actually simulate the behaviour that will occur when downloading.
+This behaviour is currently undocumented. Either the behaviour should be changed or at the very least be documented.
+
+---
+
+*Copying initial discussion: https://github.com/yt-dlp/yt-dlp/pull/9805#discussion_r1588171627*
+
+It looks like we can trace this logic back to https://github.com/ytdl-org/youtube-dl/commit/0017d9ad6de831384e74db14a821e4c94020c9ac
+
+Back then, upstream's default format spec was only `best` if ffmpeg was not available. So a simulated run would result in a ""requested formats not available"" error if ffmpeg was not available and there was no combined video+audio format available. This `simulate` check seems to be added so that you could print json without having to manually pass `-f bv+ba` or `-f bv` etc in this scenario -- see the linked upstream PR
+
+
+
+### Provide verbose output that clearly demonstrates the problem
+
+- [X] Run **your** yt-dlp command with **-vU** flag added (`yt-dlp -vU <your command line>`)
+- [ ] If using API, add `'verbose': True` to `YoutubeDL` params instead
+- [X] Copy the WHOLE output (starting with `[debug] Command-line config`) and insert it below
+
+### Complete Verbose Output
+
+```shell
+[debug] Command-line config: ['-vU', '--simulate', 'https://www.youtube.com/watch?v=2yJgwwDcgV8']
+[debug] Encodings: locale cp1252, fs utf-8, pref cp1252, out utf-8, error utf-8, screen utf-8
+[debug] yt-dlp version master@2024.04.28.221944 from yt-dlp/yt-dlp-master-builds [ac817bc83] (win_exe)
+[debug] Python 3.8.10 (CPython AMD64 64bit) - Windows-10-10.0.22631-SP0 (OpenSSL 1.1.1k  25 Mar 2021)
+[debug] exe versions: none
+[debug] Optional libraries: Cryptodome-3.20.0, brotli-1.1.0, certifi-2024.02.02, curl_cffi-0.5.10, mutagen-1.47.0, requests-2.31.0, sqlite3-3.35.5, urllib3-2.2.1, websockets-12.0
+[debug] Proxy map: {}
+[debug] Request Handlers: urllib, requests, websockets, curl_cffi
+[debug] Loaded 1810 extractors
+[debug] Fetching release info: https://api.github.com/repos/yt-dlp/yt-dlp-master-builds/releases/latest
+Latest version: master@2024.04.28.221944 from yt-dlp/yt-dlp-master-builds
+yt-dlp is up to date (master@2024.04.28.221944 from yt-dlp/yt-dlp-master-builds)
+[youtube] Extracting URL: https://www.youtube.com/watch?v=2yJgwwDcgV8
+[youtube] 2yJgwwDcgV8: Downloading webpage
+[youtube] 2yJgwwDcgV8: Downloading ios player API JSON
+[youtube] 2yJgwwDcgV8: Downloading android player API JSON
+WARNING: [youtube] Skipping player responses from android clients (got player responses for video ""aQvGIIdgFDM"" instead of ""2yJgwwDcgV8"")
+[debug] Loading youtube-nsig.7d1f7724 from cache
+[debug] [youtube] Decrypted nsig ZyUwo2vdMccktm7tN0 => ZvGvrjLHlKzcbw
+[debug] Loading youtube-nsig.7d1f7724 from cache
+[debug] [youtube] Decrypted nsig vYdxycJ0vBBgWEBA_9 => Etq9qDUH370hPg
+[youtube] 2yJgwwDcgV8: Downloading m3u8 information
+[debug] Sort order given by extractor: quality, res, fps, hdr:12, source, vcodec:vp9.2, channels, acodec, lang, proto
+[debug] Formats sorted by: hasvid, ie_pref, quality, res, fps, hdr:12(7), source, vcodec:vp9.2(10), channels, acodec, lang, proto, size, br, asr, vext, aext, hasaud, id
+[debug] Default format spec: bestvideo*+bestaudio/best
+[info] 2yJgwwDcgV8: Downloading 1 format(s): 244+251
+```
+
+","cc @dirkf 
+I'm a little hazy as to why one would want to use `--simulate` because all it basically tells you is that the extractor didn't (with luck) crash. If you want to know, say, what format(s) will be selected there is`--get-format` or eqv. Since no video download is being run, it can't tell you anything about any external downloader.
+
+Looking at upstream confirms the diagnosis in this issue.
+
+1. The API param `simulate` is also forced to true when a ""printing"" option such as `--get-format` is selected. This would give the wrong answer if the default format selection was changed by `simulate`.
+
+2. The default format **is** changed to `best/bestvideo+bestaudio` as below:
+```py 
+        def prefer_best():
+            if self.params.get('simulate', False):
+                return False
+            if not download:
+                return False
+            if self.params.get('outtmpl', DEFAULT_OUTTMPL) == '-':
+                return True
+            if info_dict.get('is_live'):
+                return True
+            if not can_merge():
+                return True
+            return False
+```
+So actually there are several cases where the default format **should be** changed, and isn't, when `simulate` is set, or when no download is requested (normally not through the CLI). Arguably the first two tests should be moved after the tests that return `True`.
+> I'm a little hazy as to why one would want to use `--simulate` because all it basically tells you is that the extractor didn't (with luck) crash. If you want to know, say, what format(s) will be selected there is `--get-format` or eqv. 
+
+Yeah, the issue is really about the `simulate` param rather than just the `--simulate` CLI flag
+
+
+Well, I think the third result (without the simulate/download tests) is correct and the second not:
+```console
+$ python -m youtube_dl --get-format 'BaW_jenozKc'
+248 - 1920x1080 (1080p)+140 - audio only (audio_quality_medium)
+$ python -m youtube_dl --get-format -o - 'BaW_jenozKc'
+248 - 1920x1080 (1080p)+140 - audio only (audio_quality_medium)
+$ python -m youtube_dl --get-format -o - 'BaW_jenozKc'
+22 - 1280x720 (720p)
+$ 
+```",2024-05-05 09:51:35+00:00,Python,"FROM public.ecr.aws/docker/library/python:3.12-slim
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /testbed
+
+# Copy the entire repository
+COPY . .
+
+
+# Install test dependencies and the package itself in editable mode
+RUN pip install -e "".[test]""
+
+# Run the specified test file","['test/test_YoutubeDL.py:TestYoutubeDL:test_subtitles', 'test/test_YoutubeDL.py:TestYoutubeDL:test_ignoreerrors_for_playlist_with_url_transparent_iterable_entries', 'test/test_YoutubeDL.py:TestYoutubeDL:test_header_cookies', 'test/test_YoutubeDL.py:TestFormatSelection:test_audio_only_extractor_format_selection', 'test/test_YoutubeDL.py:TestYoutubeDL:test_match_filter', 'test/test_YoutubeDL.py:TestFormatSelection:test_youtube_format_selection', 'test/test_YoutubeDL.py:TestYoutubeDL:test_format_note', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection_video', 'test/test_YoutubeDL.py:TestYoutubeDL:test_add_headers_cookie', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_not_available', 'test/test_YoutubeDL.py:TestYoutubeDL:test_postprocessors', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_filtering', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection_issue_10083', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection_audio_exts', 'test/test_YoutubeDL.py:TestYoutubeDL:test_playlist_items_selection', 'test/test_YoutubeDL.py:TestFormatSelection:test_prefer_free_formats', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection_audio', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection', 'test/test_YoutubeDL.py:TestYoutubeDL:test_add_extra_info', 'test/test_YoutubeDL.py:TestFormatSelection:test_format_selection_string_ops', 'test/test_YoutubeDL.py:TestYoutubeDL:test_do_not_override_ie_key_in_url_transparent', 'test/test_YoutubeDL.py:TestYoutubeDL:test_prepare_outtmpl_and_filename', 'test/test_YoutubeDL.py:TestFormatSelection:test_invalid_format_specs', 'test/test_YoutubeDL.py:TestYoutubeDL:test_infojson_cookies']","['test/test_YoutubeDL.py:TestFormatSelection:test_default_format_spec_without_ffmpeg', 'test/test_YoutubeDL.py:TestFormatSelection:test_default_format_spec_with_ffmpeg']",,pytest /testbed/test/test_YoutubeDL.py -v,Bug Fix,False,True,False,False,2,0,2,False,False,"[""yt_dlp/YoutubeDL.py->module->class_definition:YoutubeDL->function_definition:process_video_result"", ""yt_dlp/YoutubeDL.py->module->class_definition:YoutubeDL->function_definition:_default_format_spec""]"

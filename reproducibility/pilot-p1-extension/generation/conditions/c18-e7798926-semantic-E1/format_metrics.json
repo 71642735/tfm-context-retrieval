@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c18-e7798926-semantic-E1",
+  "external_fence_lines": 3,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where `unittest.TestCase.tearDown` is incor'",
+    "parseable": false
+  },
+  "response_sha256": "71eb3f97f30b2896d257f9d501ecc26dbcc90b7792b60a358565c079960a7636",
+  "synthetic": false,
+  "wraps_response": false
+}

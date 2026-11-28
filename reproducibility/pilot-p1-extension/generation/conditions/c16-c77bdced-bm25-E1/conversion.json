@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the inconsistent handling of Safe Mode preference, we'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c16-c77bdced-bm25-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the inconsistent handling of Safe Mode preference, we'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "1f739d7ba184580590c108dd565879f764c6b38fabbcdef0e43e953379dba875",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

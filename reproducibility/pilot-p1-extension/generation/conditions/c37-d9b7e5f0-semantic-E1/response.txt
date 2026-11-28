@@ -1,0 +1,14 @@
+FILE: qutebrowser/commands/runners.py
+<<<<<<< SEARCH
+            if result.cmdline[0] == 'repeat-command':
+                record_last_command = False
+
+            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text']:
+                record_macro = False
+=======
+            if result.cmdline[0] in ['repeat-command', 'cmd-repeat-last']:
+                record_last_command = False
+
+            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text', 'cmd-set-text']:
+                record_macro = False
+>>>>>>> REPLACE

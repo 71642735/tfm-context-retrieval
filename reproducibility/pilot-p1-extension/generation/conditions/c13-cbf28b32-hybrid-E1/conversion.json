@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'I am sorry, but the provided retrieved context does not incl'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c13-cbf28b32-hybrid-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'I am sorry, but the provided retrieved context does not incl'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "7eba609ccd5856934fa2cc97b97f26392755e7be98e06dbc20f71127fd61d344",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

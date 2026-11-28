@@ -1,0 +1,11 @@
+{
+  "cond_id": "c06-fae5cc47-bm25-E1",
+  "task_id": "yt-dlp__yt-dlp-5933",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c06-fae5cc47-bm25-E1-x01",
+  "infrastructure_error": "Poly: runner con codigo de salida 1: requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "seconds": 27.9,
+  "round": 20,
+  "attempt_no": 1,
+  "disk_free_gb_after": 6.09
+}

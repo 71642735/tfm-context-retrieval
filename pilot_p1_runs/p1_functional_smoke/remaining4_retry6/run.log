@@ -1,0 +1,35 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 4
+antes de c06-b5e1818d-bm25-E1 | disco libre 12.79 GB | RAM libre 13.2 GB
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Resolving "swebench/sweb.eval.x86_64.sympy_1776_sympy-19637" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest...
+Getting image source signatures
+Copying blob sha256:53752545c9b26814a5dadb2ac5d26e71ee039f17d72ee04fbc55e8e14a42966e
+Copying blob sha256:fd3f01088aa854fa99907bd918d9bc8146064c2f452aae3e07d61a6244ca9968
+Copying blob sha256:39a945af8df2ad9343f141c82355d3f2c4b576d432eda34c460d630607462b60
+Copying blob sha256:0ddda5039dab8b2772d0f65857071df489438384259b8fabd0a7882656cf8ca0
+Copying blob sha256:079027039e9d5fa1677dd462c60fd9240097243a87ff8a124fffbd16f909c266
+Copying blob sha256:407de719c2d3bde9e1d31481e451ac465ef6cdcf90f48b446b000dd907979233
+Copying blob sha256:733ff0a2f4f1ef2c3d00b8eb4c2ae0564984ba6cc9e4c397a3dd466417d8800e
+Copying blob sha256:a11fe451d5d158584efcceb2009c516e3de53111970fd0bddd11ef5eab026726
+Copying blob sha256:1688b82a04b880659bad091edda679f741e18ee3e22f84af9740ca2c07822499
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:021e152255c56386157eae3ee9ace29256f4ed3255be5ba8a9632954d35b2466
+Writing manifest to image destination
+021e152255c56386157eae3ee9ace29256f4ed3255be5ba8a9632954d35b2466
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+Imagen SWE-bench descargada correctamente.
+c06-b5e1818d-bm25-E1 {'outcome_reported': 'resolved', 'classified': 'resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 63.6}
+antes de c06-b5e1818d-hybrid-E1 | disco libre 11.79 GB | RAM libre 11.2 GB
+Imagen SWE-bench disponible localmente.
+c06-b5e1818d-hybrid-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 24.2}
+antes de c07-db53948c-semantic-E1 | disco libre 11.81 GB | RAM libre 11.2 GB
+c07-db53948c-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Poly: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 94.3}
+antes de c10-8858e7df-bm25-E1 | disco libre 9.09 GB | RAM libre 7.1 GB
+c10-8858e7df-bm25-E1 {'outcome_reported': 'not_resolved', 'classified': 'apply_undetermined', 'apply_status': 'unknown', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 80.1}
+FIN

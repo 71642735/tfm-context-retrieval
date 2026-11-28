@@ -1,0 +1,8 @@
+{
+  "cond_id": "c02-3d39b033-semantic-E1",
+  "task_id": "pydata__xarray-6992",
+  "method": "semantic",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c02-3d39b033-semantic-E1",
+  "infrastructure_error": "Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest",
+  "seconds": 94.5
+}

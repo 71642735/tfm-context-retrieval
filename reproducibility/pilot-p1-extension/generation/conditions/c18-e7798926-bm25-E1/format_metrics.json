@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c18-e7798926-bm25-E1",
+  "external_fence_lines": 7,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To find where pytest handles unittest test cases and `--pdb`'",
+    "parseable": false
+  },
+  "response_sha256": "4749f0170b4480dd1a4ce38619ce3a8c2d5b5bd3d95579fb6251375711eb34da",
+  "synthetic": false,
+  "wraps_response": false
+}

@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c05-66b5a685-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:51:03.750993Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c05-66b5a685-bm25",
+  "prompt_sha256": "d028cf7a91cb1730d3af1d722e7cd8dcf39fa2d247c30f6df7b7450378116df7",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 1884,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 1884,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "5d7904a9511146c335d2ebfa559c7ecb1962546c67d9c10fde239c73ba565442",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:02.102011Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "keras-team__keras-19201",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 3252,
+    "output": 663,
+    "thinking": 0,
+    "total": 3915
+  }
+}

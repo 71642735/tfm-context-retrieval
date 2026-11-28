@@ -1,0 +1,78 @@
+FILE: seaborn/_core/scales.py
+<<<<<<< SEARCH
+        if axis is None:
+            axis = PseudoAxis(mpl_scale)
+
+            # TODO Currently just used in non-Coordinate contexts, but should
+            # we use this to (A) set the padding we want for categorial plots
+            # and (B) allow the values parameter for a Coordinate to set xlim/ylim
+            axis.set_view_interval(0, len(units_seed) - 1)
+
+        new._matplotlib_scale = mpl_scale
+=======
+        if axis is None:
+            axis = PseudoAxis(mpl_scale)
+
+            # TODO Currently just used in non-Coordinate contexts, but should
+            # we use this to (A) set the padding we want for categorial plots
+            # and (B) allow the values parameter for a Coordinate to set xlim/ylim
+            axis.set_view_interval(-0.5, len(units_seed) - 0.5)
+
+        new._matplotlib_scale = mpl_scale
+>>>>>>> REPLACE
+FILE: seaborn/_core/plot.py
+<<<<<<< SEARCH
+        for ax in self._figure.axes:
+            # TODO we need a way to customize these per-subplot or let themes
+            # control them. For now, this replicates the seaborn style defaults.
+            ax.grid(True, color="#EEEEEE")
+            ax.set_axisbelow(True)
+            for axis in "xy":
+                ax.tick_params(
+                    axis=axis,
+                    which="both",
+                    color="C0" if f"{axis}_line" in self.variables else ".8",
+                    length=4 if f"{axis}_line" in self.variables else 0,
+                )
+=======
+        for ax in self._figure.axes:
+            # TODO we need a way to customize these per-subplot or let themes
+            # control them. For now, this replicates the seaborn style defaults.
+            ax.grid(True, color="#EEEEEE")
+            ax.set_axisbelow(True)
+            for axis in "xy":
+                if axis in self.scales and isinstance(self.scales[axis]._ordinate, Nominal):
+                    getattr(ax, f"{axis}axis").grid(False)
+                ax.tick_params(
+                    axis=axis,
+                    which="both",
+                    color="C0" if f"{axis}_line" in self.variables else ".8",
+                    length=4 if f"{axis}_line" in self.variables else 0,
+                )
+>>>>>>> REPLACE
+FILE: seaborn/_core/plot.py
+<<<<<<< SEARCH
+        for ax in self._figure.axes:
+            for coord in ["x", "y"]:
+                if coord in self.variables and self.scales[coord]._ordinate.converters.get(coord, None) == "categorical":
+                    n = len(self._coord_levels[coord])
+                    if coord == "x":
+                        ax.xaxis.grid(False)
+                        ax.set_xlim(-.5, n - .5, auto=None)
+                    else:
+                        ax.yaxis.grid(False)
+                        ax.set_ylim(n - .5, -.5, auto=None)
+=======
+        for ax in self._figure.axes:
+            for coord in ["x", "y"]:
+                if coord in self.scales and isinstance(self.scales[coord]._ordinate, Nominal):
+                    n = len(self.scales[coord]._ordinate._legend[0])
+                    if coord == "x":
+                        ax.xaxis.grid(False)
+                        ax.set_xlim(-.5, n - .5, auto=None)
+                    else:
+                        ax.yaxis.grid(False)
+                        ax.set_ylim(n - .5, -.5, auto=None)
+                        if not ax.yaxis_inverted():
+                            ax.invert_yaxis()
+>>>>>>> REPLACE

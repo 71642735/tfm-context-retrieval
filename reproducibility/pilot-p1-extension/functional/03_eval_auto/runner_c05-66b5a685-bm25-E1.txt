@@ -1,0 +1,69 @@
+cmd: ['C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\.venv-polybench\\Scripts\\python.exe', '-X', 'utf8', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\p1_polybench_launcher.py', '--instance-id', 'keras-team__keras-19201', '--patch-path', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_run_extension_50\\conditions\\c05-66b5a685-bm25-E1\\diff.patch', '--work-dir', 'C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\03_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x03']
+returncode: 1
+--- stdout ---
+[p1-launcher] DockerManager.copy_file_to_container sustituido (borrado del temporal tras cerrarlo); runner original sin modificar
+[polybench] instance_id=keras-team__keras-19201
+[polybench] dataset=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\03_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x03\dataset.csv
+[polybench] prediction=C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\03_eval_auto\logs\poly\p1-real-20261127T233952Z-c80497f0-c05-66b5a685-bm25-E1-x03\predictions.jsonl
+
+--- stderr ---
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\tree_sitter\__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+2026-11-28 01:41:46.100 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:333 - Remaining samples to evaluate: 1
+2026-11-28 01:41:46.100 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_predictions:336 - Building base images...
+2026-11-28 01:41:46.126 | INFO     | poly_bench_evaluation.run_evaluation:evaluate_instance:128 - Using existing local image: polybench_python_keras-team__keras-19201
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 409 Client Error: Conflict for url: http+docker://localnpipe/v1.44/containers/create?name=container_polybench_python_keras-team__keras-19201
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\p1_polybench_launcher.py", line 83, in <module>
+    main()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\p1_polybench_launcher.py", line 79, in main
+    runpy.run_path(str(RUNNER), run_name="__main__")
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\src\downstream\polybench_runner.py", line 97, in <module>
+    main()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\src\downstream\polybench_runner.py", line 64, in main
+    evaluate_predictions(
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 385, in evaluate_predictions
+    results_list = list(results)  # noqa: F841
+                   ^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+  File "C:\Users\<usuario>\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 370, in process_wrapper
+    return evaluate_instance(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\run_evaluation.py", line 172, in evaluate_instance
+    docker_manager.create_container()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\external\SWE-PolyBench\src\poly_bench_evaluation\docker_utils.py", line 122, in create_container
+    self.container = self.client.containers.create(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\models\containers.py", line 936, in create
+    resp = self.client.api.create_container(**create_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\container.py", line 440, in create_container
+    return self.create_container_from_config(config, name, platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\container.py", line 457, in create_container_from_config
+    return self._result(res, True)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\client.py", line 281, in _result
+    self._raise_for_status(response)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\api\client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv-polybench\Lib\site-packages\docker\errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 409 Client Error for http+docker://localnpipe/v1.44/containers/create?name=container_polybench_python_keras-team__keras-19201: Conflict ("container create: creating container storage: the container name "container_polybench_python_keras-team__keras-19201" is already in use by 48a6fb8eb462676ff506bdd3d3bdea408e910ff35680aa1dc085189c8f0c2ec1. You have to remove that container to be able to reuse that name: that name is already in use")
+

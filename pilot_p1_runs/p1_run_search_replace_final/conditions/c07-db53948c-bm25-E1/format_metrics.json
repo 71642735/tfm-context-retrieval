@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c07-db53948c-bm25-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To address the issue where `GenerationConfig` validation err'",
+    "parseable": false
+  },
+  "response_sha256": "73cba7061eb43dd80e810a3025b9a43bccc3f21553eef98cf3abf69ae3082a37",
+  "synthetic": false,
+  "wraps_response": false
+}

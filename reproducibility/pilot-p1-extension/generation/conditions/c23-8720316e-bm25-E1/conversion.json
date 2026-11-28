@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "requests/models.py",
+      "start_line": 368,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c23-8720316e-bm25-E1",
+  "detail": "",
+  "diff_sha256": "2ac0bb083583e2c3e03f4073e1d6d7ba256e14d3858a410fd8fb56c8590001b8",
+  "files": [
+    "requests/models.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "ecf06a9973bf30255de4a0aba1c35832671550516d07eba5d99a5a5d2dec93e3",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

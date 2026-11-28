@@ -1,0 +1,43 @@
+FILE: lib/ansible/executor/process/worker.py
+<<<<<<< SEARCH
+    def start(self):
+        """
+        multiprocessing.Process replaces the worker's stdin with a new file
+        but we wish to preserve it if it is connected to a terminal.
+        Therefore dup a copy prior to calling the real start(),
+        ensuring the descriptor is preserved somewhere in the new child, and
+        make sure it is closed in the parent when start() completes.
+        """
+
+        self._save_stdin()
+        # FUTURE: this lock can be removed once a more generalized pre-fork thread pause is in place
+        with display._lock:
+            try:
+                return super(WorkerProcess, self).start()
+            finally:
+                self._new_stdin.close()
+=======
+    def start(self):
+        # FUTURE: this lock can be removed once a more generalized pre-fork thread pause is in place
+        with display._lock:
+            return super(WorkerProcess, self).start()
+>>>>>>> REPLACE
+FILE: lib/ansible/executor/process/worker.py
+<<<<<<< SEARCH
+            sys.stdout = sys.stderr = open(os.devnull, 'w')
+=======
+            sys.stdin = open(os.devnull, 'r')
+            sys.stdout = sys.stderr = open(os.devnull, 'w')
+            try:
+                os.close(0)
+            except OSError:
+                pass
+            try:
+                os.close(1)
+            except OSError:
+                pass
+            try:
+                os.close(2)
+            except OSError:
+                pass
+>>>>>>> REPLACE

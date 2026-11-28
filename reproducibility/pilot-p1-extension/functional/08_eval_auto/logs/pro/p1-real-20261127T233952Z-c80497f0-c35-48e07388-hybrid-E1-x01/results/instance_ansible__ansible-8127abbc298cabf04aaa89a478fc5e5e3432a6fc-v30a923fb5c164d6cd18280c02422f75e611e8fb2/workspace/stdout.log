@@ -1,0 +1,683 @@
+Running selected tests: test/units/plugins/connection/test_psrp.py test/units/plugins/connection/test_ssh.py test/units/plugins/connection/test_winrm.py test/units/plugins/action/test_raw.py test/units/executor/test_task_executor.py
+# pytest would be preferred but using project's native test runner instead
+Running test: test/units/plugins/connection/test_psrp.py
+[32mConfigured locale: C.UTF-8[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+[32mCreating container database.[0m
+Installing requirements for Python 3.11
+[32mStream command with data: /usr/local/bin/python[0m
+Execute command: /usr/local/bin/python /tmp/ansible-test-8qsoxq54-pip.py install --disable-pip-version-check -r requirements/ansible.txt -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/local/bin/python /tmp/ansible-test-8qsoxq54-pip.py install --disable-pip-version-check -r test/units/requirements.txt -c requirements/constraints.txt
+[32mRun command: /usr/local/bin/python /app/test/lib/ansible_test/_util/target/tools/yamlcheck.py[0m
+Unit test controller with Python 3.11
+[32mInitializing "/tmp/ansible-test-wimchrg0-injector" as the temporary injector directory.[0m
+[32mInjecting "/tmp/python-dgr1xvfn-ansible/python" as a execv wrapper for the "/usr/local/bin/python" interpreter.[0m
+[32mStream command: pytest -r a -n auto --color yes -p no:cacheprovider -c /app/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /app/test/results/junit/python3.11-controller-units.xml --strict-markers --rootdir /app --confcutdir /app --durations=25 -v test/units/plugins/connection/test_psrp.py[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: forked-1.6.0, anyio-4.10.0, rerunfailures-15.0, xdist-3.6.1, mock-3.14.0
+created: 8/8 workers
+8 workers [11 items]
+
+scheduling tests via LoadScheduling
+
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options2-expected2] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options3-expected3] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options4-expected4] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options1-expected1] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options7-expected7] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options5-expected5] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options6-expected6] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options0-expected0] 
+[gw2][36m [  9%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options2-expected2] 
+[gw7][36m [ 18%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options7-expected7] 
+[gw3][36m [ 27%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options3-expected3] 
+[gw0][36m [ 36%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options0-expected0] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options8-expected8] 
+[gw6][36m [ 45%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options6-expected6] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options10-expected10] 
+[gw4][36m [ 54%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options4-expected4] 
+[gw1][36m [ 63%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options1-expected1] 
+test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options9-expected9] 
+[gw5][36m [ 72%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options5-expected5] 
+[gw1][36m [ 81%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options9-expected9] 
+[gw0][36m [ 90%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options8-expected8] 
+[gw2][36m [100%] [0m[32mPASSED[0m test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options10-expected10] 
+
+- generated xml file: /app/test/results/junit/python3.11-controller-units.xml --
+============================= slowest 25 durations =============================
+0.04s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options4-expected4]
+0.04s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options5-expected5]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options1-expected1]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options6-expected6]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options3-expected3]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options5-expected5]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options7-expected7]
+0.03s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options8-expected8]
+0.02s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options2-expected2]
+0.02s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options1-expected1]
+0.02s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options0-expected0]
+0.02s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options10-expected10]
+0.02s setup    test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options9-expected9]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options4-expected4]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options7-expected7]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options8-expected8]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options2-expected2]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options0-expected0]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options3-expected3]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options6-expected6]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options9-expected9]
+0.01s call     test/units/plugins/connection/test_psrp.py::TestConnectionPSRP::test_set_options[options10-expected10]
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+[32m============================== [32m[1m11 passed[0m[32m in 1.15s[0m[32m ==============================[0m
+[35mWARNING: Reviewing previous 1 warning(s):[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+Running test: test/units/plugins/connection/test_ssh.py
+[32mConfigured locale: C.UTF-8[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+[32mCreating container database.[0m
+Installing requirements for Python 3.11
+[32mStream command with data: /usr/local/bin/python[0m
+Execute command: /usr/local/bin/python /tmp/ansible-test-phxasqnm-pip.py install --disable-pip-version-check -r requirements/ansible.txt -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/local/bin/python /tmp/ansible-test-phxasqnm-pip.py install --disable-pip-version-check -r test/units/requirements.txt -c requirements/constraints.txt
+[32mRun command: /usr/local/bin/python /app/test/lib/ansible_test/_util/target/tools/yamlcheck.py[0m
+Unit test controller with Python 3.11
+[32mInitializing "/tmp/ansible-test-35e4jqif-injector" as the temporary injector directory.[0m
+[32mInjecting "/tmp/python-cbdrwrvb-ansible/python" as a execv wrapper for the "/usr/local/bin/python" interpreter.[0m
+[32mStream command: pytest -r a -n auto --color yes -p no:cacheprovider -c /app/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /app/test/results/junit/python3.11-controller-units.xml --strict-markers --rootdir /app --confcutdir /app --durations=25 -v test/units/plugins/connection/test_ssh.py[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: forked-1.6.0, anyio-4.10.0, rerunfailures-15.0, xdist-3.6.1, mock-3.14.0
+created: 8/8 workers
+8 workers [16 items]
+
+scheduling tests via LoadScheduling
+
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_fetch_file 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_put_file 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_basic 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__build_command 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_multiple_failures 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_without_data 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_prompt 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_put_file_retries 
+[gw1][36m [  6%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_basic 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_exec_command 
+[gw0][36m [ 12%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__build_command 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__examine_output 
+[gw2][36m [ 18%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_fetch_file 
+test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_module 
+[gw3][36m [ 25%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_put_file 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_no_escalation 
+[gw5][36m [ 31%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_without_data 
+[gw4][36m [ 37%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_prompt 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_become 
+[gw7][36m [ 43%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_put_file_retries 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_fetch_file_retries 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_retry_then_success 
+[gw1][36m [ 50%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_exec_command 
+[gw6][36m [ 56%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_multiple_failures 
+test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_abitrary_exceptions 
+[gw2][36m [ 62%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_module 
+[gw0][36m [ 68%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__examine_output 
+[gw3][36m [ 75%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_no_escalation 
+[gw6][36m [ 81%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_abitrary_exceptions 
+[gw4][36m [ 87%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_become 
+[gw7][36m [ 93%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_fetch_file_retries 
+[gw5][36m [100%] [0m[32mPASSED[0m test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_retry_then_success 
+
+- generated xml file: /app/test/results/junit/python3.11-controller-units.xml --
+============================= slowest 25 durations =============================
+0.06s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_retry_then_success
+0.05s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_without_data
+0.05s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_fetch_file_retries
+0.05s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_multiple_failures
+0.04s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_prompt
+0.04s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_become
+0.04s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_put_file_retries
+0.04s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_put_file
+0.04s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_no_escalation
+0.04s setup    test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_abitrary_exceptions
+0.04s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_fetch_file
+0.03s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__examine_output
+0.02s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_exec_command
+0.01s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh__build_command
+0.01s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_basic
+0.01s call     test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_multiple_failures
+0.01s call     test/units/plugins/connection/test_ssh.py::TestSSHConnectionRetries::test_put_file_retries
+0.01s call     test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_prompt
+0.01s call     test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_password_with_become
+0.01s call     test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_module
+0.01s setup    test/units/plugins/connection/test_ssh.py::TestConnectionBaseClass::test_plugins_connection_ssh_fetch_file
+0.01s call     test/units/plugins/connection/test_ssh.py::TestSSHConnectionRun::test_no_escalation
+
+(3 durations < 0.005s hidden.  Use -vv to show these durations.)
+[32m============================== [32m[1m16 passed[0m[32m in 1.06s[0m[32m ==============================[0m
+[35mWARNING: Reviewing previous 1 warning(s):[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+Running test: test/units/plugins/connection/test_winrm.py
+[32mConfigured locale: C.UTF-8[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+[32mCreating container database.[0m
+Installing requirements for Python 3.11
+[32mStream command with data: /usr/local/bin/python[0m
+Execute command: /usr/local/bin/python /tmp/ansible-test-hnptirex-pip.py install --disable-pip-version-check -r requirements/ansible.txt -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/local/bin/python /tmp/ansible-test-hnptirex-pip.py install --disable-pip-version-check -r test/units/requirements.txt -c requirements/constraints.txt
+[32mRun command: /usr/local/bin/python /app/test/lib/ansible_test/_util/target/tools/yamlcheck.py[0m
+Unit test controller with Python 3.11
+[32mInitializing "/tmp/ansible-test-_1kr7q07-injector" as the temporary injector directory.[0m
+[32mInjecting "/tmp/python-izygzl5s-ansible/python" as a execv wrapper for the "/usr/local/bin/python" interpreter.[0m
+[32mStream command: pytest -r a -n auto --color yes -p no:cacheprovider -c /app/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /app/test/results/junit/python3.11-controller-units.xml --strict-markers --rootdir /app --confcutdir /app --durations=25 -v test/units/plugins/connection/test_winrm.py[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: forked-1.6.0, anyio-4.10.0, rerunfailures-15.0, xdist-3.6.1, mock-3.14.0
+created: 8/8 workers
+8 workers [28 items]
+
+scheduling tests via LoadScheduling
+
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options0-expected0] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options10-direct10-expected10-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options2-direct2-expected2-True] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options8-direct8-expected8-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options4-direct4-expected4-True] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options0-direct0-expected0-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options6-direct6-expected6-True] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options12-direct12-expected12-False] 
+[gw3][36m [  3%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options6-direct6-expected6-True] 
+[gw2][36m [  7%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options4-direct4-expected4-True] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options7-direct7-expected7-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options5-direct5-expected5-True] 
+[gw4][36m [ 10%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options8-direct8-expected8-False] 
+[gw7][36m [ 14%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options0-expected0] 
+[gw6][36m [ 17%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options12-direct12-expected12-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options9-direct9-expected9-False] 
+[gw1][36m [ 21%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options2-direct2-expected2-True] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options1-expected1] 
+[gw0][36m [ 25%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options0-direct0-expected0-False] 
+[gw5][36m [ 28%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options10-direct10-expected10-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options3-direct3-expected3-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options1-direct1-expected1-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options13-direct13-expected13-False] 
+test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options11-direct11-expected11-False] 
+[gw2][36m [ 32%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options5-direct5-expected5-True] 
+[gw3][36m [ 35%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options7-direct7-expected7-False] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options2-expected2] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options3-expected3] 
+[gw7][36m [ 39%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options1-expected1] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_with_missing_executable_subprocess 
+[gw1][36m [ 42%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options3-direct3-expected3-False] 
+[gw6][36m [ 46%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options13-direct13-expected13-False] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_subprocess 
+[gw5][36m [ 50%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options11-direct11-expected11-False] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_pass_in_output_subprocess 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_with_timeout 
+[gw2][36m [ 53%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options2-expected2] 
+[gw4][36m [ 57%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options9-direct9-expected9-False] 
+[gw0][36m [ 60%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options1-direct1-expected1-False] 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_auth_401 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_get_output_timeout 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options4-expected4] 
+[gw1][36m [ 64%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_subprocess 
+[gw6][36m [ 67%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_pass_in_output_subprocess 
+[gw5][36m [ 71%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_with_timeout 
+[gw7][36m [ 75%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_with_missing_executable_subprocess 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_no_transport 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_operation_timed_out 
+[gw3][36m [ 78%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options3-expected3] 
+[gw0][36m [ 82%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_get_output_timeout 
+test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_other_exception 
+[gw2][36m [ 85%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_auth_401 
+[gw1][36m [ 89%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_no_transport 
+[gw4][36m [ 92%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options4-expected4] 
+[gw7][36m [ 96%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_operation_timed_out 
+[gw3][36m [100%] [0m[32mPASSED[0m test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_other_exception 
+
+- generated xml file: /app/test/results/junit/python3.11-controller-units.xml --
+============================= slowest 25 durations =============================
+0.04s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options3-expected3]
+0.03s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options10-direct10-expected10-False]
+0.03s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options2-direct2-expected2-True]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_with_missing_executable_subprocess
+0.02s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options0-direct0-expected0-False]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options9-direct9-expected9-False]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_connect_failure_auth_401
+0.02s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options11-direct11-expected11-False]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options1-direct1-expected1-False]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options0-expected0]
+0.02s setup    test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options4-expected4]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options4-expected4]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_subprocess
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options1-expected1]
+0.02s setup    test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options1-direct1-expected1-False]
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_error_pass_in_output_subprocess
+0.02s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_with_timeout
+0.01s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_exec_command_get_output_timeout
+0.01s call     test/units/plugins/connection/test_winrm.py::TestWinRMKerbAuth::test_kinit_success_subprocess[options2-expected2]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options13-direct13-expected13-False]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options7-direct7-expected7-False]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options8-direct8-expected8-False]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options5-direct5-expected5-True]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options12-direct12-expected12-False]
+0.01s call     test/units/plugins/connection/test_winrm.py::TestConnectionWinRM::test_set_options[options3-direct3-expected3-False]
+[32m============================== [32m[1m28 passed[0m[32m in 1.38s[0m[32m ==============================[0m
+[35mWARNING: Reviewing previous 1 warning(s):[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+Running test: test/units/plugins/action/test_raw.py
+[32mConfigured locale: C.UTF-8[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+[32mCreating container database.[0m
+Installing requirements for Python 3.11
+[32mStream command with data: /usr/local/bin/python[0m
+Execute command: /usr/local/bin/python /tmp/ansible-test-h2ov8ydo-pip.py install --disable-pip-version-check -r requirements/ansible.txt -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/local/bin/python /tmp/ansible-test-h2ov8ydo-pip.py install --disable-pip-version-check -r test/units/requirements.txt -c requirements/constraints.txt
+[32mRun command: /usr/local/bin/python /app/test/lib/ansible_test/_util/target/tools/yamlcheck.py[0m
+Unit test controller with Python 3.11
+[32mInitializing "/tmp/ansible-test-8opluoec-injector" as the temporary injector directory.[0m
+[32mInjecting "/tmp/python-4akv_du8-ansible/python" as a execv wrapper for the "/usr/local/bin/python" interpreter.[0m
+[32mStream command: pytest -r a -n auto --color yes -p no:cacheprovider -c /app/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /app/test/results/junit/python3.11-controller-units.xml --strict-markers --rootdir /app --confcutdir /app --durations=25 -v test/units/plugins/action/test_raw.py[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: forked-1.6.0, anyio-4.10.0, rerunfailures-15.0, xdist-3.6.1, mock-3.14.0
+created: 8/8 workers
+8 workers [4 items]
+
+scheduling tests via LoadScheduling
+
+test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_task_vars_is_not_None 
+test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_executable_is_not_empty_string 
+test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_check_mode_is_True 
+test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_test_environment_is_None 
+[gw1][36m [ 25%] [0m[32mPASSED[0m test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_executable_is_not_empty_string 
+[gw2][36m [ 50%] [0m[32mPASSED[0m test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_task_vars_is_not_None 
+[gw0][36m [ 75%] [0m[32mPASSED[0m test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_check_mode_is_True 
+[gw3][36m [100%] [0m[32mPASSED[0m test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_test_environment_is_None 
+
+- generated xml file: /app/test/results/junit/python3.11-controller-units.xml --
+============================= slowest 25 durations =============================
+1.01s call     test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_check_mode_is_True
+1.01s call     test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_test_environment_is_None
+0.02s call     test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_executable_is_not_empty_string
+0.02s call     test/units/plugins/action/test_raw.py::TestCopyResultExclude::test_raw_task_vars_is_not_None
+
+(8 durations < 0.005s hidden.  Use -vv to show these durations.)
+[32m============================== [32m[1m4 passed[0m[32m in 2.31s[0m[32m ===============================[0m
+[35mWARNING: Reviewing previous 1 warning(s):[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+Running test: test/units/executor/test_task_executor.py
+[32mConfigured locale: C.UTF-8[0m
+[35mWARNING: Using locale "C.UTF-8" instead of "en_US.UTF-8". Tests which depend on the locale may behave unexpectedly.[0m
+[32mCreating container database.[0m
+Installing requirements for Python 3.11
+[32mStream command with data: /usr/local/bin/python[0m
+Execute command: /usr/local/bin/python /tmp/ansible-test-0ox77aly-pip.py install --disable-pip-version-check -r requirements/ansible.txt -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/local/bin/python /tmp/ansible-test-0ox77aly-pip.py install --disable-pip-version-check -r test/units/requirements.txt -c requirements/constraints.txt
+[32mRun command: /usr/local/bin/python /app/test/lib/ansible_test/_util/target/tools/yamlcheck.py[0m
+Unit test controller with Python 3.11
+[32mInitializing "/tmp/ansible-test-mwlexig3-injector" as the temporary injector directory.[0m
+[32mInjecting "/tmp/python-apfqp3ft-ansible/python" as a execv wrapper for the "/usr/local/bin/python" interpreter.[0m
+[32mStream command: pytest -r a -n auto --color yes -p no:cacheprovider -c /app/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /app/test/results/junit/python3.11-controller-units.xml --strict-markers --rootdir /app --confcutdir /app --durations=25 -v test/units/executor/test_task_executor.py[0m
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.11.13, pytest-8.3.5, pluggy-1.5.0 -- /usr/local/bin/python
+rootdir: /app
+configfile: test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: forked-1.6.0, anyio-4.10.0, rerunfailures-15.0, xdist-3.6.1, mock-3.14.0
+created: 8/8 workers
+8 workers [11 items]
+
+scheduling tests via LoadScheduling
+
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_action_handler 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_normal 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_prefix 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_poll_async_result 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_init 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_loop_items 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_execute 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_recursive_remove_omit 
+[gw1][36m [  9%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_execute 
+[gw4][36m [ 18%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_prefix 
+[gw6][36m [ 27%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_init 
+[gw5][36m [ 36%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_loop_items 
+[gw0][36m [ 45%] [0m[32mPASSED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_recursive_remove_omit 
+[gw3][36m [ 54%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_normal 
+[gw7][36m [ 63%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_poll_async_result 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_clean_res 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run 
+[gw2][36m [ 72%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_action_handler 
+test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_loop 
+[gw1][36m [ 81%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_clean_res 
+[gw0][36m [ 90%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run 
+[gw2][36m [100%] [0m[31mFAILED[0m test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run_loop 
+
+=================================== FAILURES ===================================
+[31m[1m_________________ TestTaskExecutor.test_task_executor_execute __________________[0m
+[gw1] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_execute>
+
+    def test_task_executor_execute(self):
+        fake_loader = DictDataLoader({})
+    
+        mock_host = MagicMock()
+    
+        mock_task = MagicMock()
+        mock_task.action = 'mock.action'
+        mock_task.args = dict()
+        mock_task.become = False
+        mock_task.retries = 0
+        mock_task.delay = -1
+        mock_task.delegate_to = None
+        mock_task.register = 'foo'
+        mock_task.until = None
+        mock_task.changed_when = None
+        mock_task.failed_when = None
+        mock_task.post_validate.return_value = None
+        # mock_task.async_val cannot be left unset, because on Python 3 MagicMock()
+        # > 0 raises a TypeError   There are two reasons for using the value 1
+        # here: on Python 2 comparing MagicMock() > 0 returns True, and the
+        # other reason is that if I specify 0 here, the test fails. ;)
+        mock_task.async_val = 1
+        mock_task.poll = 0
+        mock_task.evaluate_conditional_with_result.return_value = (True, None)
+    
+        mock_play_context = MagicMock()
+        mock_play_context.post_validate.return_value = None
+        mock_play_context.update_vars.return_value = None
+    
+        mock_connection = MagicMock()
+        mock_connection.force_persistence = False
+        mock_connection.supports_persistence = False
+        mock_connection.set_host_overrides.return_value = None
+        mock_connection._connect.return_value = None
+    
+        mock_action = MagicMock()
+        mock_queue = MagicMock()
+    
+        mock_vm = MagicMock()
+        mock_vm.get_delegated_vars_and_hostname.return_value = {}, None
+    
+        shared_loader = MagicMock()
+        job_vars = dict(omit="XXXXXXXXXXXXXXXXXXX")
+    
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=shared_loader,
+            final_q=mock_queue,
+            variable_manager=mock_vm,
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:352: TypeError
+[31m[1m____________ TestTaskExecutor.test_task_executor_get_handler_prefix ____________[0m
+[gw4] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_get_handler_prefix>
+
+    def test_task_executor_get_handler_prefix(self):
+>       te = TaskExecutor(
+            host=MagicMock(),
+            task=MagicMock(),
+            job_vars={},
+            play_context=MagicMock(),
+            loader=DictDataLoader({}),
+            shared_loader_obj=MagicMock(),
+            final_q=MagicMock(),
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:231: TypeError
+[31m[1m___________________ TestTaskExecutor.test_task_executor_init ___________________[0m
+[gw6] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_init>
+
+    def test_task_executor_init(self):
+        fake_loader = DictDataLoader({})
+        mock_host = MagicMock()
+        mock_task = MagicMock()
+        mock_play_context = MagicMock()
+        mock_shared_loader = MagicMock()
+        job_vars = dict()
+        mock_queue = MagicMock()
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=mock_shared_loader,
+            final_q=mock_queue,
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:47: TypeError
+[31m[1m______________ TestTaskExecutor.test_task_executor_get_loop_items ______________[0m
+[gw5] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_get_loop_items>
+
+    def test_task_executor_get_loop_items(self):
+        fake_loader = DictDataLoader({})
+    
+        mock_host = MagicMock()
+    
+        mock_task = MagicMock()
+        mock_task.loop_with = 'items'
+        mock_task.loop = ['a', 'b', 'c']
+    
+        mock_play_context = MagicMock()
+    
+        mock_shared_loader = MagicMock()
+        mock_shared_loader.lookup_loader = lookup_loader
+    
+        job_vars = dict()
+        mock_queue = MagicMock()
+    
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=mock_shared_loader,
+            final_q=mock_queue,
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:138: TypeError
+[31m[1m____________ TestTaskExecutor.test_task_executor_get_handler_normal ____________[0m
+[gw3] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_get_handler_normal>
+
+    def test_task_executor_get_handler_normal(self):
+>       te = TaskExecutor(
+            host=MagicMock(),
+            task=MagicMock(),
+            job_vars={},
+            play_context=MagicMock(),
+            loader=DictDataLoader({}),
+            shared_loader_obj=MagicMock(),
+            final_q=MagicMock(),
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:269: TypeError
+[31m[1m____________ TestTaskExecutor.test_task_executor_poll_async_result _____________[0m
+[gw7] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_poll_async_result>
+
+    def test_task_executor_poll_async_result(self):
+        fake_loader = DictDataLoader({})
+    
+        mock_host = MagicMock()
+    
+        mock_task = MagicMock()
+        mock_task.async_val = 0.1
+        mock_task.poll = 0.05
+    
+        mock_play_context = MagicMock()
+    
+        mock_action = MagicMock()
+        mock_queue = MagicMock()
+    
+        shared_loader = MagicMock()
+        shared_loader.action_loader = action_loader
+    
+        job_vars = dict(omit="XXXXXXXXXXXXXXXXXXX")
+    
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=shared_loader,
+            final_q=mock_queue,
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:407: TypeError
+[31m[1m____________ TestTaskExecutor.test_task_executor_get_action_handler ____________[0m
+[gw2] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_get_action_handler>
+
+    def test_task_executor_get_action_handler(self):
+>       te = TaskExecutor(
+            host=MagicMock(),
+            task=MagicMock(),
+            job_vars={},
+            play_context=MagicMock(),
+            loader=DictDataLoader({}),
+            shared_loader_obj=MagicMock(),
+            final_q=MagicMock(),
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:195: TypeError
+[31m[1m______________ TestTaskExecutor.test_task_executor_run_clean_res _______________[0m
+[gw1] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_run_clean_res>
+
+    def test_task_executor_run_clean_res(self):
+>       te = TaskExecutor(None, MagicMock(), None, None, None, None, None, None)
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'variable_manager'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:100: TypeError
+[31m[1m___________________ TestTaskExecutor.test_task_executor_run ____________________[0m
+[gw0] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_run>
+
+    def test_task_executor_run(self):
+        fake_loader = DictDataLoader({})
+    
+        mock_host = MagicMock()
+    
+        mock_task = MagicMock()
+        mock_task._role._role_path = '/path/to/role/foo'
+    
+        mock_play_context = MagicMock()
+    
+        mock_shared_loader = MagicMock()
+        mock_queue = MagicMock()
+    
+        job_vars = dict()
+    
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=mock_shared_loader,
+            final_q=mock_queue,
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:73: TypeError
+[31m[1m_________________ TestTaskExecutor.test_task_executor_run_loop _________________[0m
+[gw2] linux -- Python 3.11.13 /usr/local/bin/python
+
+self = <units.executor.test_task_executor.TestTaskExecutor testMethod=test_task_executor_run_loop>
+
+    def test_task_executor_run_loop(self):
+        items = ['a', 'b', 'c']
+    
+        fake_loader = DictDataLoader({})
+    
+        mock_host = MagicMock()
+    
+        def _copy(exclude_parent=False, exclude_tasks=False):
+            new_item = MagicMock()
+            new_item.loop_control = MagicMock(break_when=[])
+            return new_item
+    
+        mock_task = MagicMock()
+        mock_task.loop_control = MagicMock(break_when=[])
+        mock_task.copy.side_effect = _copy
+    
+        mock_play_context = MagicMock()
+    
+        mock_shared_loader = MagicMock()
+        mock_queue = MagicMock()
+    
+        job_vars = dict()
+    
+>       te = TaskExecutor(
+            host=mock_host,
+            task=mock_task,
+            job_vars=job_vars,
+            play_context=mock_play_context,
+            loader=fake_loader,
+            shared_loader_obj=mock_shared_loader,
+            final_q=mock_queue,
+            variable_manager=MagicMock(),
+        )
+[1m[31mE       TypeError: TaskExecutor.__init__() missing 1 required positional argument: 'new_stdin'[0m
+
+[1m[31mtest/units/executor/test_task_executor.py[0m:175: TypeError
+- generated xml file: /app/test/results/junit/python3.11-controller-units.xml --
+============================= slowest 25 durations =============================
+0.01s call     test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_init
+0.01s call     test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_run
+0.01s setup    test/units/executor/test_task_executor.py::TestTaskExecutor::test_recursive_remove_omit
+0.01s setup    test/units/executor/test_task_executor.py::TestTaskExecutor::test_task_executor_get_handler_prefix
+
+(21 durations < 0.005s hidden.  Use -vv to show these durations.)
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_execute[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_get_handler_prefix[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_init[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_get_loop_items[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_get_handler_normal[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_poll_async_result[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_get_action_handler[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_run_clean_res[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_run[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31mFAILED[0m test/units/executor/test_task_executor.py::[1mTestTaskExecutor::test_task_executor_run_loop[0m - TypeError: TaskExecutor.__init__() missing 1 required positional argument: ...
+[31m========================= [31m[1m10 failed[0m, [32m1 passed[0m[31m in 2.39s[0m[31m =========================[0m

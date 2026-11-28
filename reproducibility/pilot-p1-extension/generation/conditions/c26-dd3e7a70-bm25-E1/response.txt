@@ -1,0 +1,30 @@
+FILE: seaborn/_core/plot.py
+<<<<<<< SEARCH
+        for ax in self._figure.axes:
+            # TODO we should probably use axes sharing information here
+            # but for now this is a brute-force approach to enforce the
+            # constraint that categorical axes don't have grids.
+            # (Though we'll also want to allow users to turn grids on).
+            for axis in "xy":
+                target = getattr(ax, f"{axis}axis")
+                if isinstance(target.get_major_formatter(), mpl.ticker.StrMethodFormatter):
+                    # TODO This is a fragile heuristic!
+                    # We need a formal way to identify categorical axes in the new
+                    # interface, similar to VectorPlotter.scale_categorical.
+                    # Or wait, does target.units have categories?
+                    pass
+=======
+        for ax in self._figure.axes:
+            for axis in "xy":
+                target = getattr(ax, f"{axis}axis")
+                if target.converter is not None and "Nominal" in type(target.converter).__name__:
+                    getattr(ax, f"{axis}grid")(False)
+                    n = len(target.get_ticklocs())
+                    if n > 0:
+                        if axis == "x":
+                            ax.set_xlim(-.5, n - .5, auto=None)
+                        else:
+                            ax.set_ylim(n - .5, -.5, auto=None)
+                            if not ax.yaxis_inverted():
+                                ax.invert_yaxis()
+>>>>>>> REPLACE

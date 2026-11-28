@@ -1,0 +1,8 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 1
+antes de c11-26723e00-hybrid-E1 | disco libre 7.19 GB | RAM libre 12.6 GB
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+c11-26723e00-hybrid-E1 {'outcome_reported': 'not_resolved', 'classified': 'apply_undetermined', 'apply_status': 'unknown', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 21.3}
+FIN

@@ -1,0 +1,56 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": 429,
+      "outcome": "api_error",
+      "retryable": true
+    },
+    {
+      "attempt": 2,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c07-e3bcdd6f-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:51:27.814921Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c07-e3bcdd6f-bm25",
+  "prompt_sha256": "bfea49da06beb21e24cbd54d9b26434de4b61c7686c246822e1f68172fadf75d",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 291,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 291,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "184fee6f99d74a711c69c41384b134c5cdfb92e4d6961dbaf671cfc0cc9445ef",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:16.847403Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 2613,
+    "output": 58,
+    "thinking": 0,
+    "total": 2671
+  }
+}

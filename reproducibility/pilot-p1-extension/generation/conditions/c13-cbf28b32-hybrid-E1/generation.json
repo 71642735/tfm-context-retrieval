@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c13-cbf28b32-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:52:54.978396Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c13-cbf28b32-hybrid",
+  "prompt_sha256": "d10fda37b20c936aa616eb7b2fd29395f7552cc1d0f5c3f927294ca882a1b9d8",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 404,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 404,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "7eba609ccd5856934fa2cc97b97f26392755e7be98e06dbc20f71127fd61d344",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:52:54.088998Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "Significant-Gravitas__AutoGPT-4652",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 9522,
+    "output": 95,
+    "thinking": 0,
+    "total": 9617
+  }
+}

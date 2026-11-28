@@ -1,0 +1,22 @@
+FILE: sklearn/compose/_column_transformer.py
+<<<<<<< SEARCH
+        for _, trans, _ in chain(
+            self.transformers,
+            getattr(self, "_additional_transformers", []),
+        ):
+            _set_output_wrapped(trans, transform=transform)
+
+        return self
+=======
+        transformers = chain(
+            self.transformers,
+            getattr(self, "_additional_transformers", []),
+        )
+        if hasattr(self.remainder, "set_output"):
+            transformers = chain(transformers, [("", self.remainder, None)])
+
+        for _, trans, _ in transformers:
+            _set_output_wrapped(trans, transform=transform)
+
+        return self
+>>>>>>> REPLACE

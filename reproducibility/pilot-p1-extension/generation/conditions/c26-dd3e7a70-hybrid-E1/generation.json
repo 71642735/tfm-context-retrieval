@@ -1,0 +1,56 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "code": 429,
+      "outcome": "api_error",
+      "retryable": true
+    },
+    {
+      "attempt": 2,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c26-dd3e7a70-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:55:46.559158Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c26-dd3e7a70-hybrid",
+  "prompt_sha256": "490694550359833c7ebb06659958b3c9a02531bc12209713f65db1a56d336c5a",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 3449,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 3449,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "bc624996bbb5b3af448648f5eecf0ddc52b65ff96c5060047b6f704f73e2b5e1",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:55:31.896609Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "mwaskom__seaborn-3069",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 8227,
+    "output": 882,
+    "thinking": 0,
+    "total": 9109
+  }
+}

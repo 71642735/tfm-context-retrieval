@@ -5,17 +5,18 @@ Material de estudio para la exposición. Complementa el informe técnico
 
 **Cómo leerlo.** Cada respuesta lleva una etiqueta:
 
-| Etiqueta | Significa | Qué puedes hacer en la defensa |
-|---|---|---|
-| ✅ **RESPALDADA** | Se apoya en resultados del experimento o en comprobaciones ya realizadas. | Afirmarla con seguridad. |
-| 🟡 **PARCIAL** | Parte es dato y parte depende de una prueba pendiente. | Dar el dato y decir claramente qué falta. |
-| ⏳ **PENDIENTE** | Depende de comprobaciones que aún no se han hecho. | Presentarla como línea de trabajo o hipótesis, nunca como resultado. |
+| Etiqueta          | Significa                                                                 | Qué puedes hacer en la defensa                                       |
+| ----------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| ✅ **RESPALDADA** | Se apoya en resultados del experimento o en comprobaciones ya realizadas. | Afirmarla con seguridad.                                             |
+| 🟡 **PARCIAL**    | Parte es dato y parte depende de una prueba pendiente.                    | Dar el dato y decir claramente qué falta.                            |
+| ⏳ **PENDIENTE**  | Depende de comprobaciones que aún no se han hecho.                        | Presentarla como línea de trabajo o hipótesis, nunca como resultado. |
 
 **Cómo está organizado.**
+
 - **Banco de preguntas del tribunal (secciones 1 a 7):** preguntas con respuestas breves y orales, para la defensa.
 - **Preparación técnica del piloto P1 (sección 9):** cinco preguntas sobre el filtro G, la comparación justa entre `O1n` y `E1`, la
   evaluación funcional y el hallazgo de `strip()`. El piloto **no se ha ejecutado**.
-- **Guía de estudio del diagnóstico downstream (sección 8):** explicaciones paso a paso para *entender* qué hicimos, por qué,
+- **Guía de estudio del diagnóstico downstream (sección 8):** explicaciones paso a paso para _entender_ qué hicimos, por qué,
   cómo lo comprobamos y qué se puede defender. Termina con un resumen de un minuto, cinco ideas clave, un glosario y los
   errores que hay que evitar.
 - **Regla para no duplicar:** si ya existía una pregunta equivalente en el banco, la **respuesta oral** sigue en esa pregunta y
@@ -24,19 +25,19 @@ Material de estudio para la exposición. Complementa el informe técnico
 
 **Ruta de estudio recomendada** (léela en este orden; P1 a P16 son las preguntas de la guía):
 
-| Bloque | Pregunta de la guía | Respuesta oral |
-|---|---|---|
-| 1. El problema que señaló Pablo | P1 ¿Por qué solo 9 de 150 llegaron a la evaluación funcional? | 1.1 |
-| | P2 ¿Qué significa realmente `invalid_patch`? | Guía (8.1) |
-| 2. Qué descubrimos en los 141 rechazos | P3 Causas de rechazo | Guía (8.2); ver también 1.3 y 1.6 |
-| | P4 Problema con las rutas · P6 CRLF y LF | 3.1 · 3.4 |
-| | P5 Diferencia entre `-p0` y `-p1` | Guía (8.2) |
-| 3. Cómo hicimos las 1.800 comprobaciones | P7 De dónde salen las 1.800 | Guía (8.3) |
-| | P8 Cómo se ejecutaron · P9 Reproducibilidad | 3.8 · 3.7 |
-| 4. Qué descubrimos con la matriz | P10 Cuántos parches se recuperan · P11 Recuperar no es resolver · P12 Ficheros que recibió el modelo | 7.3 · 2.6 · 7.4 |
-| 5. Limitaciones y preguntas difíciles | P13 Por qué no en Linux · P15 ¿Qué estrategia es mejor? | Guía (8.5); ver también 2.3, 4.2 y 7.5 |
-| | P14 `git apply --check` frente a evaluación funcional · P16 Mejoras | 7.6 · 5.5 |
-| 6. Para repasar | Resumen de un minuto, cinco ideas, glosario y errores a evitar | Guía (8.6) |
+| Bloque                                   | Pregunta de la guía                                                                                  | Respuesta oral                         |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1. El problema que señaló Pablo          | P1 ¿Por qué solo 9 de 150 llegaron a la evaluación funcional?                                        | 1.1                                    |
+|                                          | P2 ¿Qué significa realmente `invalid_patch`?                                                         | Guía (8.1)                             |
+| 2. Qué descubrimos en los 141 rechazos   | P3 Causas de rechazo                                                                                 | Guía (8.2); ver también 1.3 y 1.6      |
+|                                          | P4 Problema con las rutas · P6 CRLF y LF                                                             | 3.1 · 3.4                              |
+|                                          | P5 Diferencia entre `-p0` y `-p1`                                                                    | Guía (8.2)                             |
+| 3. Cómo hicimos las 1.800 comprobaciones | P7 De dónde salen las 1.800                                                                          | Guía (8.3)                             |
+|                                          | P8 Cómo se ejecutaron · P9 Reproducibilidad                                                          | 3.8 · 3.7                              |
+| 4. Qué descubrimos con la matriz         | P10 Cuántos parches se recuperan · P11 Recuperar no es resolver · P12 Ficheros que recibió el modelo | 7.3 · 2.6 · 7.4                        |
+| 5. Limitaciones y preguntas difíciles    | P13 Por qué no en Linux · P15 ¿Qué estrategia es mejor?                                              | Guía (8.5); ver también 2.3, 4.2 y 7.5 |
+|                                          | P14 `git apply --check` frente a evaluación funcional · P16 Mejoras                                  | 7.6 · 5.5                              |
+| 6. Para repasar                          | Resumen de un minuto, cinco ideas, glosario y errores a evitar                                       | Guía (8.6)                             |
 
 Las cifras proceden de `results/downstream_results_final.jsonl`, de las tablas de la memoria (v2.6) y de
 `diagnostics/downstream-patches/`. **Antes de la defensa, actualiza este documento con lo que cambie en la
@@ -44,34 +45,35 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 
 ## Cifras clave para tener a mano
 
-| Dato | Valor | Fuente |
-|---|---|---|
-| Tareas / repositorios / condiciones | 50 / 20 / 150 (3 estrategias × 50) | Memoria, cap. 3 y 5 |
-| Modelo y configuración | `gemini-3.5-flash-lite`, K = 10, Pass@1, 4096 tokens, razonamiento *minimal* | Memoria, 3.3.5 |
-| Resultado downstream | 141 `invalid_patch`, 7 `not_resolved`, 2 `resolved` | `results/downstream_results_final.jsonl` |
-| `resolved` | 2, ambos con BM25 | Memoria, Tabla 6 |
-| Causas de los 141 | 45 fichero inexistente, 41 parche corrupto, 24 sin diff, 24 contexto no coincide, 7 fragmento sin cabecera | `diagnostics/.../invalid_patches_classification.csv` |
-| `invalid_patch` con estructura de parche reconocible por Git | 117 de 141 (83 %): 112 con cabeceras completas y 5 con cabecera defectuosa. Sin diff: 24 (17 %) | Diagnóstico, sec. 2.1 y D-001 |
-| Parches sin prefijo `a/` `b/` | 94 de los 141 (93 con `-p` natural y 1 mixto; los 9 aplicables sí lo llevan) | Diagnóstico, sec. 3 |
-| Recuperados con `git apply --check -p0` (reconstrucción CRLF, observación previa) | 9 de 94 | Diagnóstico, sec. 7 |
-| Matriz completa, `-p` natural, de 123 `invalid_patch` | Filtro original reconstruido (CC): 9 · parche LF y árbol CRLF (LC): 11 · parche CRLF y árbol LF (CL): 0 · parche LF y árbol LF (LL): 11 | Diagnóstico, sec. 14.2 |
-| Matriz completa, `-p1` (el de los evaluadores) | 0 de 141 aplican en las cuatro combinaciones CRLF/LF; los 9 controles aplican en CC, LC y LL | Diagnóstico, sec. 14.4 |
-| No aplican en ninguna de las 8 celdas | 130 de 141 (92,2 %) | Diagnóstico, sec. 14.14 |
-| Contexto o corrupt en LL (`-p` natural) | 96 de 123 (78 %; 68 % de los 141); en 46 de los 96 el parche edita ficheros que no estaban en el contexto recuperado (dato exploratorio) | Diagnóstico, sec. 14.6 |
-| Parches guardados con CRLF | 150 de 150 | Diagnóstico, sec. 7 |
-| F1 a nivel de fichero, K = 5 | BM25 0,2578 · RRF 0,2505 · UniXcoder 0,1673 | Memoria, Tablas 3-5 |
-| Comprobaciones del diagnóstico | **1.800** = 1.200 (matriz principal, 150 × 8) + 600 (robustez, 150 × 4); no son generaciones ni evaluaciones funcionales | Diagnóstico, sec. 14 |
-| 123 y 18 | 123 parches con `-p` natural interpretable; 18 fuera de ese análisis (17 sin cabeceras y 1 con `-p` indeterminado) | Diagnóstico, sec. 14.2 |
-| Los 11 recuperables | 9 tareas en 7 repositorios; 9 necesitan solo prefijos y 2 prefijos y finales de línea; 0 cambios de contenido | Diagnóstico, sec. 15.1 |
-| Ficheros que recibió el modelo (96) | 50 con todos sus ficheros en el contexto, 41 con ninguno y 5 parcialmente (46 con algún fichero no visto) | `analisis_ficheros_contexto.json` |
-| Los 24 sin diff (lectura manual, orientativa) | 8 rechazos explícitos, 3 textos que argumentan falta de contexto, 2 mensajes de error, 7 solo cabeceras de fichero, 4 otros textos | Lectura de `logs/downstream/*/patch.diff` (no está en un script) |
-| Bloques Markdown pese a la instrucción | 60 de 150 salidas | `analisis_anclaje_contenido.json` |
+| Dato                                                                              | Valor                                                                                                                                    | Fuente                                                           |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Tareas / repositorios / condiciones                                               | 50 / 20 / 150 (3 estrategias × 50)                                                                                                       | Memoria, cap. 3 y 5                                              |
+| Modelo y configuración                                                            | `gemini-3.5-flash-lite`, K = 10, Pass@1, 4096 tokens, razonamiento _minimal_                                                             | Memoria, 3.3.5                                                   |
+| Resultado downstream                                                              | 141 `invalid_patch`, 7 `not_resolved`, 2 `resolved`                                                                                      | `results/downstream_results_final.jsonl`                         |
+| `resolved`                                                                        | 2, ambos con BM25                                                                                                                        | Memoria, Tabla 6                                                 |
+| Causas de los 141                                                                 | 45 fichero inexistente, 41 parche corrupto, 24 sin diff, 24 contexto no coincide, 7 fragmento sin cabecera                               | `diagnostics/.../invalid_patches_classification.csv`             |
+| `invalid_patch` con estructura de parche reconocible por Git                      | 117 de 141 (83 %): 112 con cabeceras completas y 5 con cabecera defectuosa. Sin diff: 24 (17 %)                                          | Diagnóstico, sec. 2.1 y D-001                                    |
+| Parches sin prefijo `a/` `b/`                                                     | 94 de los 141 (93 con `-p` natural y 1 mixto; los 9 aplicables sí lo llevan)                                                             | Diagnóstico, sec. 3                                              |
+| Recuperados con `git apply --check -p0` (reconstrucción CRLF, observación previa) | 9 de 94                                                                                                                                  | Diagnóstico, sec. 7                                              |
+| Matriz completa, `-p` natural, de 123 `invalid_patch`                             | Filtro original reconstruido (CC): 9 · parche LF y árbol CRLF (LC): 11 · parche CRLF y árbol LF (CL): 0 · parche LF y árbol LF (LL): 11  | Diagnóstico, sec. 14.2                                           |
+| Matriz completa, `-p1` (el de los evaluadores)                                    | 0 de 141 aplican en las cuatro combinaciones CRLF/LF; los 9 controles aplican en CC, LC y LL                                             | Diagnóstico, sec. 14.4                                           |
+| No aplican en ninguna de las 8 celdas                                             | 130 de 141 (92,2 %)                                                                                                                      | Diagnóstico, sec. 14.14                                          |
+| Contexto o corrupt en LL (`-p` natural)                                           | 96 de 123 (78 %; 68 % de los 141); en 46 de los 96 el parche edita ficheros que no estaban en el contexto recuperado (dato exploratorio) | Diagnóstico, sec. 14.6                                           |
+| Parches guardados con CRLF                                                        | 150 de 150                                                                                                                               | Diagnóstico, sec. 7                                              |
+| F1 a nivel de fichero, K = 5                                                      | BM25 0,2578 · RRF 0,2505 · UniXcoder 0,1673                                                                                              | Memoria, Tablas 3-5                                              |
+| Comprobaciones del diagnóstico                                                    | **1.800** = 1.200 (matriz principal, 150 × 8) + 600 (robustez, 150 × 4); no son generaciones ni evaluaciones funcionales                 | Diagnóstico, sec. 14                                             |
+| 123 y 18                                                                          | 123 parches con `-p` natural interpretable; 18 fuera de ese análisis (17 sin cabeceras y 1 con `-p` indeterminado)                       | Diagnóstico, sec. 14.2                                           |
+| Los 11 recuperables                                                               | 9 tareas en 7 repositorios; 9 necesitan solo prefijos y 2 prefijos y finales de línea; 0 cambios de contenido                            | Diagnóstico, sec. 15.1                                           |
+| Ficheros que recibió el modelo (96)                                               | 50 con todos sus ficheros en el contexto, 41 con ninguno y 5 parcialmente (46 con algún fichero no visto)                                | `analisis_ficheros_contexto.json`                                |
+| Los 24 sin diff (lectura manual, orientativa)                                     | 8 rechazos explícitos, 3 textos que argumentan falta de contexto, 2 mensajes de error, 7 solo cabeceras de fichero, 4 otros textos       | Lectura de `logs/downstream/*/patch.diff` (no está en un script) |
+| Bloques Markdown pese a la instrucción                                            | 60 de 150 salidas                                                                                                                        | `analisis_anclaje_contenido.json`                                |
 
 ---
 
 ## 1. Los 141 parches inválidos y sus causas
 
 ### 1.1 ¿Por qué el 94 % de los parches no se pueden aplicar? (es decir, ¿por qué solo 9 de 150 llegaron a la evaluación funcional?)
+
 ✅ **RESPALDADA** (descripción) · 🟡 (causa raíz)
 
 > «En el experimento original generamos 150 parches, pero 141 fueron rechazados por una comprobación previa de
@@ -87,9 +89,10 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > 141 (83 %) tienen estructura de parche que Git reconoce y 24 (17 %) no contienen diff. No es, por tanto, solo un
 > problema de formato: la causa última (modelo, prompt, formato de salida o recuperación) **no está determinada**.
 
-*Si la pregunta es «¿no invalida eso las conclusiones del experimento?»: ver la respuesta oral y la precisión en 4.3.*
+_Si la pregunta es «¿no invalida eso las conclusiones del experimento?»: ver la respuesta oral y la precisión en 4.3._
 
 ### 1.2 ¿Es un problema del modelo o de su pipeline?
+
 🟡 **PARCIAL** (actualizada el 2026-11-12 tras la matriz completa)
 
 > No puedo repartirlo con precisión y por eso no atribuyo los fallos solo al modelo. Hechos: el prompt solo pide
@@ -101,6 +104,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > modelo, el prompt, el formato de salida o la recuperación: **no está determinado**.
 
 ### 1.3 ¿Qué son los 24 casos en los que no hay diff?
+
 ✅ **RESPALDADA** (qué son, por lectura manual) · ⏳ (por qué)
 
 > No son todos iguales. Leyendo los 24 textos: **8** son un rechazo explícito («I cannot… porque el contexto recuperado
@@ -112,6 +116,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > un script**.
 
 ### 1.4 ¿Cómo los clasificó y de dónde salen los números?
+
 ✅ **RESPALDADA**
 
 > De los 150 `patch.diff` y del campo `detail` del fichero de resultados, que conserva el mensaje completo de
@@ -119,6 +124,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > (`classify_invalid_patches.py`) y queda tabulada por tarea y estrategia en un CSV.
 
 ### 1.5 ¿Hay alguna estrategia de recuperación con más parches inválidos?
+
 ✅ **RESPALDADA**
 
 > No de forma relevante: 47 con BM25, 48 con UniXcoder y 46 con RRF. El problema es transversal a las tres,
@@ -126,6 +132,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > recuperación.
 
 ### 1.6 ¿Por qué inicialmente se contabilizaron 113 parches con estructura de diff y posteriormente 117?
+
 ✅ **RESPALDADA**
 
 > Porque eran dos criterios distintos. La auditoría inicial usaba una heurística de subcadenas: buscaba `--- `,
@@ -141,9 +148,11 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 ## 2. Recuperación de contexto, aplicabilidad del parche y resolución funcional
 
 ### 2.1 Explique la diferencia entre las tres cosas.
+
 ✅ **RESPALDADA**
 
 > Son tres etapas encadenadas con métricas distintas.
+>
 > 1. **Recuperación**: ¿el contexto seleccionado contiene lo relevante? Se mide con cobertura, precisión y F1
 >    frente al gold context, a nivel de fichero y de línea.
 > 2. **Aplicabilidad**: ¿el parche generado por el LLM se puede aplicar al repositorio? Se mide con
@@ -155,14 +164,16 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > hay evaluación funcional.
 
 ### 2.2 ¿Por qué BM25 recupera mejor si luego casi nada se resuelve?
+
 🟡 **PARCIAL**
 
 > Porque son etapas distintas. BM25 obtiene el mayor F1 de recuperación en las seis configuraciones, pero la
 > resolución depende también de que el modelo genere un diff aplicable y correcto. En mi experimento, solo 9
 > de 150 condiciones llegaron a la evaluación funcional y 2 se resolvieron, ambas con BM25. Con 2 casos no
-> puedo afirmar que BM25 *cause* más resoluciones; es una observación descriptiva.
+> puedo afirmar que BM25 _cause_ más resoluciones; es una observación descriptiva.
 
 ### 2.3 ¿Demuestra su experimento que mejor recuperación implica más resoluciones?
+
 ✅ **RESPALDADA** (que **no** lo demuestra)
 
 > No. Los dos casos resueltos tienen valores medios de cobertura y F1 más altos (a nivel de línea, cobertura
@@ -170,6 +181,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > es que una recuperación razonable no basta si el parche no se puede aplicar.
 
 ### 2.4 ¿Por qué solo evaluó el LLM con K = 10?
+
 ✅ **RESPALDADA**
 
 > Para mantener una cantidad de contexto fija y comparable entre estrategias, y elegida **antes** de ver los
@@ -177,6 +189,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > resolución con K = 5 o K = 20.
 
 ### 2.5 ¿Por qué no usó un agente que explore el repositorio?
+
 ✅ **RESPALDADA**
 
 > El objetivo era aislar el efecto de la **estrategia de recuperación**. Un agente interactivo (por ejemplo
@@ -184,9 +197,11 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > recuperación aquí es estática, antes de la generación.
 
 ### 2.6 ¿Qué diferencia hay entre un parche reconocible, uno aplicable y uno que resuelve la incidencia?
+
 ✅ **RESPALDADA**
 
 > Son tres etapas distintas y cada una exige más que la anterior.
+>
 > 1. **Reconocible**: el texto del modelo tiene estructura de parche y Git la detecta. Es una propiedad del
 >    **formato**. 117 de los 141 `invalid_patch` cumplen esto.
 > 2. **Aplicable**: además, `git apply --check` acepta el parche sobre el repositorio en el commit de la tarea:
@@ -199,22 +214,24 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > reconocible" no demuestra que el modelo acierte, sino solo que produce algo con forma de parche. Esta pregunta
 > es distinta de la 2.1, que separa recuperación, aplicabilidad y resolución.
 
-*Para estudiarla con más detalle: guía de estudio, **P11** (sección 8.4).*
+_Para estudiarla con más detalle: guía de estudio, **P11** (sección 8.4)._
 
 ---
 
 ## 3. Prefijos de rutas, `git apply`, LF/CRLF y reproducibilidad
 
 ### 3.1 ¿Qué son los prefijos `a/` y `b/` y por qué importan?
+
 ✅ **RESPALDADA**
 
 > Un diff de Git suele escribir las rutas como `a/ruta` y `b/ruta`. `git apply` por defecto usa `-p1`, que
 > elimina el primer componente de cada ruta. Si el diff no lleva esos prefijos, Git quita en realidad el
 > primer directorio real (por ejemplo `src/` en `src/_pytest/pastebin.py`) y busca un fichero que no existe.
 
-*Para estudiarla con más detalle: guía de estudio, **P4** (sección 8.2).*
+_Para estudiarla con más detalle: guía de estudio, **P4** (sección 8.2)._
 
 ### 3.2 ¿Cuántos fallos se deben a ese problema?
+
 ✅ **RESPALDADA** (actualizada el 2026-11-12)
 
 > 94 de los 141 parches no llevan prefijos `a/` `b/` (93 con `-p` natural y 1 mixto), y 44 de los 45 "fichero
@@ -225,6 +242,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > diagnóstico, no un comportamiento del evaluador.
 
 ### 3.3 ¿Por qué los parches aplicables llevan prefijo y los otros no?
+
 🟡 **PARCIAL**
 
 > El dato es que los 9 aplicables llevan `a/` y `b/`, y ninguno de los que no los llevan llegó a la
@@ -232,6 +250,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > la ruta tal cual aparece en el contexto, pero **no he analizado por qué elige una u otra**.
 
 ### 3.4 ¿Qué pasa con LF y CRLF?
+
 ✅ **RESPALDADA** (actualizada el 2026-11-12)
 
 > Dos hechos: `core.autocrlf=true` en mi Git global, de modo que el árbol de trabajo está en CRLF, y los 150
@@ -241,15 +260,17 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > falla (8 de los 9 controles fallan en esa combinación), pero según el código los evaluadores reciben el parche leído con
 > `read_text`, es decir, en LF.
 
-*Para estudiarla con más detalle: guía de estudio, **P6** (sección 8.2).*
+_Para estudiarla con más detalle: guía de estudio, **P6** (sección 8.2)._
 
 ### 3.5 ¿Por qué se guardaron los parches con CRLF?
+
 ⏳ **PENDIENTE**
 
 > Mi hipótesis es que `Path.write_text` en Windows convierte `\n` en `\r\n`. Lo he observado en los bytes de
 > los archivos, pero no he reproducido la causa de forma controlada.
 
 ### 3.6 ¿Su comprobación de aplicabilidad es equivalente a la del evaluador oficial?
+
 🟡 **PARCIAL** (actualizada el 2026-11-12)
 
 > No es equivalente y no lo afirmo. Mi filtro usaba el parche CRLF, el árbol de Windows y `git apply --check`
@@ -259,6 +280,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > Pero eso **no demuestra equivalencia**: no ejecuté los evaluadores ni modelé sus alternativas.
 
 ### 3.7 ¿Cómo garantiza la reproducibilidad?
+
 ✅ **RESPALDADA** (selección, registros y comprobaciones) · 🟡 (entorno)
 
 > La muestra se selecciona con semilla fija (42) y se conserva en `results/final_tasks.csv`; se guardan el prompt, el
@@ -271,9 +293,10 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > garantizado: la reproducibilidad bit a bit del LLM (una sola generación con un modelo remoto) ni que el diagnóstico
 > reproduzca el entorno Linux/Docker de los evaluadores.
 
-*Para estudiarla con más detalle: guía de estudio, **P9** (sección 8.3).*
+_Para estudiarla con más detalle: guía de estudio, **P9** (sección 8.3)._
 
 ### 3.8 ¿Cómo comprobó el efecto de LF/CRLF sin repetir el experimento?
+
 ✅ **RESPALDADA** (actualizada el 2026-11-12)
 
 > «Para investigar los problemas de aplicabilidad desarrollé un script en Python que automatizaba una matriz de pruebas.
@@ -284,13 +307,14 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > resultados y verifiqué que los archivos originales no se modificaran. Además, validé que el script reprodujera
 > exactamente los 150 resultados iniciales antes de interpretar las nuevas condiciones».
 
-*Para estudiarla con más detalle: guía de estudio, **P7** y **P8** (sección 8.3).*
+_Para estudiarla con más detalle: guía de estudio, **P7** y **P8** (sección 8.3)._
 
 ---
 
 ## 4. Validez de los resultados originales
 
 ### 4.1 ¿Son fiables los resultados de recuperación (BM25, UniXcoder, RRF)?
+
 ✅ **RESPALDADA**
 
 > Sí en lo que miden: los rankings y las métricas se calculan antes y con independencia del LLM, con las mismas
@@ -298,6 +322,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > a la fase de generación y aplicación, **no** al cálculo de cobertura, precisión y F1.
 
 ### 4.2 ¿Es significativa la ventaja de BM25 sobre RRF?
+
 ⏳ **PENDIENTE**
 
 > BM25 obtiene el mayor F1 medio en todas las configuraciones, pero algunas diferencias son pequeñas (por
@@ -307,6 +332,7 @@ memoria final** (por ejemplo, si se repite la evaluación con el LLM).
 > significativamente mejor.
 
 ### 4.3 ¿Se pueden fiar de la evaluación con el LLM? ¿Por qué solamente 9 de los 150 parches llegaron a evaluarse funcionalmente? ¿No invalida eso las conclusiones del experimento?
+
 🟡 **PARCIAL** (ampliada el 2026-11-12)
 
 > Los 9 casos evaluados funcionalmente son fiables. Pero 141 de 150 condiciones no llegaron a esa evaluación,
@@ -323,9 +349,10 @@ funcional».
 **Precisión fundamental.** Los 141 rechazos **limitan las conclusiones sobre resolución funcional**, pero **no invalidan
 automáticamente** los resultados independientes de la evaluación de recuperación de contexto (cobertura, precisión y F1 de
 BM25, UniXcoder y RRF), que se calculan antes y con independencia del LLM (pregunta 4.1). Lo que sí queda sin respaldo es
-cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
+cualquier afirmación sobre qué estrategia ayuda más a _resolver_ incidencias.
 
 ### 4.4 ¿Los 141 `invalid_patch` están correctamente etiquetados?
+
 ✅ **RESPALDADA** (el etiquetado) · 🟡 (su significado)
 
 > Sí: son reproducibles como resultado del filtro que apliqué (150 de 150 en la línea base, con el mensaje de Git
@@ -334,6 +361,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > "rechazado por el evaluador" ni como "error del modelo".
 
 ### 4.5 ¿Comprobó que no se contabilizaran errores de infraestructura como fallos del modelo?
+
 ✅ **RESPALDADA**
 
 > Sí. El pipeline distingue `infrastructure_error` de `invalid_patch`, `resolved` y `not_resolved`, y los
@@ -342,6 +370,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > marcada como fallo de infraestructura.
 
 ### 4.6 ¿Cambiar de 113 a 117 invalida los resultados originales?
+
 ✅ **RESPALDADA**
 
 > No. Es una corrección de la **clasificación descriptiva** de los parches inválidos, no una modificación de los
@@ -357,6 +386,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 ## 5. Decisiones metodológicas y alternativas de mejora
 
 ### 5.1 ¿Por qué solo 50 tareas?
+
 ✅ **RESPALDADA**
 
 > Es un compromiso entre diversidad, coste computacional y tiempo. Selección reproducible, con rondas por
@@ -364,6 +394,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > estadísticamente representativa de ContextBench.
 
 ### 5.2 ¿Por qué UniXcoder y no un modelo de embeddings más reciente?
+
 ✅ **RESPALDADA**
 
 > Inicialmente consideré `Salesforce/SFR-Embedding-Code-400M_R`, pero tuvo incompatibilidades con el entorno.
@@ -371,6 +402,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > configuración fija. Reconozco que mi conclusión sobre "semántica" se refiere a esta instancia concreta.
 
 ### 5.3 ¿Por qué chunking por funciones?
+
 ✅ **RESPALDADA**
 
 > Para tener unidades comparables y deterministas usando la estructura sintáctica de Python, igual para las
@@ -378,6 +410,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > independientes, lo que puede perjudicar a algunas tareas.
 
 ### 5.4 ¿Por qué no cambió el prompt al ver tantos parches inválidos?
+
 ✅ **RESPALDADA**
 
 > Para no introducir una variable nueva a mitad del experimento y mantener comparables las tres estrategias.
@@ -385,6 +418,7 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > dejó la segunda fase con poca información, y por eso mi director sugiere abordarla.
 
 ### 5.5 ¿Cómo mejoraría la evaluación con el LLM?
+
 🟡 **PARCIAL** (la línea) · ⏳ (su efecto) (actualizada el 2026-11-12)
 
 > Hay dos líneas de naturaleza distinta. **A. Recuperar mecánicamente** parches ya generados, normalizando rutas y finales
@@ -398,10 +432,11 @@ cualquier afirmación sobre qué estrategia ayuda más a *resolver* incidencias.
 > citar, aplicar y resolver se explica en 7.4). El diagnóstico D-004 está **cerrado**; el protocolo del piloto P1 (D-005) y el
 > análisis secundario S1 son **propuestas**: **no están aprobados ni ejecutados**.
 
-*Para estudiarla con más detalle: guía de estudio, **P16** (sección 8.5). La preparación técnica del piloto (filtro G, comparación
-justa y evaluación funcional simulada) está en la sección 9.*
+_Para estudiarla con más detalle: guía de estudio, **P16** (sección 8.5). La preparación técnica del piloto (filtro G, comparación
+justa y evaluación funcional simulada) está en la sección 9._
 
 ### 5.6 ¿Cambiaría cómo se guardan los parches?
+
 🟡 **PARCIAL** (actualizada el 2026-11-12)
 
 > Sí, si se repite el experimento: guardar con finales de línea LF explícitos y normalizar prefijos. La matriz indica
@@ -409,6 +444,7 @@ justa y evaluación funcional simulada) está en la sección 9.*
 > entre el filtro y los evaluadores. Se documentaría como corrección del protocolo, no del resultado.
 
 ### 5.7 ¿Por qué no hizo ajuste de hiperparámetros?
+
 ✅ **RESPALDADA**
 
 > Para evitar adaptar la configuración a las tareas evaluadas y mantener las condiciones comunes. UniXcoder
@@ -420,6 +456,7 @@ justa y evaluación funcional simulada) está en la sección 9.*
 ## 6. Limitaciones y conclusiones defendibles
 
 ### 6.1 ¿Cuáles son las principales limitaciones?
+
 ✅ **RESPALDADA**
 
 > Muestra pequeña de 50 tareas en Python; un solo modelo y una sola generación por condición; K = 10 fijo en
@@ -428,6 +465,7 @@ justa y evaluación funcional simulada) está en la sección 9.*
 > comprobación (Windows, CRLF) frente al evaluador oficial.
 
 ### 6.2 ¿Qué conclusiones puede defender con seguridad?
+
 ✅ **RESPALDADA**
 
 > 1. En mi muestra, BM25 obtiene los valores medios de F1 más altos; RRF se acerca y UniXcoder queda por debajo.
@@ -438,14 +476,16 @@ justa y evaluación funcional simulada) está en la sección 9.*
 >    aplicación del parche.
 
 ### 6.3 ¿Qué no puede defender?
+
 ✅ **RESPALDADA**
 
-> Que BM25 sea significativamente mejor (falta la prueba estadística); que BM25 *cause* más resoluciones (hay
+> Que BM25 sea significativamente mejor (falta la prueba estadística); que BM25 _cause_ más resoluciones (hay
 > 2 casos); que la recuperación semántica sea peor en general (solo evalúo UniXcoder con una configuración);
 > que los 141 `invalid_patch` sean errores del modelo (parte puede ser formato o entorno); y que los
 > resultados se mantengan en otros lenguajes, repositorios o modelos.
 
 ### 6.4 ¿Qué aporta entonces el trabajo?
+
 ✅ **RESPALDADA**
 
 > Un procedimiento común y reproducible para comparar estrategias de recuperación en dos niveles, recuperación
@@ -453,6 +493,7 @@ justa y evaluación funcional simulada) está en la sección 9.*
 > por qué la segunda fase aporta poca evidencia, con un diagnóstico documentado de las causas.
 
 ### 6.5 Si tuviera más tiempo, ¿qué haría primero?
+
 🟡 **PARCIAL**
 
 > 1. Una prueba de significación pareada (Wilcoxon o bootstrap) sobre el F1 por tarea.
@@ -469,15 +510,16 @@ medida con `git apply --check` sobre una reconstrucción; **no** es aceptación 
 funcional. Los resultados originales no cambian.
 
 ### 7.1 ¿Cuál es la conclusión definitiva del diagnóstico?
+
 ✅ **RESPALDADA**
 
 > Los 141 `invalid_patch` son reproducibles como resultado del filtro que apliqué (150 de 150 en la línea base). Su
 > causa principal no es el entorno: ni las rutas ni el CRLF explican más de 11 de los 141 (7,8 %), y 130 no pasan la
 > comprobación en ninguna de las ocho condiciones. Lo que domina (96 de los 123 con `-p` natural) son parches cuyo
-> contexto o estructura no coinciden con el código, de origen no determinado. El resultado downstream original (141, 7,
-> 2) se mantiene.
+> contexto o estructura no coinciden con el código, de origen no determinado. El resultado downstream original (141, 7, 2) se mantiene.
 
 ### 7.2 ¿Se debieron los 141 al CRLF o al entorno de Windows?
+
 ✅ **RESPALDADA** (bajo comprobación estricta)
 
 > No. Con parche LF, árbol LF y `-p1` (la combinación más parecida al evaluador), 0 de los 141 pasan la comprobación;
@@ -485,15 +527,17 @@ funcional. Los resultados originales no cambian.
 > contra un árbol LF falla, pero los evaluadores reciben el parche en LF (inspección de código, no ejecutada).
 
 ### 7.3 ¿Qué pasaría si se corrigieran los prefijos?
+
 ✅ **RESPALDADA** (aplicabilidad) · ⏳ (resolución)
 
 > Con el `-p` natural de cada parche, pasarían la comprobación 11 de 123 (8,9 %) con parche LF, frente a 9 en el filtro
 > original reconstruido y 0 de 141 con `-p1`. Esos 11 no se han evaluado funcionalmente: no sé si resolverían la
 > incidencia ni si el evaluador los aceptaría.
 
-*Para estudiarla con más detalle: guía de estudio, **P10** (sección 8.4).*
+_Para estudiarla con más detalle: guía de estudio, **P10** (sección 8.4)._
 
 ### 7.4 ¿De quién es la culpa de los 96 parches con contexto o estructura incorrectos?
+
 🟡 **PARCIAL** (ampliada el 2026-11-12)
 
 > No lo atribuyo automáticamente al modelo. Pudo influir el modelo, el prompt (solo pide un unified diff y el modelo ve
@@ -503,15 +547,16 @@ funcional. Los resultados originales no cambian.
 
 **Cuatro cosas que no hay que confundir** (cada una exige más que la anterior):
 
-| Nivel | Pregunta | Qué dicen los datos de estos 96 (exploratorio) |
-|---|---|---|
-| 1. El modelo **vio el fichero** | ¿Estaba en el contexto recuperado? | 50 vieron todos sus ficheros; 46 intentaban editar al menos uno que no vieron |
-| 2. El contenido citado **existe** en ese fichero | ¿Aparece, tal cual, el texto que el parche cita (contexto y líneas eliminadas)? | 20 tienen todos sus hunks anclados; 24 solo algunos; 51 ninguno; 1 no verificable |
-| 3. El parche **puede aplicarse** | ¿Pasa `git apply --check`? | Estos 96 no (son los que fallan por contexto o estructura); los 11 que sí pasan no están entre ellos |
-| 4. La solución **resuelve** la incidencia | ¿Superan las pruebas de la tarea? | No medido para ninguno de ellos; solo 2 de los 150 parches resolvieron |
+| Nivel                                            | Pregunta                                                                        | Qué dicen los datos de estos 96 (exploratorio)                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1. El modelo **vio el fichero**                  | ¿Estaba en el contexto recuperado?                                              | 50 vieron todos sus ficheros; 46 intentaban editar al menos uno que no vieron                        |
+| 2. El contenido citado **existe** en ese fichero | ¿Aparece, tal cual, el texto que el parche cita (contexto y líneas eliminadas)? | 20 tienen todos sus hunks anclados; 24 solo algunos; 51 ninguno; 1 no verificable                    |
+| 3. El parche **puede aplicarse**                 | ¿Pasa `git apply --check`?                                                      | Estos 96 no (son los que fallan por contexto o estructura); los 11 que sí pasan no están entre ellos |
+| 4. La solución **resuelve** la incidencia        | ¿Superan las pruebas de la tarea?                                               | No medido para ninguno de ellos; solo 2 de los 150 parches resolvieron                               |
 
 **Ejemplo sencillo** (inventado para entender, no es un caso real). El modelo recibe el fichero `ventas.py`, donde la función
 `calcular_total` termina en `return total * (1 + impuesto)`. Su parche quita la línea `return total + impuesto`.
+
 - Nivel 1: **cumplido**, vio el fichero.
 - Nivel 2: **falla**, porque esa línea no existe tal cual en `ventas.py`; haber visto el fichero no garantiza citarlo bien.
 - Nivel 3: por eso Git no puede aplicar el parche, aunque la idea fuera buena.
@@ -527,9 +572,10 @@ todos sus ficheros pero solo 20 tenían todos sus bloques anclados en el reposit
 automáticamente al modelo ni solo al formato, y no afirmo nada sobre la resolución. Son análisis exploratorios, a nivel de
 fichero y de contenido, y no predicen lo que ocurriría con nuevas generaciones».
 
-*Para estudiarla con más detalle: guía de estudio, **P12** (sección 8.4).*
+_Para estudiarla con más detalle: guía de estudio, **P12** (sección 8.4)._
 
 ### 7.5 ¿Qué estrategia genera parches más aplicables?
+
 ✅ **RESPALDADA** (que no se afirma)
 
 > Con el `-p` natural pasan la comprobación 4 de 41 (BM25), 1 de 42 (UniXcoder) y 6 de 40 (RRF). Son diferencias
@@ -537,15 +583,17 @@ fichero y de contenido, y no predicen lo que ocurriría con nuevas generaciones�
 > estadístico y no las presento como significativas.
 
 ### 7.6 ¿Qué diferencia hay entre pasar la comprobación, ser aceptado por el evaluador y resolver la tarea?
+
 ✅ **RESPALDADA**
 
 > Tres niveles. (1) Pasar `git apply --check` en mi reconstrucción: lo que he medido. (2) Que el evaluador oficial lo
 > acepte: depende de su procedimiento (Linux, `-p1`, alternativas de aplicación) que no ejecuté ni modelé. (3) Resolver:
 > que el parche, ya aplicado, haga pasar las pruebas de la tarea. Solo 2 de los 150 llegan a este nivel.
 
-*Para estudiarla con más detalle: guía de estudio, **P14** (sección 8.5).*
+_Para estudiarla con más detalle: guía de estudio, **P14** (sección 8.5)._
 
 ### 7.7 ¿Por qué cerró el diagnóstico sin repetir la generación ni probar evaluadores tolerantes?
+
 🟡 **PARCIAL** (decisión de alcance)
 
 > Porque el objetivo era distinguir errores de generación de efectos del entorno, y eso ya está acotado: el entorno
@@ -553,6 +601,7 @@ fichero y de contenido, y no predicen lo que ocurriría con nuevas generaciones�
 > generaciones, fuera del plazo; los dejo como trabajo futuro justificado con estos datos.
 
 ### 7.8 ¿Cómo garantiza que el diagnóstico no alteró los resultados originales?
+
 ✅ **RESPALDADA**
 
 > Todo fue de solo lectura sobre los repositorios y los resultados: reconstrucción en un directorio temporal fuera de
@@ -579,6 +628,7 @@ Incidencia + repositorio
 ```
 
 **Dónde está la evidencia** (todo versionado salvo lo indicado):
+
 - Resultados originales: `results/downstream_results_final.jsonl`; el filtro, en `src/downstream/evaluation.py`.
 - Diagnóstico completo: `docs/downstream-patch-diagnostics.md` y `diagnostics/downstream-patches/`.
 - Datos de la matriz: `diagnostics/downstream-patches/data/matriz_completa_20261112T000024Z/` (`cells.jsonl`, `controls.json`,
@@ -588,9 +638,11 @@ Incidencia + repositorio
 ### 8.1 Bloque 1. El problema que nos señaló Pablo
 
 #### P1. ¿Por qué solamente 9 de los 150 parches llegaron a la evaluación funcional?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 1.1.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 1.1._
 
 **Para estudiar.**
+
 - Comparamos **tres métodos de recuperación de contexto**: **BM25** (busca coincidencias de palabras entre la incidencia y
   el código), **UniXcoder** (usa representaciones semánticas del código, es decir, compara significados y no solo palabras) y
   **RRF** (combina los rankings de los otros dos).
@@ -606,11 +658,13 @@ Incidencia + repositorio
 `610-626` (si falla, `invalid_patch` y no se llama al evaluador).
 
 #### P2. ¿Qué significa realmente `invalid_patch`?
+
 ✅ **RESPALDADA**
 
 **Para estudiar.** `invalid_patch` significa **una sola cosa**: el parche no superó el filtro de aplicabilidad original
 (`git apply --check`, con la configuración con que se ejecutó). Una analogía: es como entregar un trabajo en un formato que el
 sistema no sabe abrir; que no se abra no dice si el contenido era bueno o malo. **No significa automáticamente que:**
+
 - el modelo no supiera resolver la incidencia,
 - el método de recuperación fuera incorrecto,
 - el evaluador oficial hubiera rechazado el parche,
@@ -618,12 +672,12 @@ sistema no sabe abrir; que no se abra no dice si el contenido era bueno o malo. 
 
 Por eso hay que mantener separadas **cuatro etapas**:
 
-| Etapa | Pregunta que responde | Cómo se mide |
-|---|---|---|
-| Recuperación de contexto | ¿El contexto contiene lo relevante? | Cobertura, precisión y F1 frente al gold context |
-| Generación del parche | ¿El modelo produjo una modificación? | Existe un `patch.diff` con estructura de parche |
-| Aplicabilidad | ¿Git puede aplicar el parche al repositorio? | `git apply --check` |
-| Resolución funcional | ¿Hace pasar las pruebas de la tarea? | Evaluador oficial: `resolved` o `not_resolved` |
+| Etapa                    | Pregunta que responde                        | Cómo se mide                                     |
+| ------------------------ | -------------------------------------------- | ------------------------------------------------ |
+| Recuperación de contexto | ¿El contexto contiene lo relevante?          | Cobertura, precisión y F1 frente al gold context |
+| Generación del parche    | ¿El modelo produjo una modificación?         | Existe un `patch.diff` con estructura de parche  |
+| Aplicabilidad            | ¿Git puede aplicar el parche al repositorio? | `git apply --check`                              |
+| Resolución funcional     | ¿Hace pasar las pruebas de la tarea?         | Evaluador oficial: `resolved` o `not_resolved`   |
 
 **Respuesta oral.** «`invalid_patch` quiere decir que el parche no superó el filtro de aplicabilidad que usamos antes de
 evaluar. No significa que el modelo no supiera resolver la incidencia, ni que el evaluador oficial lo hubiera rechazado, ni
@@ -633,19 +687,20 @@ aplicabilidad y resolución funcional».
 ### 8.2 Bloque 2. Qué descubrimos al analizar los 141 rechazos
 
 #### P3. ¿Cuáles fueron las principales causas de rechazo?
+
 ✅ **RESPALDADA** (las categorías) · 🟡 (sus causas últimas)
 
 **Para estudiar.** Clasificamos los 141 por el **mensaje de error de Git**. Son **categorías de error observadas en el
-filtro, no necesariamente causas últimas**: por ejemplo, "fichero no encontrado" es el *síntoma*; la causa suele ser una
+filtro, no necesariamente causas últimas**: por ejemplo, "fichero no encontrado" es el _síntoma_; la causa suele ser una
 convención de rutas, y que el parche no se aplique no dice si su código era correcto.
 
-| Categoría | Casos | Qué significa en sencillo | Ejemplo real |
-|---|---|---|---|
-| Fichero no encontrado | 45 | Git busca un fichero que no existe | `pytest-5809`: el parche escribe `src/_pytest/pastebin.py` y Git busca `_pytest/pastebin.py` |
-| Parche corrupto | 41 | Git no sabe interpretar el parche (p. ej. el bloque anuncia un número de líneas y trae otro) | `pytest-5809`: `corrupt patch at line 20` |
-| Sin diff | 24 | La respuesta no contiene ningún bloque de cambios | `ansible-39bd8b99`: «I cannot produce the required unified diff patch because…» |
-| Contexto que no coincide | 24 | Las líneas de contexto del parche no existen tal cual en el fichero | `astropy-14598`: `patch failed: astropy/io/fits/card.py:1023` |
-| Fragmento sin cabecera | 7 | Hay un bloque `@@` pero faltan las cabeceras de fichero | `openlibrary-910b…`: repite `---` y falta `+++` |
+| Categoría                | Casos | Qué significa en sencillo                                                                    | Ejemplo real                                                                                 |
+| ------------------------ | ----- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Fichero no encontrado    | 45    | Git busca un fichero que no existe                                                           | `pytest-5809`: el parche escribe `src/_pytest/pastebin.py` y Git busca `_pytest/pastebin.py` |
+| Parche corrupto          | 41    | Git no sabe interpretar el parche (p. ej. el bloque anuncia un número de líneas y trae otro) | `pytest-5809`: `corrupt patch at line 20`                                                    |
+| Sin diff                 | 24    | La respuesta no contiene ningún bloque de cambios                                            | `ansible-39bd8b99`: «I cannot produce the required unified diff patch because…»              |
+| Contexto que no coincide | 24    | Las líneas de contexto del parche no existen tal cual en el fichero                          | `astropy-14598`: `patch failed: astropy/io/fits/card.py:1023`                                |
+| Fragmento sin cabecera   | 7     | Hay un bloque `@@` pero faltan las cabeceras de fichero                                      | `openlibrary-910b…`: repite `---` y falta `+++`                                              |
 
 **117 frente a 24.** De los 141, **117 (83 %)** tienen una estructura que Git reconoce como parche (112 con cabeceras
 completas y 5 con cabecera defectuosa) y **24 (17 %)** no tienen diff. **Tener estructura reconocible no significa que el
@@ -659,15 +714,16 @@ mensajes de error, 7 con solo cabeceras (parche vacío) y 4 otro texto.
 mensaje de Git completo) y `scripts/classify_invalid_patches.py`.
 
 #### P4. ¿Qué problema encontramos con las rutas de los ficheros?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 3.1.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 3.1._
 
 **Para estudiar.** Un parche en formato Git suele escribir las rutas con prefijos: `a/` para el fichero "antes" y `b/` para el
 "después". `git apply` quita por defecto el **primer componente** de la ruta (`-p1`), precisamente para descartar esos prefijos.
 
-| Cabecera del parche | Qué entiende `git apply -p1` | ¿Existe en el repositorio? |
-|---|---|---|
-| `--- a/src/modulo.py` | `src/modulo.py` | Sí |
-| `--- src/modulo.py` (sin prefijo) | `modulo.py` | **No**: «No such file or directory» |
+| Cabecera del parche               | Qué entiende `git apply -p1` | ¿Existe en el repositorio?          |
+| --------------------------------- | ---------------------------- | ----------------------------------- |
+| `--- a/src/modulo.py`             | `src/modulo.py`              | Sí                                  |
+| `--- src/modulo.py` (sin prefijo) | `modulo.py`                  | **No**: «No such file or directory» |
 
 Es decir, Git quita `src/` creyendo que es el prefijo y busca un fichero equivocado. **El código del parche podía ser
 correcto y aun así no aplicarse.** En los datos: 94 de los 141 no llevan prefijos (93 con `-p` natural y 1 mixto) y 44 de los
@@ -677,9 +733,11 @@ diff», sin indicar ninguna convención de rutas; **no sabemos por qué el model
 **Evidencia.** `invalid_patches_classification.csv` (columnas `prefix` y `cause`); `src/downstream/generation.py` (el prompt).
 
 #### P5. ¿Qué diferencia existe entre `-p0` y `-p1`?
+
 ✅ **RESPALDADA**
 
 **Para estudiar.** `-pN` le dice a Git cuántos componentes iniciales de la ruta debe **eliminar**.
+
 - **`-p0`:** no elimina ninguno. `a/src/modulo.py` se queda `a/src/modulo.py`; `src/modulo.py` se queda `src/modulo.py`.
 - **`-p1`:** elimina el primero. `a/src/modulo.py` pasa a `src/modulo.py`; `src/modulo.py` pasa a `modulo.py`.
 
@@ -696,7 +754,8 @@ sobre los parches reales.
 **Evidencia.** Matriz, columnas `p` y `p_natural` de `cells.jsonl`; `docs/downstream-patch-diagnostics.md`, secciones 12 y 14.
 
 #### P6. ¿Qué son CRLF y LF y por qué los investigamos?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 3.4.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 3.4._
 
 **Para estudiar.** Son dos formas de marcar el final de una línea en un fichero de texto: **LF** es un solo carácter (salto de
 línea; el habitual en Linux) y **CRLF** son dos (retorno de carro y salto de línea; el habitual en Windows). Dos ficheros con el
@@ -707,6 +766,7 @@ es una hipótesis) y mi filtro usaba parche CRLF contra ficheros CRLF, mientras 
 el parche en LF y corren en Linux. Había que saber si esa diferencia podía explicar los 141 rechazos.
 
 **Qué descubrimos.**
+
 - Con `-p1`, **ninguno** de los 141 pasa el filtro aunque se normalice a LF.
 - Con su `-p` natural, el CRLF cambia si el parche pasa en solo **2 de 123** (y la categoría de error en otros 2).
 - Un parche CRLF contra ficheros LF **sí** falla (8 de los 9 controles), pero los evaluadores reciben el parche ya en LF.
@@ -718,9 +778,11 @@ el parche en LF y corren en Linux. Había que saber si esa diferencia podía exp
 ### 8.3 Bloque 3. Cómo realizamos las 1.800 comprobaciones
 
 #### P7. ¿De dónde salen exactamente las 1.800 comprobaciones?
+
 ✅ **RESPALDADA**
 
 **Para estudiar.** Paso a paso:
+
 1. Partimos de los **150 parches originales**. **No generamos ninguno nuevo.**
 2. Variamos **tres factores**: (a) finales de línea del parche (CRLF o LF); (b) finales de línea de los archivos reconstruidos
    (CRLF o LF); (c) interpretación de las rutas (`-p0` o `-p1`).
@@ -729,12 +791,12 @@ el parche en LF y corren en Linux. Había que saber si esa diferencia podía exp
    `-p1`: 4 combinaciones) y 150 × 4 = **600**.
 5. Total: 1.200 + 600 = **1.800**.
 
-| Factor | Niveles | Combinaciones |
-|---|---|---|
-| Parche | CRLF · LF | |
-| Archivos reconstruidos | CRLF · LF | 2 × 2 × 2 = 8 por parche |
-| Rutas | `-p0` · `-p1` | |
-| Robustez (`autocrlf=false`, solo archivos LF) | parche CRLF/LF × `-p0`/`-p1` | 4 por parche |
+| Factor                                        | Niveles                      | Combinaciones            |
+| --------------------------------------------- | ---------------------------- | ------------------------ |
+| Parche                                        | CRLF · LF                    |                          |
+| Archivos reconstruidos                        | CRLF · LF                    | 2 × 2 × 2 = 8 por parche |
+| Rutas                                         | `-p0` · `-p1`                |                          |
+| Robustez (`autocrlf=false`, solo archivos LF) | parche CRLF/LF × `-p0`/`-p1` | 4 por parche             |
 
 **Qué es `core.autocrlf`.** Es una opción de Git que **convierte finales de línea** al extraer o guardar ficheros: con `true`
 (típico en Windows) los ficheros extraídos pasan a CRLF aunque estén en LF en el repositorio. Quisimos controlar su influencia
@@ -742,6 +804,7 @@ porque cambia el contenido de los ficheros sobre los que se aplica el parche. Re
 **el mismo resultado y el mismo mensaje** que las equivalentes con `autocrlf=true`.
 
 **Aclaraciones importantes.**
+
 - Las 1.800 comprobaciones **no son 1.800 generaciones del modelo** ni **evaluaciones funcionales**: son comprobaciones de
   aplicabilidad de los mismos 150 parches.
 - La combinación «parche CRLF, ficheros CRLF, `-p1`» es el **filtro original reconstruido**: sirve de línea base.
@@ -750,10 +813,12 @@ porque cambia el contenido de los ficheros sobre los que se aplica el parche. Re
 **Evidencia.** `cells.jsonl` (1.200 filas) y `cells_robustez_autocrlf_false.jsonl` (600 filas).
 
 #### P8. ¿Cómo ejecutamos técnicamente las 1.800 comprobaciones?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 3.8.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 3.8._
 
 **Para estudiar.** Lo hizo un script de Python, `diagnostics/downstream-patches/scripts/eol_prefix_matrix.py`. **No se ejecutaron
 a mano 1.800 comandos.** Para cada parche el script:
+
 1. lee el parche original;
 2. identifica el **`base_commit`** de su tarea: el estado exacto del repositorio sobre el que debe aplicarse la solución;
 3. **reconstruye en una carpeta temporal** solo los ficheros que el parche puede tocar, leyéndolos de ese commit con
@@ -770,7 +835,8 @@ y se fija `core.autocrlf` de forma explícita; **antes de interpretar nada** el 
 después).
 
 #### P9. ¿Cómo garantizamos la reproducibilidad?
-✅ **RESPALDADA** (con el matiz del piloto) · *Respuesta oral: pregunta 3.7.*
+
+✅ **RESPALDADA** (con el matiz del piloto) · _Respuesta oral: pregunta 3.7._
 
 **Para estudiar.** La reproducibilidad se apoya en seis cosas: (1) la **línea base reprodujo exactamente los 150 resultados
 originales**, incluidos los mensajes de error; (2) los resultados por celda, los agregados y el manifest están conservados;
@@ -790,7 +856,8 @@ reproducir nuestro diagnóstico no demuestra que reproduzca el entorno Linux/Doc
 ### 8.4 Bloque 4. Qué descubrimos con la matriz
 
 #### P10. ¿Cuántos parches conseguimos recuperar?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 7.3.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 7.3._
 
 **Para estudiar.** **11 de los 141** parches rechazados pasaron `git apply --check` en alguna condición alternativa. Los
 otros **130** no pasaron en **ninguna** de las 8 combinaciones de la matriz principal. El resultado principal, con el `-p`
@@ -798,16 +865,17 @@ natural de cada parche, se calculó sobre **123** parches con cabeceras interpre
 con `-p` indeterminado) quedan fuera de ese análisis concreto.
 
 | Condición | Parches originalmente rechazados que pasan, de 123 |
-|---|---|
-| CC | 9 |
-| LC | 11 |
-| CL | 0 |
-| LL | 11 |
+| --------- | -------------------------------------------------- |
+| CC        | 9                                                  |
+| LC        | 11                                                 |
+| CL        | 0                                                  |
+| LL        | 11                                                 |
 
 **Cómo leer las letras:** la **primera** es el final de línea del **parche** y la **segunda** el de los **archivos**; **C** es
 CRLF y **L** es LF. Así, CC es el filtro original reconstruido y LL es parche y archivos en LF.
 
 **Lo esencial.**
+
 - El filtro original usaba `-p1` y **ninguno de los 141** pasó con `-p1` en las condiciones estudiadas.
 - Los 11 necesitan condiciones distintas del filtro original: **9 solo con corregir prefijos y 2 con prefijos y finales de
   línea**; ninguno necesita cambios en el contenido.
@@ -816,25 +884,28 @@ CRLF y **L** es LF. Así, CC es el filtro original reconstruido y LL es parche y
 **Evidencia.** `analisis.md` (sección 1) y `analisis.json`; `diagnostics/downstream-patches/data/.../analisis_referencia.json`.
 
 #### P11. ¿Por qué recuperar 11 parches no significa resolver 11 incidencias?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 2.6.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 2.6._
 
 **Para estudiar.** Son cuatro etapas distintas, cada una más exigente que la anterior:
 
-| Etapa | Qué exige | Cifras |
-|---|---|---|
-| 1. Formato interpretable | Tiene forma de parche | 117 de los 141 |
-| 2. Supera `git apply --check` | Rutas y contexto encajan en el repositorio | 0 de 141 con `-p1`; 11 en condiciones alternativas |
-| 3. Aceptado por un evaluador | Depende de su procedimiento (Linux, `-p1`, alternativas de aplicación) | **No medido** |
-| 4. Supera las pruebas funcionales | La incidencia queda resuelta | 2 de 150 (ambos entre los 9 controles originales) |
+| Etapa                             | Qué exige                                                              | Cifras                                             |
+| --------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------- |
+| 1. Formato interpretable          | Tiene forma de parche                                                  | 117 de los 141                                     |
+| 2. Supera `git apply --check`     | Rutas y contexto encajan en el repositorio                             | 0 de 141 con `-p1`; 11 en condiciones alternativas |
+| 3. Aceptado por un evaluador      | Depende de su procedimiento (Linux, `-p1`, alternativas de aplicación) | **No medido**                                      |
+| 4. Supera las pruebas funcionales | La incidencia queda resuelta                                           | 2 de 150 (ambos entre los 9 controles originales)  |
 
 **No hemos demostrado que esos 11 resuelvan sus tareas**: nunca se evaluaron funcionalmente. Como indicio exploratorio, los
 11 editan el mismo fichero que la solución de referencia y 6 solapan con alguna región de ella; pero ese indicador **no
 predice** la resolución (uno de los parches `resolved`, `pytest-5809`, no solapa).
 
 #### P12. ¿Qué descubrimos sobre los ficheros que recibió el modelo?
-✅ **RESPALDADA** (como dato exploratorio) · *Respuesta oral: pregunta 7.4.*
+
+✅ **RESPALDADA** (como dato exploratorio) · _Respuesta oral: pregunta 7.4._
 
 **Para estudiar.** En los **96** parches con error de contexto o corrupción (en la mejor condición):
+
 - **50** intentaban modificar únicamente ficheros que **sí** estaban en el contexto recuperado;
 - **41** intentaban modificar ficheros que **no** estaban;
 - **5** combinaban ficheros presentes y ausentes.
@@ -859,6 +930,7 @@ resolver se explica con un ejemplo en la pregunta 7.4. Todo esto es exploratorio
 ### 8.5 Bloque 5. Limitaciones y preguntas difíciles del tribunal
 
 #### P13. ¿Por qué no realizamos las comprobaciones directamente en Linux?
+
 🟡 **PARCIAL** (es una limitación declarada)
 
 **Para estudiar.** El diagnóstico quería **aislar factores concretos** (rutas y finales de línea) que podían influir en el
@@ -873,7 +945,8 @@ sistemática. No considero que estas pruebas reproduzcan completamente el entorn
 Esa diferencia está recogida como limitación metodológica».
 
 #### P14. ¿Por qué `git apply --check` no equivale a una evaluación funcional?
-✅ **RESPALDADA** · *Respuesta oral: pregunta 7.6.*
+
+✅ **RESPALDADA** · _Respuesta oral: pregunta 7.6._
 
 **Para estudiar.** `git apply --check` solo responde: «¿este parche **encaja** en estos ficheros, con estas opciones?». **No
 ejecuta ninguna prueba ni comprueba que la solución sea correcta.** Un parche puede encajar y no resolver nada (7 de los 9
@@ -885,11 +958,13 @@ prueba cuatro intentos (`git apply --verbose`, `--3way`, `--reject` y `patch --f
 rechazados** por ellos.
 
 #### P15. ¿Podemos concluir que BM25, UniXcoder o RRF es mejor generando soluciones?
+
 ✅ **RESPALDADA** (que no se puede concluir)
 
 **Para estudiar.** **No.** Con solo **9 parches evaluados funcionalmente** no hay base para hablar de superioridad en la
 resolución. Además, las tres estrategias se probaron sobre **las mismas 50 tareas**, así que las observaciones **no son
 independientes**. Y hay que separar dos tipos de conclusión:
+
 - **Recuperación de contexto:** BM25 obtiene los F1 medios más altos en las seis configuraciones; **no se ha hecho** aún una
   prueba de significación (pendiente: Wilcoxon o bootstrap).
 - **Resolución funcional:** los dos `resolved` son de BM25, pero entre los 9 evaluados BM25 aporta 3, UniXcoder 2 y RRF 4;
@@ -902,9 +977,11 @@ estrategias se probaron sobre las mismas tareas. Lo que sí puedo decir es cómo
 ahí estoy pendiente de una prueba de significación».
 
 #### P16. ¿Qué haríamos para mejorar el experimento?
-🟡 **PARCIAL** (las líneas) · ⏳ (su efecto) · *Respuesta oral: pregunta 5.5.*
+
+🟡 **PARCIAL** (las líneas) · ⏳ (su efecto) · _Respuesta oral: pregunta 5.5._
 
 **Para estudiar.** Hay dos líneas distintas:
+
 - **A. Recuperar mecánicamente** parches ya generados normalizando rutas y finales de línea (afectaría a los 11). No requiere
   nuevas llamadas al modelo, pero repara salidas ya generadas: se declararía como "salidas normalizadas".
 - **B. Probar un formato de edición alternativo** (el modelo propone bloques de búsqueda y reemplazo literales y el pipeline
@@ -919,6 +996,7 @@ aprobado ni ejecutado**; el calendario propuesto (tampoco aprobado) no prevé na
 ### 8.6 Bloque 6. Resumen para estudiar
 
 #### A. Resumen de un minuto
+
 «Comparamos tres formas de dar contexto de un repositorio a un modelo —BM25, UniXcoder y RRF— en 50 tareas, con un parche por
 tarea y estrategia: 150 parches. Pero solo 9 superaron el filtro de aplicabilidad y llegaron a la evaluación funcional; 141 se
 clasificaron como `invalid_patch`, así que la parte funcional aporta poca información. Para entender por qué hice un
@@ -932,6 +1010,7 @@ equivalencia con los evaluadores ni superioridad de una estrategia. Propongo un 
 aprobado».
 
 #### B. Cinco ideas fundamentales
+
 1. El filtro de aplicabilidad impidió evaluar funcionalmente **141 de los 150** parches.
 2. Investigamos el problema con una **matriz automatizada y reproducible**.
 3. Los **prefijos de rutas** explican parte de los rechazos; **CRLF no era la causa principal**.
@@ -939,6 +1018,7 @@ aprobado».
 5. Hay que distinguir **recuperación, generación, aplicabilidad y resolución funcional**.
 
 #### C. Glosario sencillo
+
 - **Unified diff:** formato de texto que describe cambios entre dos versiones de un fichero: cabeceras `---`/`+++`, bloques
   `@@` y líneas que empiezan por espacio, `-` o `+`.
 - **Patch (parche):** fichero que describe cómo transformar un código en otro; normalmente es un unified diff.
@@ -955,17 +1035,18 @@ aprobado».
 - **Aplicabilidad:** si un parche se puede aplicar a un código (aquí, si pasa `git apply --check`); no dice si es correcto.
 - **Evaluación funcional:** ejecutar las pruebas oficiales de la tarea tras aplicar el parche para saber si la incidencia queda
   resuelta.
-- *Extras útiles:* **gold context** (el contexto de referencia anotado por humanos en ContextBench; no se da al modelo) y
+- _Extras útiles:_ **gold context** (el contexto de referencia anotado por humanos en ContextBench; no se da al modelo) y
   **Pass@1** (una sola generación por condición, sin reintentos según la calidad).
 
 #### D. Errores que debo evitar en la defensa
+
 - Confundir las **1.800 comprobaciones** con 1.800 generaciones.
 - Afirmar que los **11** parches recuperables resuelven sus incidencias.
 - Atribuir automáticamente los **141 rechazos al modelo**.
 - Afirmar que el diagnóstico reproduce exactamente **Linux/Docker**.
 - Decir que **117 estructuras reconocibles equivalen a 117 parches válidos**.
 - **Mezclar** los resultados del diagnóstico con los resultados originales.
-- *(Añadidos tras la revisión de los datos)* Decir que **los 24 "sin diff" son todos rechazos explícitos del modelo** (hay
+- _(Añadidos tras la revisión de los datos)_ Decir que **los 24 "sin diff" son todos rechazos explícitos del modelo** (hay
   también cabeceras vacías, mensajes de error y otros textos) y presentar «50 de 96» como si fuera un **techo** de lo que un
   formato nuevo podría arreglar (es solo la cuenta de parches con todos los ficheros visibles).
 
@@ -978,6 +1059,7 @@ aprobado».
 > reproducción: `pilot_p1/README.md`; protocolo: `downstream-patch-diagnostics.md`, sección 15.
 
 ### 9.1 ¿Qué es el filtro G y cómo garantiza una comparación justa entre `O1n` y `E1`?
+
 ✅ **RESPALDADA** (diseño y pruebas) · ⏳ (resultados sobre salidas reales)
 
 > G es la comprobación común de aplicabilidad: `git apply --check -p1` sobre una copia temporal de los ficheros que toca el parche, leídos
@@ -991,6 +1073,7 @@ aprobado».
 > si el parche resuelve la tarea ni equivale al evaluador oficial.
 
 ### 9.2 ¿Qué compara exactamente `E1` frente a `O1n` y qué no puede demostrar?
+
 ✅ **RESPALDADA** (la definición) · ⏳ (el resultado)
 
 > Compara, con el mismo modelo, contexto y estrategias de recuperación, cuántas condiciones producen un parche que pasa G con el formato
@@ -1000,9 +1083,10 @@ aprobado».
 > todavía ningún resultado, **no atribuye causalidad**, no demuestra que mejore la recuperación ni que se resuelvan más tareas, y con 12
 > tareas es una prueba piloto, no un contraste de significación.
 
-*Ver también 5.5 y 7.6 (qué diferencia hay entre aplicar y resolver).*
+_Ver también 5.5 y 7.6 (qué diferencia hay entre aplicar y resolver)._
 
 ### 9.3 ¿Cómo se evaluaría funcionalmente en P1 y por qué no reutilizó el evaluador original?
+
 🟡 **PARCIAL** (la interfaz) · ⏳ (la evaluación real)
 
 > Solo se evalúan los parches que pasan G, mediante una interfaz con evaluadores intercambiables; hoy solo existe un evaluador **falso**.
@@ -1013,6 +1097,7 @@ aprobado».
 > criterio de éxito en el protocolo: solo se describe.
 
 ### 9.4 ¿Qué es el hallazgo de `response.strip() + "\n"`?
+
 ✅ **RESPALDADA** (el mecanismo, por código y prueba) · ⏳ (cuántos parches afecta)
 
 > El generador original guarda la respuesta con `strip()`, que elimina los espacios y saltos de línea de los extremos. Si lo que elimina
@@ -1023,6 +1108,7 @@ aprobado».
 > rechazos (ver 1.1 y 7.4), solo como limitación a tener en cuenta al interpretar `O1n`.
 
 ### 9.5 ¿Las 364 pruebas son resultados del piloto?
+
 ✅ **RESPALDADA**
 
 > No. Comprueban que las **herramientas** funcionan (aplicabilidad, aislamiento, reintentos, reanudación) con datos y evaluadores
@@ -1033,11 +1119,11 @@ aprobado».
 
 ## Frases de seguridad para la defensa
 
-- *"Eso lo he comprobado y los datos están en el repositorio."* (solo para lo etiquetado ✅)
-- *"Tengo una hipótesis, pero no la he verificado; lo dejo como trabajo pendiente."* (⏳)
-- *"Con 2 casos resueltos no puedo establecer una relación causal; lo presento de forma descriptiva."*
-- *"Esa diferencia es pequeña y todavía no he calculado su significación estadística."*
-- *"Mi comprobación de aplicabilidad no replica exactamente el entorno del evaluador oficial; lo declaro como limitación."*
+- _"Eso lo he comprobado y los datos están en el repositorio."_ (solo para lo etiquetado ✅)
+- _"Tengo una hipótesis, pero no la he verificado; lo dejo como trabajo pendiente."_ (⏳)
+- _"Con 2 casos resueltos no puedo establecer una relación causal; lo presento de forma descriptiva."_
+- _"Esa diferencia es pequeña y todavía no he calculado su significación estadística."_
+- _"Mi comprobación de aplicabilidad no replica exactamente el entorno del evaluador oficial; lo declaro como limitación."_
 
 ## Antes de la defensa: revisar y actualizar
 
@@ -1051,3 +1137,272 @@ aprobado».
 - [ ] Contrastar las cifras con la versión final de la memoria (los números cambiarán si se repite el experimento).
 - [ ] Comprobar si el director espera que la memoria final recoja estos hallazgos.
 - [ ] Actualizar la memoria (sección 6.5, "113 de los 141") a 117, con 24 sin diff, y mantener las preguntas 1.6 y 4.6 coherentes con lo que finalmente figure en ella.
+
+## Análisis estadístico: preguntas para la defensa
+
+### ¿Por qué se ha elegido la métrica F1 para el análisis estadístico?
+
+Porque combina la cobertura y la precisión en un único indicador,
+lo que permite comparar el equilibrio entre ambas métricas para
+cada estrategia de recuperación.
+
+### ¿Por qué se realiza un análisis pareado?
+
+Porque las tres estrategias se evalúan sobre las mismas 50 tareas.
+Esto permite comparar los resultados de cada método sobre una
+misma tarea, evitando que las diferencias de dificultad entre
+tareas distorsionen la comparación.
+
+### ¿Por qué se utiliza Wilcoxon en lugar de la prueba t de Student?
+
+Porque Wilcoxon es una prueba no paramétrica que no requiere
+asumir que las diferencias entre los resultados de las estrategias
+siguen una distribución normal.
+
+Además, trabaja con el signo y el orden de magnitud de las
+diferencias, en lugar de utilizar directamente sus valores.
+
+### ¿Qué es una distribución normal?
+
+Es una distribución de probabilidad con forma de campana,
+simétrica alrededor de su media, en la que los valores cercanos
+a la media son más frecuentes que los valores extremos.
+
+### ¿Se ha comprobado si las diferencias siguen una distribución normal?
+
+No. Se ha optado por utilizar una prueba no paramétrica para
+evitar depender de ese supuesto.
+
+Esto no significa que las diferencias no sean normales, sino
+que no se necesita asumir su normalidad para aplicar Wilcoxon.
+
+### ¿Wilcoxon tiene algún supuesto estadístico?
+
+Sí. Entre sus supuestos se encuentran la independencia entre
+pares de observaciones y la simetría de la distribución de
+las diferencias.
+
+En nuestro experimento, algunas tareas pertenecen al mismo
+repositorio, por lo que la independencia podría no cumplirse
+completamente. Esto se reconoce como una limitación del estudio.
+
+### ¿Por qué se utiliza también bootstrap?
+
+Porque Wilcoxon permite contrastar si existen diferencias
+estadísticamente significativas, pero no proporciona directamente
+un intervalo de confianza para la diferencia media de F1.
+
+Bootstrap complementa este análisis estimando la magnitud
+y la incertidumbre de las diferencias medias observadas.
+
+### ¿Por qué se realizan 10.000 remuestreos?
+
+Para obtener una estimación suficientemente estable de los
+intervalos de confianza con un coste computacional reducido.
+
+### ¿Por qué se utiliza una semilla fija de 42?
+
+Para que el proceso de remuestreo sea reproducible.
+El valor 42 es arbitrario y no tiene un significado estadístico
+especial.
+
+### ¿Por qué se realizan 18 comparaciones?
+
+Porque existen:
+
+- 3 comparaciones entre estrategias.
+- 2 niveles de evaluación: fichero y línea.
+- 3 valores de K: 5, 10 y 20.
+
+Por tanto, 3 × 2 × 3 = 18 comparaciones.
+
+### ¿Por qué se aplica la corrección de Holm?
+
+Porque al realizar múltiples contrastes aumenta el riesgo
+de encontrar diferencias estadísticamente significativas
+por azar.
+
+La corrección de Holm permite controlar ese riesgo para
+el conjunto de comparaciones.
+
+### ¿Por qué Holm en lugar de Bonferroni?
+
+Porque ambos métodos controlan la probabilidad de cometer
+al menos un falso positivo en el conjunto de contrastes,
+pero Holm es menos conservador y tiene mayor capacidad
+para detectar diferencias cuando realmente existen.
+
+### ¿Qué significa utilizar un nivel de significación de 0,05?
+
+Significa que se establece un umbral del 5 % para controlar
+el error de tipo I.
+
+En nuestro análisis, mediante la corrección de Holm, este
+control se aplica al conjunto de las 18 comparaciones.
+
+### ¿Si una diferencia no es estadísticamente significativa,
+
+significa que los métodos son equivalentes?
+
+No. Significa que no se dispone de suficiente evidencia
+estadística para rechazar la hipótesis nula.
+
+La ausencia de evidencia de una diferencia no demuestra
+que los métodos sean equivalentes.
+
+### ¿Por qué el análisis tiene carácter exploratorio?
+
+Porque se incorpora como complemento al análisis descriptivo
+y no forma parte de un protocolo estadístico prerregistrado.
+
+Además, la muestra no es necesariamente representativa
+y algunas tareas pertenecen al mismo repositorio.
+
+Por ello, los resultados deben interpretarse con cautela.
+
+
+## Análisis estadístico de la evaluación downstream: McNemar exacto
+
+### ¿Cuál es el objetivo del TFM y qué papel tiene la evaluación downstream?
+
+El objetivo es evaluar estrategias de recuperación de contexto
+(BM25, UniXcoder y RRF) bajo condiciones controladas. No se
+pretende construir un agente de programación completo.
+
+La generación de parches es una tarea descendente de comprobación:
+permite observar si el contexto recuperado sirve para producir
+un parche aplicable y, en su caso, funcional.
+
+### ¿Qué análisis estadístico se hace sobre la evaluación downstream?
+
+El mismo marco que en la recuperación: las mismas 50 tareas como
+unidad de análisis, comparaciones pareadas entre las tres estrategias,
+bootstrap pareado de 10.000 remuestreos con semilla 42, intervalos
+de confianza del 95 %, corrección de Holm y nivel de significación 0,05.
+
+La única adaptación es utilizar McNemar exacto en lugar de Wilcoxon.
+
+### ¿Por qué no se utiliza Wilcoxon en la evaluación downstream?
+
+Porque los resultados son binarios: cada condición se aplica o no,
+se resuelve o no. Las diferencias entre dos estrategias en una tarea
+solo pueden valer -1, 0 o +1, y Wilcoxon necesita diferencias con
+magnitud y orden. Para dos resultados binarios sobre las mismas
+tareas, la prueba pareada adecuada es McNemar.
+
+### ¿Qué es la prueba de McNemar?
+
+Es una prueba pareada para comparar dos proporciones de un resultado
+binario medido sobre las mismas unidades (aquí, las tareas).
+Contrasta si hay más tareas en las que gana una estrategia que
+tareas en las que gana la otra.
+
+### ¿Qué son los pares discordantes?
+
+Son las tareas en las que una estrategia tiene éxito y la otra no.
+Las tareas en las que ambas tienen éxito o ambas fracasan
+(concordantes) no aportan información al contraste.
+
+En nuestras tablas, las victorias y las derrotas son los pares
+discordantes a favor de cada estrategia, y los empates son las
+tareas concordantes.
+
+### ¿Por qué se utiliza la versión exacta de McNemar?
+
+Porque hay pocos eventos (23 resoluciones de 150 condiciones) y
+pocos pares discordantes, y la aproximación asintótica no sería fiable.
+
+La versión exacta usa directamente la distribución binomial sobre los
+pares discordantes, con probabilidad 0,5 bajo la hipótesis nula, y
+da un p-valor bilateral sin aproximaciones.
+
+### ¿Qué ocurre si no hay pares discordantes?
+
+No hay información para distinguir las estrategias: las dos tienen
+el mismo resultado en todas las tareas. En ese caso se registra
+p = 1 y la diferencia es cero.
+
+### ¿Por qué un contraste puede no ser significativo aunque una estrategia gane siempre?
+
+Porque con pocos pares discordantes el p-valor mínimo alcanzable es
+grande. Por ejemplo, con 5 pares discordantes, todos a favor de la
+misma estrategia, el menor p exacto posible es 0,0625, por encima
+de 0,05. Es un problema de potencia, no de corrección del método.
+
+### ¿Por qué se mantiene el bootstrap?
+
+Porque McNemar da un p-valor, pero no la magnitud de la diferencia.
+El bootstrap pareado de tareas estima la diferencia de proporciones
+y su intervalo de confianza del 95 %, igual que se hizo con el F1.
+
+### ¿Un intervalo bootstrap que sale [0, 0] significa que no hay incertidumbre?
+
+No. Con cero eventos, ningún remuestreo contiene eventos y el
+intervalo sale degenerado, pero eso no implica certeza. Con pocas
+tareas (por ejemplo, 9 en Pro) la incertidumbre es grande.
+
+### ¿Por qué se mantiene la corrección de Holm y cómo se agrupan los contrastes?
+
+Porque se realizan varios contrastes y Holm controla la probabilidad
+de al menos un falso positivo sin ser tan conservador como Bonferroni.
+
+Se separan familias: los 3 contrastes de resolución (criterio
+primario), los 6 de aplicabilidad local y aplicación oficial
+(secundarios) y, para comparar el experimento original con
+SEARCH/REPLACE, una familia de 12 contrastes. Además se informa
+Holm sobre los 9 contrastes entre estrategias, como en el análisis
+de recuperación.
+
+### ¿Hay diferencias significativas entre estrategias en la evaluación downstream?
+
+No tras Holm. La mayor diferencia en resolución es BM25 frente a RRF
+(5 tareas a favor de BM25 y ninguna a favor de RRF), con p exacto
+0,0625 y p ajustado 0,188. Con tan pocos discordantes, el análisis
+tiene baja potencia y no demuestra equivalencia entre estrategias.
+
+### ¿Se puede afirmar que SEARCH/REPLACE mejora al experimento original?
+
+La aplicabilidad y, en BM25 y UniXcoder, la resolución son mayores
+con SEARCH/REPLACE y las diferencias son significativas, pero no se
+puede atribuir la mejora al formato de salida.
+
+Entre ambos procedimientos cambian a la vez el prompt, el formato y
+su conversión a diff, el filtro de aplicación, los fines de línea del
+enunciado, el momento de la generación y el entorno. El contexto
+recuperado, en cambio, es idéntico condición a condición.
+
+### ¿Qué diferencia hay entre ausencia de resolución confirmada y fallo funcional demostrado?
+
+Una condición con resultado indeterminado, o rechazada por el
+evaluador, no tiene una resolución ni una aplicación confirmadas,
+pero eso no demuestra que el parche fallara funcionalmente.
+
+Por eso se cuenta como ausencia de confirmación y se hace un
+análisis de sensibilidad que comprueba que las conclusiones
+no cambian.
+
+### ¿Demuestra el análisis que mejor recuperación causa mejor resolución?
+
+No. La relación entre las métricas de recuperación a K = 10 y los
+resultados es descriptiva y exploratoria. Hay más resoluciones cuando
+la recuperación incluye parte del contexto relevante, pero se mezclan
+estrategias, benchmarks y dificultad de las tareas.
+
+### ¿Por qué no se han utilizado otras pruebas (Cochran Q, Friedman, regresión logística)?
+
+Para mantener la coherencia con el análisis de recuperación ya
+incorporado y porque, con tan pocos pares discordantes, no añadirían
+información. Se prefirió un análisis sencillo, interpretable y por pares.
+
+### ¿Qué limitaciones tiene este análisis?
+
+- Baja potencia estadística y carácter exploratorio, no prerregistrado.
+- Independencia entre tareas aproximada: hay hasta 3 tareas por
+  repositorio y no se modela esa agrupación.
+- Los resultados condicionados a la aplicabilidad no son muestras
+  equivalentes entre estrategias.
+- No se puede verificar que los 10 fragmentos de los prompts coincidan
+  exactamente con las clasificaciones usadas para las métricas.
+- No se conoce el efecto individual de las restricciones del diseño
+  (modelo ligero, K = 10, una sola generación, sin exploración del
+  repositorio, sin recuperación iterativa ni autocorrección).

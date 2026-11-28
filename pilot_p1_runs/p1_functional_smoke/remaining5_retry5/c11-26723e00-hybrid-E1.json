@@ -1,0 +1,35 @@
+{
+  "cond_id": "c11-26723e00-hybrid-E1",
+  "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "method": "hybrid",
+  "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-hybrid-E1-r5",
+  "outcome_reported": "not_resolved",
+  "classified": "apply_undetermined",
+  "apply_status": "unknown",
+  "evidence_sufficient": false,
+  "reasons": [
+    "apply_status no acredita aplicacion ni rechazo (unknown o no valido)"
+  ],
+  "notes": [],
+  "apply_evidence": null,
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261113T114428Z-3dc279d3-c11-26723e00-hybrid-E1-r5",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "8b4e4a77bb6ddf2c29f91a2a63b5c02b862126b1c4e84f8e6968dac369e782dd",
+      "base_commit": "20ec92728004bc94729ffc08cbc483b7496c0c1f",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "seconds": 18.5,
+  "ram_free_gb_after": 13.0,
+  "disk_free_gb_after": 12.89
+}

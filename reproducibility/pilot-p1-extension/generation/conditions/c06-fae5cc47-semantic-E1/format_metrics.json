@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c06-fae5cc47-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To resolve the issue where `/etc/yt-dlp.conf` (and configura'",
+    "parseable": false
+  },
+  "response_sha256": "7fecb755a8308eb24cda39ea6f07077cd8d5f4cedd280f31f3404333767144e2",
+  "synthetic": false,
+  "wraps_response": false
+}

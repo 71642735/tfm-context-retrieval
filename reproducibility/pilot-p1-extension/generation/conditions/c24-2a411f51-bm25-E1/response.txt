@@ -1,0 +1,6 @@
+FILE: sympy/crypto/crypto.py
+<<<<<<< SEARCH
+    "----": "1",
+=======
+    ".----": "1",
+>>>>>>> REPLACE

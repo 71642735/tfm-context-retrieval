@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (langchain/output_parsers/pydantic.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "langchain/output_parsers/pydantic.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c30-effaf017-hybrid-E1",
+  "detail": "bloque 0 (langchain/output_parsers/pydantic.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "f0cacd3ce71427e941faf0c3b64e972dc6b1fbb80b32ed7f38dfe706766d6017",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

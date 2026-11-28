@@ -1,0 +1,12 @@
+diff --git a/yt_dlp/__init__.py b/yt_dlp/__init__.py
+--- a/yt_dlp/__init__.py
++++ b/yt_dlp/__init__.py
+@@ -931,6 +931,8 @@
+         pre_process = opts.update_self or opts.rm_cachedir
+         actual_use = all_urls or opts.load_info_filename
+ 
++        ydl.add_default_info_extractors()
++
+         if opts.rm_cachedir:
+             ydl.cache.remove()
+ 

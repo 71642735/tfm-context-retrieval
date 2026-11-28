@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c01-2f48e580-hybrid-E1",
+  "external_fence_lines": 4,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where requests with binary payloads fail du'",
+    "parseable": false
+  },
+  "response_sha256": "be04e93937cca3774902965c105b032de03cf7e0b5e1b6aaf8af7e8d43d9c735",
+  "synthetic": false,
+  "wraps_response": false
+}

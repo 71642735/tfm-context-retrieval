@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'I searched the retrieved context for the definition of `_reg'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c09-d37549ce-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'I searched the retrieved context for the definition of `_reg'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "82b3aef1873c78b3e0185b2446ca5d46ba1660e6c2f4614af14672e103b19775",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "qutebrowser/commands/runners.py",
+      "start_line": 175,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c37-d9b7e5f0-semantic-E1",
+  "detail": "",
+  "diff_sha256": "95fa2f942abc7a97b711da1a27dce6fa830f62c63b23697ad39f74689a63f832",
+  "files": [
+    "qutebrowser/commands/runners.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "8da7c4561a1446c071b466a59283a794e6fc2d7de311dd246bc2ee4467114c35",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

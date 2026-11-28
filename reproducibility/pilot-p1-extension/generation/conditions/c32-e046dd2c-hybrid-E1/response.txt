@@ -1,0 +1,33 @@
+To fix the issue where calling `model.build(input_shape)` on a custom model subclassed from `keras.Model` does not build its child layers (resulting in unbuilt layers and missing information in `model.summary()`), we need to check how custom models or layers handle building and track their sublayers or weights. However, looking at the available repository files in the context, we see layers and saving APIs, but the specific source code files for `keras.Model` or `Layer.build` are not part of the retrieved context.
+
+Wait, let's carefully check the retrieved context files. The available files are:
+- `keras/src/saving/saving_api.py`
+- `keras/src/layers/core/dense.py`
+- `keras/src/backend/common/global_state.py`
+- `keras/src/layers/layer.py`
+- `keras/src/models/sequential_test.py`
+- `keras/src/layers/core/embedding.py`
+- `keras/src/callbacks/tensorboard.py`
+- `keras/src/layers/core/dense_test.py`
+- `keras/src/saving/saving_lib_test.py`
+
+None of these contain the definition of `Model` or the `build` method for `Layer` / `Model` subclasses where `build()` is called without being overridden. Since our instructions state:
+- Use only the issue description and the retrieved context above.
+- Do not assume access to any other repository files.
+- Your task is to produce concrete source-code edits that resolve the issue.
+
+Wait, let's re-read `keras/src/layers/layer.py` lines around `load_own_variables` or other functions if any are present in the snippets. The snippet from `keras/src/layers/layer.py` only shows lines 1187-1229. There are no other lines from `keras/src/layers/layer.py` in the retrieved context.
+
+Since the necessary files/code for modifying `keras.Model` or `Layer.build` are not present in the retrieved context, we cannot perform the edit. Wait, is there any other file? Let's check the chunks again.
+Chunk 1: `keras/src/saving/saving_api.py`
+Chunk 2: `keras/src/layers/core/dense.py`
+Chunk 3: `keras/src/backend/common/global_state.py`
+Chunk 4: `keras/src/saving/saving_api.py`
+Chunk 5: `keras/src/layers/layer.py` (lines 1187-1229)
+Chunk 6: `keras/src/models/sequential_test.py`
+Chunk 7: `keras/src/layers/core/embedding.py`
+Chunk 8: `keras/src/callbacks/tensorboard.py`
+Chunk 9: `keras/src/layers/core/dense_test.py`
+Chunk 10: `keras/src/saving/saving_lib_test.py`
+
+None of the provided chunks contain the implementation of `Model` or `Layer.build`. Therefore, following the constraints strictly ("Use only the issue description and the retrieved context above. Do not assume access to any other repository files."), we cannot generate a valid SEARCH/REPLACE block for fixing this issue because the relevant code is not in the context.

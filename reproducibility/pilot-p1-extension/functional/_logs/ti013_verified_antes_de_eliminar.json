@@ -1,0 +1,128 @@
+[
+ {
+  "task": "matplotlib__matplotlib-24627",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627:latest",
+  "id": "576160b02ee53603932571b414a794ec36922b530b7350346e0b888b839029ad",
+  "digest": "sha256:526b4c5c1b786ecf4dbfecb7c3ef847a0749d2de721932871abb46d8ca3dd6d8",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627@sha256:476e2188798df71e5e904360d15fe2c6fe23c7f215eb3dafd3001688cbc40adc",
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627@sha256:526b4c5c1b786ecf4dbfecb7c3ef847a0749d2de721932871abb46d8ca3dd6d8"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627:latest"
+  ],
+  "size_bytes": 7307363584
+ },
+ {
+  "task": "matplotlib__matplotlib-24177",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest",
+  "id": "5b52f28e9ada3fed0770b503d3c853977b9621797e1d947f97c14a0201c06505",
+  "digest": "sha256:7cd1c8287287da69bee7b60943aeda8b6028fc9613295c486accf719ffa77c39",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177@sha256:7cd1c8287287da69bee7b60943aeda8b6028fc9613295c486accf719ffa77c39",
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177@sha256:901249fde9753b8d559a93f6a279ef1371e06426300c1ea1aa64e1723c82099e"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest"
+  ],
+  "size_bytes": 7306750208
+ },
+ {
+  "task": "pydata__xarray-6992",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest",
+  "id": "0fb3743afe3f5255786e43755a10901212cdcd0a14089229dd093d4ca4f6021d",
+  "digest": "sha256:2811e30973fd2cca1ccad4858a4e1a51cc615f2590ebfc8df44baeecf3596221",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992@sha256:2811e30973fd2cca1ccad4858a4e1a51cc615f2590ebfc8df44baeecf3596221",
+   "docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992@sha256:a70eb8c7e98b984c8c9a75c8e165d564d2f0bd16c1717320dbab40f771691112"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest"
+  ],
+  "size_bytes": 4920141055
+ },
+ {
+  "task": "scikit-learn__scikit-learn-14087",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14087:latest",
+  "id": "9c3a2dce699cfecf55e144b084d13995270a908eacd7f8616ad7d9764a61704a",
+  "digest": "sha256:64fe97bdb98689db5bf0fb60bf5ef94b1efdf0aafc2ff3a5510f91b3557ea16c",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14087@sha256:64fe97bdb98689db5bf0fb60bf5ef94b1efdf0aafc2ff3a5510f91b3557ea16c",
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14087@sha256:b0e9f68baa5df7a97e08f89cfc3c185597b640fff66b9b7dce4664ea884251ea"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14087:latest"
+  ],
+  "size_bytes": 3825250555
+ },
+ {
+  "task": "scikit-learn__scikit-learn-13439",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest",
+  "id": "b2585f35974e0921dd91ae8bd60e191e0053ea7684ddc043dfbab269739e36c1",
+  "digest": "sha256:125ac4b2346631615a0846fa8b077fc1e15dc3da12034f28aafd26f7896f26ac",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439@sha256:0c61d64ae4c3b8a215ecc4f8efbde87dd6bb9d2583579a82b24ecc7780631775",
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439@sha256:125ac4b2346631615a0846fa8b077fc1e15dc3da12034f28aafd26f7896f26ac"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest"
+  ],
+  "size_bytes": 3793878776
+ },
+ {
+  "task": "sympy__sympy-17655",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17655:latest",
+  "id": "feca33d61c6c03da455247d0076e6583361b5d781fecb0cdf81e056c164aca18",
+  "digest": "sha256:01af1e0f248307413b8c1a599b23ece96be0067f407aa1fb5e917f180f5e2ced",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17655@sha256:01af1e0f248307413b8c1a599b23ece96be0067f407aa1fb5e917f180f5e2ced",
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17655@sha256:2c0112dbc185b0d0da1030ceffdb92b7730208caadb2cfbaac8af6ed9fcbddcf"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-17655:latest"
+  ],
+  "size_bytes": 2813425913
+ },
+ {
+  "task": "sympy__sympy-19637",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest",
+  "id": "021e152255c56386157eae3ee9ace29256f4ed3255be5ba8a9632954d35b2466",
+  "digest": "sha256:c50accddbaf43f80f16c1f136b88cd743d71a0eb7159c9ba716a0adfb9058260",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637@sha256:956f0b8b048011ead5ff6d46007527a4cb4e1007e4f74fd1c935df6420730d8f",
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637@sha256:c50accddbaf43f80f16c1f136b88cd743d71a0eb7159c9ba716a0adfb9058260"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest"
+  ],
+  "size_bytes": 2818105084
+ },
+ {
+  "task": "pytest-dev__pytest-5809",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809:latest",
+  "id": "f60a775b879d5b770d9969b17dcfd45e717410059234e727e02236080b2e47c1",
+  "digest": "sha256:fbe0fd2a8794df1e5502fd0b2c82a98fe0a6a51f39414c2c38bb69a0b3c405b9",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809@sha256:0185f5d9efb9cf1364122a7eff7fc5f02227698d01f7e4f2d593917816df42d3",
+   "docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809@sha256:fbe0fd2a8794df1e5502fd0b2c82a98fe0a6a51f39414c2c38bb69a0b3c405b9"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809:latest"
+  ],
+  "size_bytes": 2727207165
+ },
+ {
+  "task": "psf__requests-5414",
+  "ref": "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414:latest",
+  "id": "ff5caf954ad336865c3614fa0157f383a8e80c40ec802625347d119e3e33965e",
+  "digest": "sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f",
+  "repo_digests": [
+   "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414@sha256:71c78211f16803c111ed1807ded20f8defd5f6917fb958ace4e076d5ea7d8b10",
+   "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414@sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f"
+  ],
+  "repo_tags": [
+   "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414:latest"
+  ],
+  "size_bytes": 2733530364
+ }
+]

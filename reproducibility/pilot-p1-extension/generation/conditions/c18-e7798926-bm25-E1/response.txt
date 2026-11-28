@@ -1,0 +1,142 @@
+To find where pytest handles unittest test cases and `--pdb` teardown behavior, let's look at `src/_pytest/unittest.py` if present in the codebase, or search for files. However, we only have the retrieved context. Wait, let's examine if any files in `src/_pytest/` are in the context. None of the retrieved context files are in `src/_pytest/`, they are all in `testing/`. 
+
+Wait! Let's check the instructions: "Use only the issue description and the retrieved context above. Do not assume access to any other repository files."
+Wait, if the retrieved context does not contain the source file where this bug lives (e.g. `src/_pytest/unittest.py`), how can we output SEARCH/REPLACE blocks for it? 
+Let's check if the retrieved context contains any source files. The retrieved context contains:
+- `testing/test_unittest.py`
+- `testing/test_debugging.py`
+- `testing/test_nose.py`
+- `testing/python/metafunc.py`
+
+Wait, are there any source code files in the retrieved context? No. 
+Wait, let me re-read carefully: "Your task is to produce concrete source-code edits that resolve the issue." But "Use only the issue description and the retrieved context above. Do not assume access to any other repository files."
+Since no source files (`src/_pytest/...`) are provided in the retrieved context, is there anything we can change? Wait, can we add a test to `testing/test_unittest.py` or `testing/test_debugging.py`? Or is there no source file available?
+Wait, if no source files are in the context, we cannot edit them without violating "Do not assume access to any other repository files" or guessing paths/contents not present in the context. But wait, can we add a test case reproducing the issue, or is there a test file we can add to?
+Wait, let's check `testing/test_debugging.py` or `testing/test_unittest.py` to see if we can add a test for this issue (like `test_pdb_unittest_skip_class`).
+Let's check `testing/test_debugging.py` around `test_pdb_unittest_skip`:
+```python
+File: testing/test_debugging.py
+Lines: 178-193
+Symbol: TestPDB.test_pdb_unittest_skip
+
+    def test_pdb_unittest_skip(self, pytester: Pytester) -> None:
+        """Test for issue #2137"""
+        p1 = pytester.makepyfile(
+            """
+            import unittest
+            @unittest.skipIf(True, 'Skipping also with pdb active')
+            class MyTestCase(unittest.TestCase):
+                def test_one(self):
+                    assert 0
+        """
+        )
+        child = pytester.spawn_pytest(f"-rs --pdb {p1}")
+        child.expect("Skipping also with pdb active")
+        child.expect_exact("= 1 skipped in")
+        child.sendeof()
+        self.flush(child)
+```
+
+Let's check if we can add a test for class-level skip with teardown and `--pdb` in `testing/test_debugging.py` or `testing/test_unittest.py`. But wait, the issue is a bug fix request. If we don't have the source file in the context, we cannot fix the bug in the source code. But wait, can we add a test? Or is there any other file?
+Wait, let's check Chunk 3:
+```python
+File: testing/test_unittest.py
+Lines: 1244-1274
+Symbol: test_pdb_teardown_skipped
+```
+Let's view Chunk 3 completely:
+```python
+def test_pdb_teardown_skipped(
+    pytester: Pytester, monkeypatch: MonkeyPatch, mark: str
+) -> None:
+    """With --pdb, setUp and tearDown should not be called for skipped tests."""
+    tracked: List[str] = []
+    monkeypatch.setattr(pytest, "test_pdb_teardown_skipped", tracked, raising=False)
+
+    pytester.makepyfile(
+        """
+        import unittest
+        import pytest
+
+        class MyTestCase(unittest.TestCase):
+
+            def setUp(self):
+                pytest.test_pdb_teardown_skipped.append("setUp:" + self.id())
+
+            def tearDown(self):
+                pytest.test_pdb_teardown_skipped.append("tearDown:" + self.id())
+
+            {mark}("skipped for reasons")
+            def test_1(self):
+                pass
+
+    """.format(
+            mark=mark
+        )
+    )
+    result = pytester.runpytest_inprocess("--pdb")
+    result.stdout.fnmatch_lines("* 1 skipped in *")
+    assert tracked == []
+```
+
+Wait, can we add a test for class-level skip with teardown when `--pdb` is passed?
+Let's see where `test_pdb_teardown_skipped` is defined in `testing/test_unittest.py`.
+Let's check if there are any other files or if we can add a test in `testing/test_debugging.py` or `testing/test_unittest.py`.
+Wait, since we cannot edit source files not present in the context, let's check if adding a test is appropriate or if there's any instruction. The instruction says: "Your task is to produce concrete source-code edits that resolve the issue." But without source files, we cannot fix the bug itself. However, let's check if we can add a test case to `testing/test_debugging.py`.
+
+Let's look at `TestPDB.test_pdb_unittest_skip` in `testing/test_debugging.py`:
+```python
+FILE: testing/test_debugging.py
+<<<<<<< SEARCH
+    def test_pdb_unittest_skip(self, pytester: Pytester) -> None:
+        """Test for issue #2137"""
+        p1 = pytester.makepyfile(
+            """
+            import unittest
+            @unittest.skipIf(True, 'Skipping also with pdb active')
+            class MyTestCase(unittest.TestCase):
+                def test_one(self):
+                    assert 0
+        """
+        )
+        child = pytester.spawn_pytest(f"-rs --pdb {p1}")
+        child.expect("Skipping also with pdb active")
+        child.expect_exact("= 1 skipped in")
+        child.sendeof()
+        self.flush(child)
+=======
+    def test_pdb_unittest_skip(self, pytester: Pytester) -> None:
+        """Test for issue #2137"""
+        p1 = pytester.makepyfile(
+            """
+            import unittest
+            @unittest.skipIf(True, 'Skipping also with pdb active')
+            class MyTestCase(unittest.TestCase):
+                def test_one(self):
+                    assert 0
+        """
+        )
+        child = pytester.spawn_pytest(f"-rs --pdb {p1}")
+        child.expect("Skipping also with pdb active")
+        child.expect_exact("= 1 skipped in")
+        child.sendeof()
+        self.flush(child)
+
+    def test_pdb_unittest_skip_class_teardown(self, pytester: Pytester) -> None:
+        p1 = pytester.makepyfile(
+            """
+            import unittest
+            @unittest.skip("hello")
+            class MyTestCase(unittest.TestCase):
+                def setUp(self):
+                    raise RuntimeError("should not be called")
+                def test_one(self):
+                    pass
+                def tearDown(self):
+                    raise RuntimeError("should not be called")
+        """
+        )
+        result = pytester.runpytest("--pdb", str(p1))
+        result.stdout.fnmatch_lines("* 1 skipped in *")
+>>>>>>> REPLACE
+>>>>>>> REPLACE

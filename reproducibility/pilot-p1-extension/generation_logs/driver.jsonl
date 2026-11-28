@@ -1,0 +1,31 @@
+{"ts": "2026-11-27T23:35:15Z", "event": "config_error", "reason": "falta la clave de la API en el entorno (GEMINI_API_KEY o GOOGLE_API_KEY)"}
+{"ts": "2026-11-27T23:39:47Z", "event": "start", "out": "p1_run_extension_50", "smoke": 3, "chunk": 5, "token_limit": 1830000, "pilot_model_versions": ["gemini-3.5-flash-lite"]}
+{"ts": "2026-11-27T23:39:52Z", "event": "smoke_start", "pending": 3}
+{"ts": "2026-11-27T23:40:12Z", "event": "stopped", "phase": "smoke", "problems": ["c00-ad30920e-bm25-E1: finish_reason MAX_TOKENS", "c00-ad30920e-hybrid-E1: estado empty_response", "c00-ad30920e-hybrid-E1: finish_reason MAX_TOKENS", "c00-ad30920e-hybrid-E1: respuesta vacia", "c00-ad30920e-semantic-E1: estado empty_response", "c00-ad30920e-semantic-E1: respuesta vacia"]}
+{"ts": "2026-11-27T23:50:30Z", "event": "start", "out": "p1_run_extension_50", "smoke": 3, "chunk": 5, "token_limit": 1830000, "pilot_model_versions": ["gemini-3.5-flash-lite"]}
+{"ts": "2026-11-27T23:50:43Z", "event": "chunk", "done": 8, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 3, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:50:55Z", "event": "chunk", "done": 13, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 8, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:51:11Z", "event": "chunk", "done": 18, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 13, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:51:39Z", "event": "chunk", "done": 23, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 18, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:51:53Z", "event": "chunk", "done": 28, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 23, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:52:10Z", "event": "chunk", "done": 33, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 28, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:52:42Z", "event": "chunk", "done": 38, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 33, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:52:57Z", "event": "chunk", "done": 43, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 38, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:53:18Z", "event": "chunk", "done": 48, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 43, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:53:45Z", "event": "chunk", "done": 53, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 48, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:54:04Z", "event": "chunk", "done": 58, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 53, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:54:12Z", "event": "chunk", "done": 63, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 58, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:54:52Z", "event": "chunk", "done": 68, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 63, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:55:02Z", "event": "chunk", "done": 73, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 68, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:55:15Z", "event": "chunk", "done": 78, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 73, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:55:51Z", "event": "chunk", "done": 83, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 78, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:56:01Z", "event": "chunk", "done": 88, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 83, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:56:09Z", "event": "chunk", "done": 93, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 88, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:56:22Z", "event": "chunk", "done": 98, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 93, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:56:48Z", "event": "chunk", "done": 103, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 98, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:56:59Z", "event": "chunk", "done": 108, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 103, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:57:13Z", "event": "chunk", "done": 113, "total": 114, "stats": {"new_generations": 5, "skipped_generations": 108, "derived_written": 10, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:57:50Z", "event": "chunk", "done": 114, "total": 114, "stats": {"new_generations": 1, "skipped_generations": 113, "derived_written": 2, "not_evaluable": 0}}
+{"ts": "2026-11-27T23:57:50Z", "event": "gate_start"}
+{"ts": "2026-11-27T23:59:28Z", "event": "gate_done", "stats": {"gate_written": 114, "gate_skipped": 0, "upstream_missing": 0}}
+{"ts": "2026-11-27T23:59:33Z", "event": "done", "generations": 114, "failed": 0, "tokens": 846520, "applicable": 54, "model_versions": {"gemini-3.5-flash-lite": 114}}

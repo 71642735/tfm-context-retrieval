@@ -1,0 +1,16 @@
+diff --git a/autogpt/llm/chat.py b/autogpt/llm/chat.py
+--- a/autogpt/llm/chat.py
++++ b/autogpt/llm/chat.py
+@@ -116,6 +116,12 @@
+         message_sequence.insert(insertion_index, new_summary_message)
+         current_tokens_used += tokens_to_add - 500
+ 
++    # Ensure current_tokens_used does not exceed send_token_limit by truncating history further if needed
++    while current_tokens_used > send_token_limit and len(message_sequence) > insertion_index + 1:
++        # Remove the oldest message from the history block we inserted (right after insertion_index)
++        removed_msg = message_sequence.pop(insertion_index)
++        current_tokens_used -= count_message_tokens([removed_msg], model)
++
+         # FIXME: uncomment when memory is back in use
+         # memory_store = get_memory(cfg)
+         # for _, ai_msg, result_msg in agent.history.per_cycle(trimmed_messages):

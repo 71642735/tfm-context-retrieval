@@ -1,0 +1,11 @@
+Running selected tests: tests/unit/misc/test_utilcmds.py tests/end2end/fixtures/quteprocess.py
+ImportError while loading conftest '/app/tests/conftest.py'.
+tests/conftest.py:29: in <module>
+    import qutebrowser.app  # pylint: disable=unused-import
+qutebrowser/app.py:60: in <module>
+    from qutebrowser.misc import utilcmds
+qutebrowser/misc/utilcmds.py:64: in <module>
+    @cmdutils.argument('command', completions='command')
+qutebrowser/api/cmdutils.py:242: in __call__
+    arginfo = command.ArgInfo(**self._kwargs)
+E   TypeError: ArgInfo.__init__() got an unexpected keyword argument 'completions'

@@ -1,0 +1,8 @@
+# run_label: p1-real-20261113T114428Z-3dc279d3-c10-8858e7df-bm25-E1-rc3
+# container_id: 544ad78d95cbd82654869587501ad6a367e4d195daa9c923813bf05061451b4b
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_functional_smoke/pro3_capture/logs/pro/p1-real-20261113T114428Z-3dc279d3-c10-8858e7df-bm25-E1-rc3/results/instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac780366
+# ---
+HEAD is now at 744cd9446 Removed unused import os in tests/unit/javascript
+HEAD is now at 744cd9446 Removed unused import os in tests/unit/javascript
+Checking patch qutebrowser/config/qtargs.py...
+Applied patch qutebrowser/config/qtargs.py cleanly.

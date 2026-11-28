@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c17-caf6d321-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:53:50.989579Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c17-caf6d321-hybrid",
+  "prompt_sha256": "7f301103a27d839cdf4086c38cb3452efd1fc23a9d57a3abb98ffc573ba5a2be",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 9860,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 9860,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "9a99e5a8e85d7f91a384a99c9c4ef7f98c78c670392f3d6e1585d94d7871eae9",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:53:46.353143Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 6695,
+    "output": 2370,
+    "thinking": 0,
+    "total": 9065
+  }
+}

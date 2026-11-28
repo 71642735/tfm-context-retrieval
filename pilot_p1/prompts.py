@@ -162,6 +162,17 @@ def build_e1(original_prompt: str) -> str:
     parts = split_prompt(build_o1(original_prompt))
     return parts.shared + e1_instructions()
 
+def build_e2(original_prompt: str) -> str:
+    """Prompt experimental v2: mismo contexto original, instrucciones mejoradas."""
+    parts = split_prompt(build_o1(original_prompt))
+    path = PACKAGE_DIR / "instructions_edit_v2.txt"
+    instructions = path.read_text(encoding="utf-8")
+    if not instructions.startswith("INSTRUCTIONS:\n"):
+        raise PromptError("instructions_edit_v2.txt: encabezado incorrecto")
+    if not instructions.endswith("\n"):
+        raise PromptError("instructions_edit_v2.txt: falta salto de linea final")
+    return parts.shared + instructions
+
 
 def context_fingerprint(prompt: str) -> dict:
     """Huellas de la parte que debe ser identica entre brazos: issue, fragmentos, orden y parte compartida."""

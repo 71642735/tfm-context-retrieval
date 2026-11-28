@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where methods decorated with both `@classme'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c28-9e139b96-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To fix the issue where methods decorated with both `@classme'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "b7081dfba9d065c57697a456d84ee3d0a5f2d880bc8855da0911547aeea88b83",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,0 +1,18 @@
+FILE: lib/matplotlib/axes/_axes.py
+<<<<<<< SEARCH
+            for patch_list in patches:
+                for patch in patch_list:
+                    if orientation == 'vertical':
+                        patch.sticky_edges.y.append(0)
+                    elif orientation == 'horizontal':
+                        patch.sticky_edges.x.append(0)
+=======
+            for patch_list in patches:
+                for patch in patch_list:
+                    if not fill:
+                        continue
+                    if orientation == 'vertical':
+                        patch.sticky_edges.y.append(0)
+                    elif orientation == 'horizontal':
+                        patch.sticky_edges.x.append(0)
+>>>>>>> REPLACE

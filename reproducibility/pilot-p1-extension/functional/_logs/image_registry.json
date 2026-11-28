@@ -1,0 +1,390 @@
+{
+  "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-2931:latest": {
+    "id": "d169b644e994bc20c0d77719b008e34fdd9afab2c211d7f52e27a578e692c75b",
+    "digest": "sha256:852d3d1ddb3c859675e5bb7d9269cb27c1bf8a6e95965108ad8a38b3495fc1d0",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-2931@sha256:705258c23c73d25bc78ed6fa4b14836078d848a64ab9c3ea3032d1d523d7cca4",
+      "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-2931@sha256:852d3d1ddb3c859675e5bb7d9269cb27c1bf8a6e95965108ad8a38b3495fc1d0"
+    ],
+    "task": "psf__requests-2931",
+    "repo": "psf/requests",
+    "downloaded_at": "lanzamiento anterior",
+    "removed_at": "2026-11-28T00:26:05Z",
+    "pre_removal_check": "2026-11-28T00:26:04Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-13398:latest": {
+    "id": "b0cc2d0d0b35da88c91934467a68aabdc725a7cda238fad2b52696bfc1598d2b",
+    "digest": "sha256:4d7e922ae3b796147f85b37861f6dec5463001a964bd941ed6933109245fe69f",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-13398@sha256:49cfb8e47c492fac9570ee66f8d5e4a7aa2a2516e18cf5663aa73e5b352b670a",
+      "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-13398@sha256:4d7e922ae3b796147f85b37861f6dec5463001a964bd941ed6933109245fe69f"
+    ],
+    "task": "astropy__astropy-13398",
+    "repo": "astropy/astropy",
+    "downloaded_at": "reconstruido al reanudar (consulta de imagenes fallida tras la tarea)",
+    "reconstructed": true,
+    "removed_at": "2026-11-28T00:51:19Z",
+    "pre_removal_check": "2026-11-28T00:51:17Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-5933:latest": {
+    "id": "56e08c76a4d412c39d820974fa1e6becd1e84ee895b69a30c4b72457cb44db79",
+    "digest": "sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c",
+    "repo_digests": [
+      "docker.io/library/polybench_python_yt-dlp__yt-dlp-5933@sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-5933@sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c"
+    ],
+    "task": "yt-dlp__yt-dlp-5933",
+    "repo": "yt-dlp/yt-dlp",
+    "downloaded_at": "2026-11-28T00:56:59Z",
+    "removed_at": "2026-11-28T00:57:02Z",
+    "pre_removal_check": "2026-11-28T00:57:01Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_yt-dlp__yt-dlp-5933:latest": {
+    "id": "56e08c76a4d412c39d820974fa1e6becd1e84ee895b69a30c4b72457cb44db79",
+    "digest": "sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c",
+    "repo_digests": [
+      "docker.io/library/polybench_python_yt-dlp__yt-dlp-5933@sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-5933@sha256:901ea12c5a8f2ea0b6c9d93f881e21a883a7e30fc2c7f415600fe0823781d60c"
+    ],
+    "task": "yt-dlp__yt-dlp-5933",
+    "repo": "yt-dlp/yt-dlp",
+    "downloaded_at": "2026-11-28T00:57:00Z",
+    "removed_at": "2026-11-28T00:57:02Z",
+    "pre_removal_check": "2026-11-28T00:57:01Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-14309:latest": {
+    "id": "8525d6d62fd3b9a39d073713d9e1a22ef34616e32365633a196c5af7fb7c8101",
+    "digest": "sha256:1a682f9156ceb9e939cde549c6a01828998e06a653d901c3dc72c5b6b2556eff",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-14309@sha256:1a682f9156ceb9e939cde549c6a01828998e06a653d901c3dc72c5b6b2556eff",
+      "docker.io/swebench/sweb.eval.x86_64.astropy_1776_astropy-14309@sha256:fdce7843a7aeb4d630df414fc1bf01301cfe07e1389e2b3d7ee61f93f8ea6789"
+    ],
+    "task": "astropy__astropy-14309",
+    "repo": "astropy/astropy",
+    "downloaded_at": "2026-11-28T00:59:33Z",
+    "removed_at": "2026-11-28T00:59:35Z",
+    "pre_removal_check": "2026-11-28T00:59:34Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.significant-gravitas__autogpt-4652:latest": {
+    "id": "05cbc32153c4d3bf7dfd45c3f2bba091b79a17e30e4f413bd5e4de46b72e171d",
+    "digest": "sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa",
+    "repo_digests": [
+      "docker.io/library/polybench_python_significant-gravitas__autogpt-4652@sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.significant-gravitas__autogpt-4652@sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa"
+    ],
+    "task": "Significant-Gravitas__AutoGPT-4652",
+    "repo": "Significant-Gravitas/AutoGPT",
+    "downloaded_at": "2026-11-28T01:03:05Z",
+    "removed_at": "2026-11-28T01:03:09Z",
+    "pre_removal_check": "2026-11-28T01:03:07Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_significant-gravitas__autogpt-4652:latest": {
+    "id": "05cbc32153c4d3bf7dfd45c3f2bba091b79a17e30e4f413bd5e4de46b72e171d",
+    "digest": "sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa",
+    "repo_digests": [
+      "docker.io/library/polybench_python_significant-gravitas__autogpt-4652@sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.significant-gravitas__autogpt-4652@sha256:690d760e5d6703107850dac89f37e59d0e7e2a011aa4b4ad1f8c1ade262371fa"
+    ],
+    "task": "Significant-Gravitas__AutoGPT-4652",
+    "repo": "Significant-Gravitas/AutoGPT",
+    "downloaded_at": "2026-11-28T01:03:06Z",
+    "removed_at": "2026-11-28T01:03:09Z",
+    "pre_removal_check": "2026-11-28T01:03:08Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4579:latest": {
+    "id": "41a900144dd5ff9cc05bbe731800db265cca1cc1fe5fbc97e7b654f6db6334ea",
+    "digest": "sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec",
+    "repo_digests": [
+      "docker.io/library/polybench_python_langchain-ai__langchain-4579@sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4579@sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec"
+    ],
+    "task": "langchain-ai__langchain-4579",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T01:05:08Z",
+    "removed_at": "2026-11-28T01:05:12Z",
+    "pre_removal_check": "2026-11-28T01:05:10Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_langchain-ai__langchain-4579:latest": {
+    "id": "41a900144dd5ff9cc05bbe731800db265cca1cc1fe5fbc97e7b654f6db6334ea",
+    "digest": "sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec",
+    "repo_digests": [
+      "docker.io/library/polybench_python_langchain-ai__langchain-4579@sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4579@sha256:f773cf285a39f1c09d59e41084c8e1714ddec2cc7cdd9585e825b544590a03ec"
+    ],
+    "task": "langchain-ai__langchain-4579",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T01:05:09Z",
+    "removed_at": "2026-11-28T01:05:12Z",
+    "pre_removal_check": "2026-11-28T01:05:11Z",
+    "rmi_rc": 0
+  },
+  "docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda": {
+    "id": "092780d3a3fa6491976cbccd59c8e2d8121cd1aa79a922fb44267de4ba81023c",
+    "digest": "sha256:7e2982c8114a1c56fd005ad01afc8749ba0b2f8174b972a3dca4995aeec5e724",
+    "repo_digests": [
+      "docker.io/jefzda/sweap-images@sha256:7e2982c8114a1c56fd005ad01afc8749ba0b2f8174b972a3dca4995aeec5e724"
+    ],
+    "task": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+    "repo": "internetarchive/openlibrary",
+    "downloaded_at": "2026-11-28T02:04:42Z",
+    "removed_at": "2026-11-28T02:07:14Z",
+    "pre_removal_check": "2026-11-28T02:07:11Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.django_1776_django-14373:latest": {
+    "id": "2ae71515b1f2097d52a26512a39a10f45a671176b37f1b6a8c66eeba40eb7fd5",
+    "digest": "sha256:347f288fb0684e3eacc2c2184634d7820f9345d8d4851b5542ad27067fcbea26",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.django_1776_django-14373@sha256:347f288fb0684e3eacc2c2184634d7820f9345d8d4851b5542ad27067fcbea26",
+      "docker.io/swebench/sweb.eval.x86_64.django_1776_django-14373@sha256:e1b9cfcbd4787f08c621a82fc43e495bc5c7a6dce31f987832cfe7745fe2b0cb"
+    ],
+    "task": "django__django-14373",
+    "repo": "django/django",
+    "downloaded_at": "2026-11-28T02:10:09Z",
+    "removed_at": "2026-11-28T02:10:11Z",
+    "pre_removal_check": "2026-11-28T02:10:10Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-4970:latest": {
+    "id": "38d291155fde177f64d176d45b2e78d37336feac9ab05cf05f3c96fb12d506bf",
+    "digest": "sha256:0bcc3ef7203790a1f612af4fb9241041bd5bc2d90dcbb168a30e26dde49858dd",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-4970@sha256:0bcc3ef7203790a1f612af4fb9241041bd5bc2d90dcbb168a30e26dde49858dd",
+      "docker.io/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-4970@sha256:5d331d487e49480c4098366cd094aae9dd2e8d365f0412174d5e1a2e9a3d5893"
+    ],
+    "task": "pylint-dev__pylint-4970",
+    "repo": "pylint-dev/pylint",
+    "downloaded_at": "2026-11-28T02:11:34Z",
+    "removed_at": "2026-11-28T02:11:35Z",
+    "pre_removal_check": "2026-11-28T02:11:34Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest": {
+    "id": "ebfed0b9a44723b3ab1e934f0b040f843abf01e1a3a8b248e150d314e949cfaa",
+    "digest": "sha256:fa9c859412109d003a68c2bbe3c65541ca4714526afeb6906fe589c18af0b30d",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-1142@sha256:b2733e57feb4cfaeac24ab5ec496d4cb89a37db53bd0ca72eaededdb2ce19d1c",
+      "docker.io/swebench/sweb.eval.x86_64.psf_1776_requests-1142@sha256:fa9c859412109d003a68c2bbe3c65541ca4714526afeb6906fe589c18af0b30d"
+    ],
+    "task": "psf__requests-1142",
+    "repo": "psf/requests",
+    "downloaded_at": "2026-11-28T02:14:31Z",
+    "removed_at": "2026-11-28T02:14:33Z",
+    "pre_removal_check": "2026-11-28T02:14:32Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9461:latest": {
+    "id": "3bb501109d8fef9c3483d3aa56660c8626a6cd2714c6525f7fd80fdb09e4525b",
+    "digest": "sha256:7002375c0d6c01c893097a1214c94186f573b15d71d3ead09f50e0d5002deee0",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9461@sha256:5927ba1f035f87117341343035f83150ab5a57fbdbaf49db13a36b809baaa8c7",
+      "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9461@sha256:7002375c0d6c01c893097a1214c94186f573b15d71d3ead09f50e0d5002deee0"
+    ],
+    "task": "sphinx-doc__sphinx-9461",
+    "repo": "sphinx-doc/sphinx",
+    "downloaded_at": "2026-11-28T02:18:10Z",
+    "removed_at": "2026-11-28T02:19:17Z",
+    "pre_removal_check": "2026-11-28T02:19:15Z",
+    "rmi_rc": 0
+  },
+  "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9711:latest": {
+    "id": "0800eedafb9e1f04419d17d0c54fb7f2c766338e6718d9fba5b12dd7920337df",
+    "digest": "sha256:4558875a03b7b70f7a93941b74af6284e420326993fe003bbb843edc6ada909c",
+    "repo_digests": [
+      "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9711@sha256:4558875a03b7b70f7a93941b74af6284e420326993fe003bbb843edc6ada909c",
+      "docker.io/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-9711@sha256:6cfd4c13fa562c54559d5d7cd9335cba16b21a4291f7f46bbaae997d6153ed35"
+    ],
+    "task": "sphinx-doc__sphinx-9711",
+    "repo": "sphinx-doc/sphinx",
+    "downloaded_at": "2026-11-28T02:19:14Z",
+    "removed_at": "2026-11-28T02:19:17Z",
+    "pre_removal_check": "2026-11-28T02:19:16Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4646:latest": {
+    "id": "d74e013a623ac8a927f72120d8b917ee5a11728d06e31b901ce4e5e22e2265ba",
+    "digest": "sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f",
+    "repo_digests": [
+      "docker.io/library/polybench_python_langchain-ai__langchain-4646@sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4646@sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f"
+    ],
+    "task": "langchain-ai__langchain-4646",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T02:20:02Z",
+    "removed_at": "2026-11-28T02:57:32Z",
+    "pre_removal_check": "2026-11-28T02:57:29Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_langchain-ai__langchain-4646:latest": {
+    "id": "d74e013a623ac8a927f72120d8b917ee5a11728d06e31b901ce4e5e22e2265ba",
+    "digest": "sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f",
+    "repo_digests": [
+      "docker.io/library/polybench_python_langchain-ai__langchain-4646@sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-4646@sha256:cdaf9ae49f5fd6ece7c57b6918823bd2129f6cbf0414b67def241df3344f3e6f"
+    ],
+    "task": "langchain-ai__langchain-4646",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T02:20:40Z",
+    "removed_at": "2026-11-28T02:57:32Z",
+    "pre_removal_check": "2026-11-28T02:57:30Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609:latest": {
+    "id": "d8bdb57e94db864d4ba017db464853919861bff91338c94becd1e5190df1fa59",
+    "digest": "sha256:9a50d3a91ed5465a81b2bcce8d197b6e062a9a52908860431ea1836ac55dd8fd",
+    "repo_digests": [
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609@sha256:9a50d3a91ed5465a81b2bcce8d197b6e062a9a52908860431ea1836ac55dd8fd"
+    ],
+    "task": "langchain-ai__langchain-5609",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T03:03:51Z",
+    "removed_at": "2026-11-28T15:27:23Z",
+    "pre_removal_check": "2026-11-28T15:27:19Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_langchain-ai__langchain-5609:latest": {
+    "id": "d8bdb57e94db864d4ba017db464853919861bff91338c94becd1e5190df1fa59",
+    "digest": "sha256:9a50d3a91ed5465a81b2bcce8d197b6e062a9a52908860431ea1836ac55dd8fd",
+    "repo_digests": [
+      "docker.io/library/polybench_python_langchain-ai__langchain-5609@sha256:9a50d3a91ed5465a81b2bcce8d197b6e062a9a52908860431ea1836ac55dd8fd",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.langchain-ai__langchain-5609@sha256:9a50d3a91ed5465a81b2bcce8d197b6e062a9a52908860431ea1836ac55dd8fd"
+    ],
+    "task": "langchain-ai__langchain-5609",
+    "repo": "langchain-ai/langchain",
+    "downloaded_at": "2026-11-28T03:11:09Z",
+    "removed_at": "2026-11-28T03:11:11Z",
+    "pre_removal_check": "2026-11-28T03:11:10Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19863:latest": {
+    "id": "f2680e7d0ba9c086ae5c9a8c1a661eea392a283dd3d9439e1158c680339166a3",
+    "digest": "sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70",
+    "repo_digests": [
+      "docker.io/library/polybench_python_keras-team__keras-19863@sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19863@sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70"
+    ],
+    "task": "keras-team__keras-19863",
+    "repo": "keras-team/keras",
+    "downloaded_at": "2026-11-28T03:12:50Z",
+    "removed_at": "2026-11-28T03:14:09Z",
+    "pre_removal_check": "2026-11-28T03:14:07Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_keras-team__keras-19863:latest": {
+    "id": "f2680e7d0ba9c086ae5c9a8c1a661eea392a283dd3d9439e1158c680339166a3",
+    "digest": "sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70",
+    "repo_digests": [
+      "docker.io/library/polybench_python_keras-team__keras-19863@sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19863@sha256:e6c8017d990c0291ef1cc206252ae60276f43f12a96ca6ac25d5e49a6aa1df70"
+    ],
+    "task": "keras-team__keras-19863",
+    "repo": "keras-team/keras",
+    "downloaded_at": "2026-11-28T03:14:06Z",
+    "removed_at": "2026-11-28T03:14:09Z",
+    "pre_removal_check": "2026-11-28T03:14:08Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-26752:latest": {
+    "id": "f24813e845a81cae2e716876698aabf959514c382f6894ee1cd0460e9b413a2e",
+    "digest": "sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2",
+    "repo_digests": [
+      "docker.io/library/polybench_python_huggingface__transformers-26752@sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-26752@sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2"
+    ],
+    "task": "huggingface__transformers-26752",
+    "repo": "huggingface/transformers",
+    "downloaded_at": "2026-11-28T03:15:23Z",
+    "removed_at": "2026-11-28T03:20:41Z",
+    "pre_removal_check": "2026-11-28T03:20:40Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_huggingface__transformers-26752:latest": {
+    "id": "f24813e845a81cae2e716876698aabf959514c382f6894ee1cd0460e9b413a2e",
+    "digest": "sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2",
+    "repo_digests": [
+      "docker.io/library/polybench_python_huggingface__transformers-26752@sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.huggingface__transformers-26752@sha256:02907739e98adc8381137d361d2e4de71592730b36ed490f67ef76e9c21627b2"
+    ],
+    "task": "huggingface__transformers-26752",
+    "repo": "huggingface/transformers",
+    "downloaded_at": "2026-11-28T03:20:39Z",
+    "removed_at": "2026-11-28T03:20:41Z",
+    "pre_removal_check": "2026-11-28T03:20:40Z",
+    "rmi_rc": 0
+  },
+  "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-9862:latest": {
+    "id": "4508d145ef6c2ac06d48e99a1fa67b3d39a1c60c5c885528438beb0bd2aac648",
+    "digest": "sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5",
+    "repo_digests": [
+      "docker.io/library/polybench_python_yt-dlp__yt-dlp-9862@sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-9862@sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5"
+    ],
+    "task": "yt-dlp__yt-dlp-9862",
+    "repo": "yt-dlp/yt-dlp",
+    "downloaded_at": "2026-11-28T03:20:56Z",
+    "removed_at": "2026-11-28T03:22:01Z",
+    "pre_removal_check": "2026-11-28T03:21:59Z",
+    "rmi_rc": 0
+  },
+  "docker.io/library/polybench_python_yt-dlp__yt-dlp-9862:latest": {
+    "id": "4508d145ef6c2ac06d48e99a1fa67b3d39a1c60c5c885528438beb0bd2aac648",
+    "digest": "sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5",
+    "repo_digests": [
+      "docker.io/library/polybench_python_yt-dlp__yt-dlp-9862@sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5",
+      "ghcr.io/timesler/swe-polybench.eval.x86_64.yt-dlp__yt-dlp-9862@sha256:1ab0c7bce30638fe413ccb0a55c3e5b009d01337e0af2a29f1541267e473f6b5"
+    ],
+    "task": "yt-dlp__yt-dlp-9862",
+    "repo": "yt-dlp/yt-dlp",
+    "downloaded_at": "2026-11-28T03:21:58Z",
+    "removed_at": "2026-11-28T03:22:01Z",
+    "pre_removal_check": "2026-11-28T03:22:00Z",
+    "rmi_rc": 0
+  },
+  "docker.io/jefzda/sweap-images:ansible.ansible-ansible__ansible-8127abbc298cabf04aaa89a478fc5e5e3432a6fc-v30a923fb5c164d6cd18280c02422f75e611e8fb2": {
+    "id": "15f5b5496cfc1e557db5e5b142f7504ff38775b844fb740e3968eb60802fee32",
+    "digest": "sha256:2aed9a0591667a350d84846377d42ba583b3ee7a5e5573a35a04530a34fbae9e",
+    "repo_digests": [
+      "docker.io/jefzda/sweap-images@sha256:2aed9a0591667a350d84846377d42ba583b3ee7a5e5573a35a04530a34fbae9e"
+    ],
+    "task": "instance_ansible__ansible-8127abbc298cabf04aaa89a478fc5e5e3432a6fc-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+    "repo": "ansible/ansible",
+    "downloaded_at": "2026-11-28T03:22:29Z",
+    "removed_at": "2026-11-28T03:23:33Z",
+    "pre_removal_check": "2026-11-28T03:23:32Z",
+    "rmi_rc": 0
+  },
+  "docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac780366": {
+    "id": "b57dc254db9f99407163ad409e8c7a3a92405267286f3f3a3f4f522b9da72960",
+    "digest": "sha256:b3c24ff0fd9dc09eac2409ac01980c33d93254d4adfd441502765c22cc79cadb",
+    "repo_digests": [
+      "docker.io/jefzda/sweap-images@sha256:b3c24ff0fd9dc09eac2409ac01980c33d93254d4adfd441502765c22cc79cadb"
+    ],
+    "task": "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "repo": "qutebrowser/qutebrowser",
+    "downloaded_at": "2026-11-28T03:23:50Z",
+    "removed_at": "2026-11-28T03:26:49Z",
+    "pre_removal_check": "2026-11-28T03:26:47Z",
+    "rmi_rc": 0
+  },
+  "docker.io/jefzda/sweap-images:qutebrowser.qutebrowser-qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba": {
+    "id": "b0067df6f872e08ca0e119f0e64bb0d11f9a8d7d4818cf07769ba873b9a27ee0",
+    "digest": "sha256:310314ee76a47cbc5d0cfacb33a312e30438ca7c16210eeb57ed9531171682ef",
+    "repo_digests": [
+      "docker.io/jefzda/sweap-images@sha256:310314ee76a47cbc5d0cfacb33a312e30438ca7c16210eeb57ed9531171682ef"
+    ],
+    "task": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+    "repo": "qutebrowser/qutebrowser",
+    "downloaded_at": "2026-11-28T03:25:56Z",
+    "removed_at": "2026-11-28T03:26:49Z",
+    "pre_removal_check": "2026-11-28T03:26:48Z",
+    "rmi_rc": 0
+  }
+}

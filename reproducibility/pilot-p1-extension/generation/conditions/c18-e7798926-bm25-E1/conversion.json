@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To find where pytest handles unittest test cases and `--pdb`'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c18-e7798926-bm25-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To find where pytest handles unittest test cases and `--pdb`'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "4749f0170b4480dd1a4ce38619ce3a8c2d5b5bd3d95579fb6251375711eb34da",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

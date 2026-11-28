@@ -1,0 +1,14 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -719,6 +719,10 @@
+ 
+             doc = getdoc(member, self.get_attr, self.config.autodoc_inherit_docstrings,
+                          self.parent, self.object_name)
++            if not doc and isinstance(member, classmethod):
++                doc = getdoc(getattr(member, '__func__', None), self.get_attr,
++                             self.config.autodoc_inherit_docstrings,
++                             self.parent, self.object_name)
+             if not isinstance(doc, str):
+                 # Ignore non-string __doc__
+                 doc = None

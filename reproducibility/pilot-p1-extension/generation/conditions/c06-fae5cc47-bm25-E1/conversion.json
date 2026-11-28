@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "yt_dlp/extractor/commonmistakes.py",
+      "start_line": 23,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-fae5cc47-bm25-E1",
+  "detail": "",
+  "diff_sha256": "244498fdc94ea474873e17433bd516b0acbcac4e546ddcbd3658ffde3d7eb2ac",
+  "files": [
+    "yt_dlp/extractor/commonmistakes.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "211a1ac8c4ccc24ba147992a70b3e3566280372a2ec5d75a43f8470a3a0a66bf",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

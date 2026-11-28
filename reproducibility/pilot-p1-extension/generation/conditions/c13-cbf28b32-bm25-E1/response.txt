@@ -1,0 +1,3 @@
+To fix the issue where listing a large folder returns too many files and overflows the context window when updating memory/running summary, we need to inspect the code context provided. However, the exact implementation of `list_files` or file listing truncation is not present in the retrieved context chunks (the context chunks pertain to tests, execution, debugging, etc.). 
+
+Since the instruction states: "Use only the issue description and the retrieved context above. Do not assume access to any other repository files", and no context chunk contains the code for `list_files` or the file listing command implementation, no valid SEARCH/REPLACE blocks can be formed from the provided context.

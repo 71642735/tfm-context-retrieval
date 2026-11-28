@@ -1,0 +1,24 @@
+FILE: qutebrowser/config/config.py
+<<<<<<< SEARCH
+        result = results[0]
+        if result.cmd.name != "set-cmd-text":
+            return cmdline
+=======
+        result = results[0]
+        if result.cmd.name not in ["cmd-set-text", "set-cmd-text"]:
+            return cmdline
+>>>>>>> REPLACE
+FILE: qutebrowser/commands/runners.py
+<<<<<<< SEARCH
+            if result.cmdline[0] == 'repeat-command':
+                record_last_command = False
+
+            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text']:
+                record_macro = False
+=======
+            if result.cmdline[0] in ['repeat-command', 'cmd-repeat-last']:
+                record_last_command = False
+
+            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text', 'cmd-set-text']:
+                record_macro = False
+>>>>>>> REPLACE

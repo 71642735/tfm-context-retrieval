@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "sphinx/extension.py",
+      "start_line": 54,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c29-05f42889-bm25-E1",
+  "detail": "",
+  "diff_sha256": "db55b1e06b0111809219cf96f68dee17fc5ad93d8852f114d3255a88bfa68ec7",
+  "files": [
+    "sphinx/extension.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "2c2b8e6618410db365622b11689e99019a0cb22289b8bf6e8b48c25d7bc6833e",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

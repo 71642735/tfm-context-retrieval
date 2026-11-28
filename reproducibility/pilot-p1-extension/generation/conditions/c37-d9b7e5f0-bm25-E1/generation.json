@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c37-d9b7e5f0-bm25-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:57:10.678244Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c37-d9b7e5f0-bm25",
+  "prompt_sha256": "c0164521cd308cff9a61544c33cc374e2567565e12103bdff5c965e13aed4358",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 849,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 849,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "f2df18864486e58f1a332f6d23b954975f78f61a3a6385961c7b4ec655803a58",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:57:09.743032Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 2823,
+    "output": 243,
+    "thinking": 0,
+    "total": 3066
+  }
+}

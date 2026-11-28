@@ -1,0 +1,124 @@
+FILE: openlibrary/core/vendors.py
+<<<<<<< SEARCH
+def clean_amazon_metadata_for_load(metadata: dict) -> dict:
+=======
+def get_google_books_metadata(isbn_13: str) -> dict | None:
+    """Fetches book metadata from the Google Books API using ISBN-13."""
+    url = f"https://www.googleapis.com/books/v1/volumes?q=isbn:{isbn_13}"
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+    except (requests.exceptions.RequestException, ValueError):
+        return None
+
+    if data.get("totalItems", 0) != 1:
+        return None
+
+    items = data.get("items")
+    if not items or len(items) != 1:
+        return None
+
+    volume_info = items[0].get("volumeInfo")
+    if not volume_info:
+        return None
+
+    title = volume_info.get("title")
+    if not title:
+        return None
+
+    authors = volume_info.get("authors")
+    publisher = volume_info.get("publisher")
+    published_date = volume_info.get("publishedDate")
+    page_count = volume_info.get("pageCount")
+    description = volume_info.get("description")
+    subtitle = volume_info.get("subtitle")
+
+    industry_identifiers = volume_info.get("industryIdentifiers", [])
+    fetched_isbn_13 = None
+    fetched_isbn_10 = None
+    for ident in industry_identifiers:
+        if ident.get("type") == "ISBN_13":
+            fetched_isbn_13 = ident.get("identifier")
+        elif ident.get("type") == "ISBN_10":
+            fetched_isbn_10 = ident.get("identifier")
+
+    # If the requested isbn_13 doesn't match and isn't present, return no result
+    if isbn_13 and fetched_isbn_13 and isbn_13 != fetched_isbn_13:
+        return None
+
+    images = volume_info.get("imageLinks", {})
+    cover = images.get("thumbnail") or images.get("smallThumbnail")
+
+    metadata = {
+        "title": title,
+        "subtitle": subtitle,
+        "authors": authors,
+        "publishers": [publisher] if publisher else None,
+        "publish_date": published_date,
+        "number_of_pages": page_count,
+        "description": description,
+        "isbn_13": isbn_13 or fetched_isbn_13,
+        "isbn_10": fetched_isbn_10,
+        "cover": cover,
+        "source_records": [f"google_books:{isbn_13}"],
+    }
+    return {k: v for k, v in metadata.items() if v is not None}
+
+
+def clean_amazon_metadata_for_load(metadata: dict) -> dict:
+>>>>>>> REPLACE
+FILE: openlibrary/core/models.py
+<<<<<<< SEARCH
+        # Finally, try to fetch the book data from Amazon + import.
+        # If `high_priority=True`, then the affiliate-server, which `get_amazon_metadata()`
+        # uses, will block + wait until the Product API responds and the result, if any,
+        # is staged in `import_item`.
+        try:
+            id_ = asin or book_ids[0]
+            id_type = "asin" if asin else "isbn"
+            get_amazon_metadata(id_=id_, id_type=id_type, high_priority=high_priority)
+            return ImportItem.import_first_staged(identifiers=book_ids)
+        except requests.exceptions.ConnectionError:
+            logger.exception("Affiliate Server unreachable")
+        except requests.exceptions.HTTPError:
+            logger.exception(f"Affiliate Server: id {id_} not found")
+        return None
+=======
+        # Finally, try to fetch the book data from Amazon + import.
+        # If `high_priority=True`, then the affiliate-server, which `get_amazon_metadata()`
+        # uses, will block + wait until the Product API responds and the result, if any,
+        # is staged in `import_item`.
+        try:
+            id_ = asin or book_ids[0]
+            id_type = "asin" if asin else "isbn"
+            get_amazon_metadata(id_=id_, id_type=id_type, high_priority=high_priority)
+            if edition := ImportItem.import_first_staged(identifiers=book_ids):
+                return edition
+        except requests.exceptions.ConnectionError:
+            logger.exception("Affiliate Server unreachable")
+        except requests.exceptions.HTTPError:
+            logger.exception(f"Affiliate Server: id {id_} not found")
+
+        # Fallback to Google Books using ISBN-13 if available and Amazon lookup failed or wasn't an ISBN-13
+        isbn_13_candidate = None
+        for bid in book_ids:
+            if len(bid) == 13:
+                isbn_13_candidate = bid
+                break
+            elif len(bid) == 10:
+                isbn_13_candidate = isbn_10_to_isbn_13(bid)
+                if isbn_13_candidate:
+                    break
+
+        if isbn_13_candidate:
+            if gb_meta := get_google_books_metadata(isbn_13_candidate):
+                cleaned = clean_amazon_metadata_for_load(gb_meta)
+                if cleaned:
+                    item = ImportItem.stage_metadata(cleaned, source='google_books')
+                    if item:
+                        manage_imports.do_import(item, require_marc=False)
+                        return ImportItem.import_first_staged(identifiers=book_ids)
+
+        return None
+>>>>>>> REPLACE

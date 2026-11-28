@@ -1,0 +1,7 @@
+[
+  {
+    "instance_id": "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "patch": "diff --git a/qutebrowser/config/qtargs.py b/qutebrowser/config/qtargs.py\n--- a/qutebrowser/config/qtargs.py\n+++ b/qutebrowser/config/qtargs.py\n@@ -153,6 +153,10 @@\n     if versions.webengine == utils.VersionNumber(5, 15, 2):\n         # WORKAROUND for https://bugreports.qt.io/browse/QTBUG-89740\n         disabled_features.append('InstalledApp')\n+\n+    if versions.webengine == utils.VersionNumber(5, 15, 3) and config.val.qt.workarounds.locale:\n+        # WORKAROUND for QtWebEngine 5.15.3 locale network service crash\n+        enabled_features.append('ApplicationLocale')\n \n     return (enabled_features, disabled_features)\n \n",
+    "prefix": "tfm"
+  }
+]

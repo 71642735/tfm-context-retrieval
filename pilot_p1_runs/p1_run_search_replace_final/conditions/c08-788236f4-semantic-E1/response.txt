@@ -1,0 +1,6 @@
+FILE: yt_dlp/extractor/youtube.py
+<<<<<<< SEARCH
+                if e.cause.code not in (403, 429):
+=======
+                if e.cause.code not in (403, 429):
+>>>>>>> REPLACE

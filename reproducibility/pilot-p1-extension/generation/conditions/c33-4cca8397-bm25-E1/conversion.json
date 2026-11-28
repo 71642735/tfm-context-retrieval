@@ -1,0 +1,42 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "src/transformers/models/encoder_decoder/modeling_tf_encoder_decoder.py",
+      "start_line": 574,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "src/transformers/models/vision_encoder_decoder/modeling_tf_vision_encoder_decoder.py",
+      "start_line": 602,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c33-4cca8397-bm25-E1",
+  "detail": "",
+  "diff_sha256": "f2a6bedb8853803cfdb08c0edc51a1dd1ea3733b6287aa6c197b36c40079b0a0",
+  "files": [
+    "src/transformers/models/encoder_decoder/modeling_tf_encoder_decoder.py",
+    "src/transformers/models/vision_encoder_decoder/modeling_tf_vision_encoder_decoder.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "18525773a21c8321b6faba1cbf671d304fe70e1e652ecae4fd3836809d735e53",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

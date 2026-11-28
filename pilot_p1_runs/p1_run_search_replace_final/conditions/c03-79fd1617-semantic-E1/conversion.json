@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (src/_pytest/capture.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "src/_pytest/capture.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c03-79fd1617-semantic-E1",
+  "detail": "bloque 0 (src/_pytest/capture.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "82bd4d1e0a7fd6ddd99f0769f802966c125d68521ac03658df98bdb008db48c3",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

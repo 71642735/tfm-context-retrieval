@@ -1,0 +1,12 @@
+FILE: pylint/checkers/similar.py
+<<<<<<< SEARCH
+        if optname == "min-similarity-lines":
+            self.min_lines = self.config.min_similarity_lines
+        elif optname == "ignore-comments":
+=======
+        if optname == "min-similarity-lines":
+            self.min_lines = self.config.min_similarity_lines
+            if self.min_lines == 0:
+                self.linter.disable("duplicate-code")
+        elif optname == "ignore-comments":
+>>>>>>> REPLACE

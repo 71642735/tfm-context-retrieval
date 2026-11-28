@@ -1,0 +1,49 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "keras/backend/jax/distribution_lib.py",
+      "start_line": 203,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "keras/backend/jax/distribution_lib_test.py",
+      "start_line": 50,
+      "status": "patch_ready"
+    },
+    {
+      "index": 2,
+      "match_level": 1,
+      "path": "keras/backend/jax/distribution_lib_test.py",
+      "start_line": 63,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c05-66b5a685-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "08936b7ccabf789bb0c6a97ecfab2bc31dd3243476120e954769b09c2507d80d",
+  "files": [
+    "keras/backend/jax/distribution_lib.py",
+    "keras/backend/jax/distribution_lib_test.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "5d7904a9511146c335d2ebfa559c7ecb1962546c67d9c10fde239c73ba565442",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

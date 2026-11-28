@@ -1,0 +1,253 @@
+FILE: lib/ansible/modules/async_wrapper.py
+<<<<<<< SEARCH
+    try:
+        _make_temp_dir(jobdir)
+    except Exception as e:
+        print(json.dumps({
+            "failed": 1,
+            "msg": "could not create: %s - %s" % (jobdir, to_text(e)),
+            "exception": to_text(traceback.format_exc()),
+        }))
+        sys.exit(1)
+
+    # immediately exit this process, leaving an orphaned process
+    # running which immediately forks a supervisory timing process
+
+    try:
+        pid = os.fork()
+        if pid:
+            # Notify the overlord that the async process started
+
+            # we need to not return immediately such that the launched command has an attempt
+            # to initialize PRIOR to ansible trying to clean up the launch directory (and argsfile)
+            # this probably could be done with some IPC later.  Modules should always read
+            # the argsfile at the very first start of their execution anyway
+
+            # close off notifier handle in grandparent, probably unnecessary as
+            # this process doesn't hang around long enough
+            ipc_notifier.close()
+
+            # allow waiting up to 2.5 seconds in total should be long enough for worst
+            # loaded environment in practice.
+            retries = 25
+            while retries > 0:
+                if ipc_watcher.poll(0.1):
+                    break
+                else:
+                    retries = retries - 1
+                    continue
+
+            notice("Return async_wrapper task started.")
+            print(json.dumps({"started": 1, "finished": 0, "ansible_job_id": jid, "results_file": job_path,
+                              "_ansible_suppress_tmpdir_delete": not preserve_tmp}))
+            sys.stdout.flush()
+            sys.exit(0)
+        else:
+            # The actual wrapper process
+
+            # close off the receiving end of the pipe from child process
+            ipc_watcher.close()
+
+            # Daemonize, so we keep on running
+            daemonize_self()
+
+            # we are now daemonized, create a supervisory process
+            notice("Starting module and watcher")
+
+            sub_pid = os.fork()
+            if sub_pid:
+                # close off inherited pipe handles
+                ipc_watcher.close()
+                ipc_notifier.close()
+
+                # the parent stops the process after the time limit
+                remaining = int(time_limit)
+
+                # set the child process group id to kill all children
+                os.setpgid(sub_pid, sub_pid)
+
+                notice("Start watching %s (%s)" % (sub_pid, remaining))
+                time.sleep(step)
+                while os.waitpid(sub_pid, os.WNOHANG) == (0, 0):
+                    notice("%s still running (%s)" % (sub_pid, remaining))
+                    time.sleep(step)
+                    remaining = remaining - step
+                    if remaining <= 0:
+                        notice("Now killing %s" % (sub_pid))
+                        os.killpg(sub_pid, signal.SIGKILL)
+                        notice("Sent kill to group %s " % sub_pid)
+                        time.sleep(1)
+                        if not preserve_tmp:
+                            shutil.rmtree(os.path.dirname(wrapped_module), True)
+                        sys.exit(0)
+                notice("Done in kid B.")
+                if not preserve_tmp:
+                    shutil.rmtree(os.path.dirname(wrapped_module), True)
+                sys.exit(0)
+            else:
+                # the child process runs the actual module
+                notice("Start module (%s)" % os.getpid())
+                _run_module(cmd, jid, job_path)
+                notice("Module complete (%s)" % os.getpid())
+                sys.exit(0)
+
+    except SystemExit:
+        # On python2.4, SystemExit is a subclass of Exception.
+        # This block makes python2.4 behave the same as python2.5+
+        raise
+
+    except Exception:
+        e = sys.exc_info()[1]
+        notice("error: %s" % e)
+        print(json.dumps({
+            "failed": True,
+            "msg": "FATAL ERROR: %s" % e
+        }))
+        sys.exit(1)
+=======
+    try:
+        _make_temp_dir(jobdir)
+    except Exception as e:
+        print(json.dumps({
+            "failed": True,
+            "msg": "could not create: %s - %s" % (jobdir, to_text(e)),
+            "exception": to_text(traceback.format_exc()),
+        }))
+        sys.exit(1)
+
+    # immediately exit this process, leaving an orphaned process
+    # running which immediately forks a supervisory timing process
+
+    try:
+        try:
+            pid = os.fork()
+        except OSError as e:
+            print(json.dumps({
+                "failed": True,
+                "ansible_job_id": jid,
+                "results_file": job_path,
+                "msg": "FATAL ERROR: fork failed: %s" % to_text(e),
+                "exception": to_text(traceback.format_exc()),
+            }))
+            sys.exit(1)
+
+        if pid:
+            # Notify the overlord that the async process started
+
+            # we need to not return immediately such that the launched command has an attempt
+            # to initialize PRIOR to ansible trying to clean up the launch directory (and argsfile)
+            # this probably could be done with some IPC later.  Modules should always read
+            # the argsfile at the very first start of their execution anyway
+
+            # close off notifier handle in grandparent, probably unnecessary as
+            # this process doesn't hang around long enough
+            ipc_notifier.close()
+
+            # allow waiting up to 2.5 seconds in total should be long enough for worst
+            # loaded environment in practice.
+            retries = 25
+            while retries > 0:
+                if ipc_watcher.poll(0.1):
+                    break
+                else:
+                    retries = retries - 1
+                    continue
+
+            notice("Return async_wrapper task started.")
+            print(json.dumps({"started": 1, "finished": 0, "ansible_job_id": jid, "results_file": job_path,
+                              "_ansible_suppress_tmpdir_delete": not preserve_tmp}))
+            sys.stdout.flush()
+            sys.exit(0)
+        else:
+            # The actual wrapper process
+
+            # close off the receiving end of the pipe from child process
+            ipc_watcher.close()
+
+            # Daemonize, so we keep on running
+            daemonize_self()
+
+            # we are now daemonized, create a supervisory process
+            notice("Starting module and watcher")
+
+            try:
+                sub_pid = os.fork()
+            except OSError as e:
+                notice("error: fork failed: %s" % e)
+                job_result = dict(
+                    failed=True,
+                    ansible_job_id=jid,
+                    msg="FATAL ERROR: fork failed: %s" % to_text(e),
+                    exception=to_text(traceback.format_exc()),
+                )
+                try:
+                    with open(job_path, 'w') as f:
+                        f.write(json.dumps(job_result))
+                except Exception:
+                    pass
+                sys.exit(1)
+
+            if sub_pid:
+                # close off inherited pipe handles
+                ipc_watcher.close()
+                ipc_notifier.close()
+
+                # the parent stops the process after the time limit
+                remaining = int(time_limit)
+
+                # set the child process group id to kill all children
+                os.setpgid(sub_pid, sub_pid)
+
+                notice("Start watching %s (%s)" % (sub_pid, remaining))
+                time.sleep(step)
+                while os.waitpid(sub_pid, os.WNOHANG) == (0, 0):
+                    notice("%s still running (%s)" % (sub_pid, remaining))
+                    time.sleep(step)
+                    remaining = remaining - step
+                    if remaining <= 0:
+                        notice("Now killing %s" % (sub_pid))
+                        os.killpg(sub_pid, signal.SIGKILL)
+                        notice("Sent kill to group %s " % sub_pid)
+                        time.sleep(1)
+                        if not os.path.exists(job_path):
+                            job_result = dict(
+                                failed=True,
+                                ansible_job_id=jid,
+                                msg="Module timed out after %s seconds" % time_limit,
+                                pid=sub_pid,
+                            )
+                            try:
+                                with open(job_path, 'w') as f:
+                                    f.write(json.dumps(job_result))
+                            except Exception:
+                                pass
+                        if not preserve_tmp:
+                            shutil.rmtree(os.path.dirname(wrapped_module), True)
+                        sys.exit(0)
+                notice("Done in kid B.")
+                if not preserve_tmp:
+                    shutil.rmtree(os.path.dirname(wrapped_module), True)
+                sys.exit(0)
+            else:
+                # the child process runs the actual module
+                notice("Start module (%s)" % os.getpid())
+                _run_module(cmd, jid, job_path)
+                notice("Module complete (%s)" % os.getpid())
+                sys.exit(0)
+
+    except SystemExit:
+        # On python2.4, SystemExit is a subclass of Exception.
+        # This block makes python2.4 behave the same as python2.5+
+        raise
+
+    except Exception:
+        e = sys.exc_info()[1]
+        notice("error: %s" % e)
+        print(json.dumps({
+            "failed": True,
+            "ansible_job_id": jid,
+            "results_file": job_path,
+            "msg": "FATAL ERROR: %s" % e
+        }))
+        sys.exit(1)
+>>>>>>> REPLACE

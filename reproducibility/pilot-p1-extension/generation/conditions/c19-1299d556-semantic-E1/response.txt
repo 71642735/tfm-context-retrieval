@@ -1,0 +1,10 @@
+FILE: django/utils/dateformat.py
+<<<<<<< SEARCH
+    def Y(self):
+        "Year, 4 digits; e.g. '1999'"
+        return self.data.year
+=======
+    def Y(self):
+        "Year, 4 digits; e.g. '1999'"
+        return '%04d' % self.data.year
+>>>>>>> REPLACE

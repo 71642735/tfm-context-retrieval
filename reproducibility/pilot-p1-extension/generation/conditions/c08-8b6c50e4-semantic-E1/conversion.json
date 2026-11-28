@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (astropy/io/fits/connect.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "astropy/io/fits/connect.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c08-8b6c50e4-semantic-E1",
+  "detail": "bloque 0 (astropy/io/fits/connect.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "dd6fb82a991205e74cf0977afd027d21d8127eb8c9e0b6d7dd416e2bbc59031c",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

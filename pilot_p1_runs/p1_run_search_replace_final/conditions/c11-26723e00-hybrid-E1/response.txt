@@ -1,0 +1,147 @@
+FILE: lib/ansible/modules/network/icx/icx_linkagg.py
+<<<<<<< SEARCH
+=======
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
+# (c) 2019, Ansible by Red Hat
+#
+# This file is part of Ansible
+#
+# Ansible is free software: you can redistribute and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Ansible is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the License along with Ansible.
+# If not, see <http://www.gnu.org/licenses/COPYING.hvm>.
+
+from __future__ import absolute_import, division, print_function
+__metaclass__ = type
+
+
+ANSIBLE_METADATA = {'metadata_version': '1.1',
+                    'status': ['preview'],
+                    'supported_by': 'network'}
+
+
+DOCUMENTATION = """
+---
+module: icx_linkagg
+version_added: "2.9"
+author: "Ranganath Rao (@rrao-brocade)"
+short_description: Manage Link Aggregation Groups on Ruckus ICX 7000 series switches
+description:
+  - This module provides declarative management of Link Aggregation Groups (LAG)
+    on Ruckus ICX 7000 series switches.
+notes:
+  - Tested against ICX 10.1
+options:
+  group:
+    description:
+      - Channel-group (LAG) number.
+    type: int
+  mode:
+    description:
+      - Link aggregation mode.
+    type: str
+    choices:
+      - dynamic
+      - static
+  members:
+    description:
+      - List of ports that are part of this link aggregation group.
+    type: list
+  state:
+    description:
+      - State of the link aggregation group.
+    type: str
+    default: present
+    choices:
+      - present
+      - absent
+"""
+
+EXAMPLES = """
+- name: Create dynamic LAG with members
+  icx_linkagg:
+    group: 1
+    mode: dynamic
+    members:
+      - ethernet 1/1/1
+      - ethernet 1/1/2
+    state: present
+
+- name: Remove LAG
+  icx_linkagg:
+    group: 1
+    state: absent
+"""
+
+RETURN = """
+commands:
+  description: The list of configuration mode commands to be sent to the device
+  returned: always
+  type: list
+  sample:
+    - lag 1 dynamic
+    - ports ethernet 1/1/1 to 1/1/2
+"""
+
+from ansible.module_utils.basic import AnsibleModule
+from ansible.module_utils.network.icx.icx import load_config
+from ansible.module_utils.network.icx.icx import run_commands
+
+
+def map_obj_to_commands(updates):
+    commands = list()
+    group = updates.get('group')
+    mode = updates.get('mode')
+    members = updates.get('members')
+    state = updates.get('state')
+
+    if state == 'absent':
+        commands.append('no lag {0}'.format(group))
+    elif state == 'present':
+        cmd = 'lag {0}'.format(group)
+        if mode:
+            cmd += ' {0}'.format(mode)
+        commands.append(cmd)
+        if members:
+            for member in members:
+                commands.append('ports {0}'.format(member))
+    return commands
+
+
+def main():
+    argument_spec = dict(
+        group=dict(type='int'),
+        mode=dict(type='str', choices=['dynamic', 'static']),
+        members=dict(type='list'),
+        state=dict(type='str', default='present', choices=['present', 'absent'])
+    )
+
+    module = AnsibleModule(argument_spec=argument_spec,
+                           supports_check_mode=True)
+
+    result = dict(changed=False, commands=[])
+
+    commands = map_obj_to_commands(module.params)
+    result['commands'] = commands
+
+    if commands:
+        if not module.check_mode:
+            load_config(module, commands)
+        result['changed'] = True
+
+    module.exit_json(**result)
+
+
+if __name__ == '__main__':
+    main()
+>>>>>>> REPLACE

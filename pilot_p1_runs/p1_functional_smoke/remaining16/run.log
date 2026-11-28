@@ -1,0 +1,116 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 16
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Resolving "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest...
+Error: unable to copy from source docker://swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest: initializing source docker://swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest: fetching manifest latest in docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439: pinging container registry registry-1.docker.io: Get "https://registry-1.docker.io/v2/": dial tcp 100.55.234.118:443: i/o timeout
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c00-d4108325-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest', 'unexpected_error': None, 'seconds': 141.2}
+Resolving "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest...
+Error: unable to copy from source docker://swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest: initializing source docker://swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest: fetching manifest latest in docker.io/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439: pinging container registry registry-1.docker.io: Get "https://registry-1.docker.io/v2/": dial tcp 44.213.138.104:443: i/o timeout
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c00-d4108325-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13439:latest', 'unexpected_error': None, 'seconds': 127.4}
+Imagen SWE-bench disponible localmente.
+c01-637f2a94-hybrid-E1 {'outcome_reported': 'resolved', 'classified': 'resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 162.4}
+Imagen SWE-bench disponible localmente.
+c01-637f2a94-semantic-E1 {'outcome_reported': 'resolved', 'classified': 'resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 24.6}
+Resolving "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest...
+Getting image source signatures
+Copying blob sha256:53752545c9b26814a5dadb2ac5d26e71ee039f17d72ee04fbc55e8e14a42966e
+Copying blob sha256:fd3f01088aa854fa99907bd918d9bc8146064c2f452aae3e07d61a6244ca9968
+Copying blob sha256:0ddda5039dab8b2772d0f65857071df489438384259b8fabd0a7882656cf8ca0
+Copying blob sha256:079027039e9d5fa1677dd462c60fd9240097243a87ff8a124fffbd16f909c266
+Copying blob sha256:407de719c2d3bde9e1d31481e451ac465ef6cdcf90f48b446b000dd907979233
+Copying blob sha256:39a945af8df2ad9343f141c82355d3f2c4b576d432eda34c460d630607462b60
+Copying blob sha256:a94fac3ff6b9b8748032e4ce014efaa31f28ef3f93709f8657872dd54ce0c59a
+Copying blob sha256:0f5465882f3ea08ea364305244caadaed528ab18bb9dd2aeea5bd965870248a7
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:9620498ac52420c02cfc449920732b80ef626208a6054e5538e195bc3ffd2b02
+Error: unable to copy from source docker://swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest:  (dest: unlinkat /var/tmp/container_images_storage2567535551/2: input/output error): copying system image from manifest list: writing blob: adding layer with blob "sha256:a94fac3ff6b9b8748032e4ce014efaa31f28ef3f93709f8657872dd54ce0c59a"/""/"sha256:c6a2033670592ff4b51bb1872a276e2caf7239f2503a5120560c4ee9bd44ca5a": unpacking failed (error: signal: bus error; output: unexpected fault address 0x579a154271df
+fatal error: fault
+[signal SIGBUS: bus error code=0x2 addr=0x579a154271df pc=0x579a154271df]
+
+goroutine 1 gp=0x30f2595e61e0 m=0 mp=0x579a175f3980 [running, locked to thread]:
+runtime.throw({0x579a15fbe6c3?, 0x30f2598dd7c8?})
+	/usr/lib/golang/src/runtime/panic.go:1229 +0x4a fp=0x30f259f55a18 sp=0x30f259f559e8 pc=0x579a14c07e4a
+runtime.sigpanic()
+	/usr/lib/golang/src/runtime/signal_unix.go:928 +0x10a fp=0x30f259f55a78 sp=0x30f259f55a18 pc=0x579a14c0a12a
+panic during panic
+SIGBUS: bus error
+PC=0x579a14beef29 m=0 sigcode=2 addr=0x579a163c2890
+
+goroutine 0 gp=0x579a175f0d60 m=0 mp=0x579a175f3980 [idle]:
+runtime.funcfile({0x27?, 0x330?}, 0x24ee45?)
+	/usr/lib/golang/src/runtime/symtab.go:1175 +0x29 fp=0x7ffe963f3328 sp=0x7ffe963f3308 pc=0x579a14beef29
+runtime.funcline1({0x7ffe963f36c8?, 0x7ffe963f3400?}, 0x579a154271df, 0x0)
+	/usr/lib/golang/src/runtime/symtab.go:1202 +0x9c fp=0x7ffe963f3378 sp=0x7ffe963f3328 pc=0x579a14c0c0dc
+runtime.(*inlineUnwinder).fileLine(...)
+	/usr/lib/golang/src/runtime/symtabinl.go:139
+runtime.traceback2(0x7ffe963f36c8, 0x0, 0x0, 0x2f)
+	/usr/lib/golang/src/runtime/traceback.go:986 +0x393 fp=0x7ffe963f35d8 sp=0x7ffe963f3378 pc=0x579a14bf6313
+runtime.traceback1.func1(0x0)
+	/usr/lib/golang/src/runtime/traceback.go:904 +0x65 fp=0x7ffe963f36a0 sp=0x7ffe963f35d8 pc=0x579a14bf5e25
+runtime.traceback1(0x30f2595e61e0?, 0x579a160b3ed8?, 0x6?, 0x30f2595e61e0, 0x40?)
+	/usr/lib/golang/src/runtime/traceback.go:927 +0x211 fp=0x7ffe963f38b0 sp=0x7ffe963f36a0 pc=0x579a14bf5c91
+runtime.traceback(...)
+	/usr/lib/golang/src/runtime/traceback.go:804
+runtime.dopanic_m(0x30f2595e61e0, 0x579a14c07e4a, 0x30f259f559e8, 0x0)
+	/usr/lib/golang/src/runtime/panic.go:1585 +0x2b9 fp=0x7ffe963f3930 sp=0x7ffe963f38b0 pc=0x579a14bcd0f9
+runtime.fatalthrow.func1()
+	/usr/lib/golang/src/runtime/panic.go:1438 +0x6f fp=0x7ffe963f3978 sp=0x7ffe963f3930 pc=0x579a14bccaef
+runtime.systemstack(0x579a14c124a5)
+	/usr/lib/golang/src/runtime/asm_amd64.s:562 +0x47 fp=0x7ffe963f3988 sp=0x7ffe963f3978 pc=0x579a14c0e1c7
+
+goroutine 1 gp=0x30f2595e61e0 m=0 mp=0x579a175f3980 [running, locked to thread]:
+runtime.systemstack_switch()
+	/usr/lib/golang/src/runtime/asm_amd64.s:516 +0x8 fp=0x30f259f559a8 sp=0x30f259f55998 pc=0x579a14c0e168
+runtime.fatalthrow(0x59f559f0?)
+	/usr/lib/golang/src/runtime/panic.go:1431 +0x58 fp=0x30f259f559e8 sp=0x30f259f559a8 pc=0x579a14bcca58
+runtime.throw({0x579a15fbe6c3?, 0x30f2598dd7c8?})
+	/usr/lib/golang/src/runtime/panic.go:1229 +0x4a fp=0x30f259f55a18 sp=0x30f259f559e8 pc=0x579a14c07e4a
+runtime.sigpanic()
+	/usr/lib/golang/src/runtime/signal_unix.go:928 +0x10a fp=0x30f259f55a78 sp=0x30f259f55a18 pc=0x579a14c0a12a
+)
+exhausting input failed (error: write /home/user/.local/share/containers/storage/overlay-layers/tmp/temp-dir-635152349/0-addition: input/output error)
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c02-3d39b033-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest', 'unexpected_error': None, 'seconds': 94.5}
+Cannot connect to Podman. Please verify your connection to the Linux system using `podman system connection list`, or try `podman machine init` and `podman machine start` to manage a new Linux VM
+Error: unable to connect to Podman socket: failed to connect: ssh: handshake failed: EOF
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c04-a12817db-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest', 'unexpected_error': None, 'seconds': 3.8}
+Cannot connect to Podman. Please verify your connection to the Linux system using `podman system connection list`, or try `podman machine init` and `podman machine start` to manage a new Linux VM
+Error: unable to connect to Podman socket: failed to connect: ssh: handshake failed: EOF
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c04-a12817db-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24177:latest', 'unexpected_error': None, 'seconds': 3.1}
+Cannot connect to Podman. Please verify your connection to the Linux system using `podman system connection list`, or try `podman machine init` and `podman machine start` to manage a new Linux VM
+Error: unable to connect to Podman socket: failed to connect: ssh: handshake failed: EOF
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c05-97e817ec-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627:latest', 'unexpected_error': None, 'seconds': 3.2}
+Cannot connect to Podman. Please verify your connection to the Linux system using `podman system connection list`, or try `podman machine init` and `podman machine start` to manage a new Linux VM
+Error: unable to connect to Podman socket: failed to connect: ssh: handshake failed: EOF
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c06-b5e1818d-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest', 'unexpected_error': None, 'seconds': 3.0}
+Cannot connect to Podman. Please verify your connection to the Linux system using `podman system connection list`, or try `podman machine init` and `podman machine start` to manage a new Linux VM
+Error: unable to connect to Podman socket: failed to connect: ssh: handshake failed: EOF
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+c06-b5e1818d-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Verified: RuntimeError: No se pudo descargar la imagen SWE-bench mediante Podman: swebench/sweb.eval.x86_64.sympy_1776_sympy-19637:latest', 'unexpected_error': None, 'seconds': 3.1}
+c07-db53948c-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Poly: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 16.8}
+c09-e1c6ef43-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Poly: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 11.5}
+c09-e1c6ef43-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Poly: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 13.1}
+c10-8858e7df-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Pro: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 13.7}
+c11-26723e00-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Pro: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 10.5}
+c11-26723e00-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'Pro: runner con codigo de salida 1', 'unexpected_error': None, 'seconds': 12.7}
+FIN

@@ -1,0 +1,32 @@
+section,dimension,category,n,denominator,proportion,exclusive,evidence_level
+46 aplicadas no resueltas,muestra (original / ampliación),extension,34,46,0.7391304347826086,True,verificada
+46 aplicadas no resueltas,muestra (original / ampliación),original,12,46,0.2608695652173913,True,verificada
+46 aplicadas no resueltas,benchmark,Verified,17,46,0.3695652173913043,True,verificada
+46 aplicadas no resueltas,benchmark,Pro,15,46,0.32608695652173914,True,verificada
+46 aplicadas no resueltas,benchmark,Poly,14,46,0.30434782608695654,True,verificada
+46 aplicadas no resueltas,resultado observable de los tests (excluyente; no es una causa),ningun_f2p_pasa,38,46,0.8260869565217391,True,verificada
+46 aplicadas no resueltas,resultado observable de los tests (excluyente; no es una causa),sin_datos_de_tests,5,46,0.10869565217391304,True,verificada
+46 aplicadas no resueltas,resultado observable de los tests (excluyente; no es una causa),todos_f2p_pasan,3,46,0.06521739130434782,True,verificada
+46 aplicadas no resueltas,bandera (no excluyente),regresión P2P observada (independiente de los F2P),7,46,0.15217391304347827,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el parche toca algún fichero del parche de referencia,33,46,0.717391304347826,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el parche solo toca ficheros distintos de la referencia,13,46,0.2826086956521739,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el parche edita las mismas líneas que la referencia,15,46,0.32608695652173914,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el contexto contiene algún fichero del parche de referencia,34,46,0.7391304347826086,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el contexto cubre alguna línea del parche de referencia,23,46,0.5,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),el contexto cubre todas las líneas del parche de referencia,7,46,0.15217391304347827,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),firma de SyntaxError/ImportError en el log (no implica causa),6,32,0.1875,False,verificada
+46 aplicadas no resueltas,bandera (no excluyente),error de recolección de tests en el log,11,32,0.34375,False,verificada
+46 aplicadas no resueltas,interpretación del diagnóstico (nivel: plausible o indeterminada),indeterminada,24,46,0.5217391304347826,True,ver columna hint
+46 aplicadas no resueltas,interpretación del diagnóstico (nivel: plausible o indeterminada),plausible,22,46,0.4782608695652174,True,ver columna hint
+46 aplicadas no resueltas,interpretación (texto),edita las mismas líneas que la referencia y los tests no pasan (compatible con lógica incorrecta o incompleta; no demostrado),13,46,0.2826086956521739,True,plausible/indeterminada
+46 aplicadas no resueltas,interpretación (texto),edita una zona próxima o distinta de la referencia dentro de los mismos ficheros; no se puede decidir,12,46,0.2608695652173913,True,plausible/indeterminada
+46 aplicadas no resueltas,interpretación (texto),el contexto no contiene la zona que edita el parche de referencia (compatible con contexto insuficiente para esa zona; no demostrado),9,46,0.1956521739130435,True,plausible/indeterminada
+46 aplicadas no resueltas,interpretación (texto),el parche edita ficheros distintos de la referencia (puede ser una alternativa válida o incorrecta; no se puede decidir),5,46,0.10869565217391304,True,plausible/indeterminada
+46 aplicadas no resueltas,interpretación (texto),sin salida de tests utilizable,5,46,0.10869565217391304,True,plausible/indeterminada
+46 aplicadas no resueltas,interpretación (texto),sin parche de referencia o sin ediciones comparables,2,46,0.043478260869565216,True,plausible/indeterminada
+46 aplicadas no resueltas,benchmark x resultado observable,Poly: ningun_f2p_pasa,13,14,0.9285714285714286,True,verificada
+46 aplicadas no resueltas,benchmark x resultado observable,Poly: sin_datos_de_tests,1,14,0.07142857142857142,True,verificada
+46 aplicadas no resueltas,benchmark x resultado observable,Pro: ningun_f2p_pasa,11,15,0.7333333333333333,True,verificada
+46 aplicadas no resueltas,benchmark x resultado observable,Pro: sin_datos_de_tests,4,15,0.26666666666666666,True,verificada
+46 aplicadas no resueltas,benchmark x resultado observable,Verified: ningun_f2p_pasa,14,17,0.8235294117647058,True,verificada
+46 aplicadas no resueltas,benchmark x resultado observable,Verified: todos_f2p_pasan,3,17,0.17647058823529413,True,verificada

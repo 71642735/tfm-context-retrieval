@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "astropy/coordinates/builtin_frames/__init__.py",
+      "start_line": 37,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c03-c0ecedb8-bm25-E1",
+  "detail": "",
+  "diff_sha256": "ff0f35d91cefe02f27d1575e09c9aed47579a01fc050a13d03392a5b66d4b9ac",
+  "files": [
+    "astropy/coordinates/builtin_frames/__init__.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "c4e6974f8ed6a2b9202c8540746c181b4996c744d512f5e33fd935ea8810e674",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

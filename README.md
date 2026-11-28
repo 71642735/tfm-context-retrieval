@@ -30,3 +30,27 @@ Python repositories are divided into code chunks using an AST-based approach, pr
 Each chunk retains metadata such as its file path, symbol, source code, and line boundaries.
 
 ### Hybrid
+
+## Statistical Analysis
+
+An exploratory paired analysis of the per-task F1 scores (BM25 vs UniXcoder vs RRF, 18 comparisons with Holm correction, paired bootstrap 95 % CIs) is computed from the frozen results, without re-running any retrieval:
+
+```powershell
+python -m src.evaluation.statistical_analysis
+```
+
+Outputs: `results/tables/retrieval-paired-tests.csv` and `retrieval-paired-tests-meta.json`. Methodology, results and limitations are documented in `docs/experiment-log.md`.
+
+The same conventions (50 tasks, paired bootstrap with seed 42 and 10,000 resamples, Holm, alpha 0.05) are applied to the downstream evaluation, with **exact McNemar** instead of Wilcoxon because the outcomes are binary (local applicability, official application and resolution over the 150 generated conditions; original experiment vs. SEARCH/REPLACE; descriptive retrieval-vs-outcome relation). It only reads existing results and writes new `results/tables/downstream-*` files; it does not modify the retrieval analysis:
+
+```powershell
+python -m src.evaluation.downstream_paired_analysis
+```
+
+Methodology, results and limitations: `docs/experiment-log.md` (section "Análisis pareado de la evaluación downstream").
+
+A read-only descriptive diagnosis of the SEARCH/REPLACE failures (non-applicable and applied-but-unresolved patches, special cases; verified facts vs. plausible hypotheses) is in `docs/downstream-patch-diagnostics.md` (section 17) and `results/tables/p1-diagnosis-*`:
+
+```powershell
+python -m src.evaluation.search_replace_diagnosis
+```

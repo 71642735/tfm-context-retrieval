@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 0 (sympy/crypto/crypto.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 0,
+      "path": "sympy/crypto/crypto.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c24-2a411f51-hybrid-E1",
+  "detail": "bloque 0 (sympy/crypto/crypto.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "d6b619ae7c53644b6e6d1258c0e210fd869e30248d4bd99e7a3094941c7ed14d",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

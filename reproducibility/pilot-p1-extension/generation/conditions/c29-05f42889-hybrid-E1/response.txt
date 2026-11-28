@@ -1,0 +1,32 @@
+FILE: sphinx/extension.py
+<<<<<<< SEARCH
+from sphinx.locale import __
+from sphinx.util import logging
+from sphinx.util.exceptions import VersionRequirementError
+=======
+from packaging.version import Version
+from sphinx.locale import __
+from sphinx.util import logging
+from sphinx.util.exceptions import VersionRequirementError
+>>>>>>> REPLACE
+FILE: sphinx/extension.py
+<<<<<<< SEARCH
+        if extension.version == 'unknown version' or reqversion > extension.version:
+            raise VersionRequirementError(__('This project needs the extension %s at least in '
+                                             'version %s and therefore cannot be built with '
+                                             'the loaded version (%s).') %
+                                          (extname, reqversion, extension.version))
+=======
+        try:
+            if extension.version == 'unknown version' or Version(reqversion) > Version(extension.version):
+                raise VersionRequirementError(__('This project needs the extension %s at least in '
+                                                 'version %s and therefore cannot be built with '
+                                                 'the loaded version (%s).') %
+                                              (extname, reqversion, extension.version))
+        except Exception:
+            if extension.version == 'unknown version' or reqversion > extension.version:
+                raise VersionRequirementError(__('This project needs the extension %s at least in '
+                                                 'version %s and therefore cannot be built with '
+                                                 'the loaded version (%s).') %
+                                              (extname, reqversion, extension.version))
+>>>>>>> REPLACE

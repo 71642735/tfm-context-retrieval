@@ -1,0 +1,125 @@
+diff --git a/lib/ansible/modules/network/icx/icx_linkagg.py b/lib/ansible/modules/network/icx/icx_linkagg.py
+new file mode 100644
+--- /dev/null
++++ b/lib/ansible/modules/network/icx/icx_linkagg.py
+@@ -0,0 +1,120 @@
++#!/usr/bin/python
++# -*- coding: utf-8 -*-
++
++ANSIBLE_METADATA = {'metadata_version': '1.1',
++                    'status': ['preview'],
++                    'supported_by': 'community'}
++
++DOCUMENTATION = '''
++---
++module: icx_linkagg
++version_added: "2.9"
++author: Ruckus Wireless (@CommScope)
++short_label: Manage link aggregation groups on Ruckus ICX 7000 series switches
++description:
++  - This module provides declarative management of link aggregation groups (LAG)
++    on Ruckus ICX 7000 series network devices.
++notes:
++  - Tested against ICX 10.1.
++options:
++  lag_id:
++    description:
++      - The link aggregation group identifier (number). If not specified during
++        creation, an available LAG ID will be auto-generated.
++    type: int
++  state:
++    description:
++      - State of the link aggregation group.
++    default: present
++    choices: ['present', 'absent']
++    type: str
++  mode:
++    description:
++      - Mode of the link aggregation group (dynamic or static).
++    choices: ['dynamic', 'static']
++    type: str
++  members:
++    description:
++      - List of port members (e.g. ethernet 1/1/1) belonging to the link aggregation group.
++    type: list
++    elements: str
++'''
++
++EXAMPLES = '''
++- name: Create dynamic LAG with auto-generated ID and members
++  icx_linkagg:
++    mode: dynamic
++    members:
++      - ethernet 1/1/1
++      - ethernet 1/1/2
++    state: present
++
++- name: Create or modify static LAG with specific ID
++  icx_linkagg:
++    lag_id: 10
++    mode: static
++    members:
++      - ethernet 1/1/3
++      - ethernet 1/1/4
++    state: present
++
++- name: Delete a LAG
++  icx_linkagg:
++    lag_id: 10
++    state: absent
++'''
++
++RETURN = '''
++commands:
++  description: The list of configuration commands sent to the device
++  returned: always
++  type: list
++  sample:
++    - lag "test_lag" dynamic ethernet 1/1/1 to 1/1/2
++'''
++
++from ansible.module_utils.basic import AnsibleModule
++from ansible.module_utils.network.icx.icx import run_commands, load_config
++
++
++def main():
++    spec = dict(
++        lag_id=dict(type='int'),
++        state=dict(default='present', choices=['present', 'absent']),
++        mode=dict(choices=['dynamic', 'static']),
++        members=dict(type='list', elements='str')
++    )
++
++    module = AnsibleModule(argument_spec=spec,
++                           supports_check_mode=True)
++
++    result = dict(changed=False, commands=[])
++
++    lag_id = module.params['lag_id']
++    state = module.params['state']
++    mode = module.params['mode']
++    members = module.params['members']
++
++    commands = []
++
++    if state == 'present':
++        if mode:
++            cmd = 'lag "{0}" {1}'.format(lag_id if lag_id else 'auto', mode)
++            if members:
++                for member in members:
++                    cmd += ' {0}'.format(member)
++            commands.append(cmd)
++    elif state == 'absent' and lag_id:
++        commands.append('no lag {0}'.format(lag_id))
++
++    if commands:
++        if not module.check_mode:
++            load_config(module, commands)
++        result['changed'] = True
++        result['commands'] = commands
++
++    module.exit_json(**result)
++
++
++if __name__ == '__main__':
++    main()

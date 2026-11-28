@@ -1,0 +1,29 @@
+Running selected tests: tests/unit/misc/test_utilcmds.py tests/end2end/fixtures/quteprocess.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.12, pytest-7.4.0, pluggy-1.2.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+benchmark: 4.0.0 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+hypothesis profile 'default' -> deadline=timedelta(milliseconds=600), suppress_health_check=[HealthCheck.function_scoped_fixture], database=DirectoryBasedExampleDatabase('/app/.hypothesis/examples')
+PyQt6 6.5.2 -- Qt runtime 6.5.2 -- Qt compiled 6.5.2
+backend: QtWebEngine 6.5.2, based on Chromium 108.0.5359.220 (from api)
+rootdir: /app
+configfile: pytest.ini
+plugins: benchmark-4.0.0, mock-3.11.1, hypothesis-6.82.4, qt-4.2.0, bdd-6.1.1, anyio-4.10.0, asyncio-0.21.1, xvfb-3.0.0, rerunfailures-12.0, instafail-0.5.0
+asyncio: mode=Mode.STRICT
+collecting ... collected 3 items
+
+tests/unit/misc/test_utilcmds.py::test_cmd_repeat_last_initial RERUN     [ 33%]
+tests/unit/misc/test_utilcmds.py::test_cmd_repeat_last_initial RERUN     [ 33%]
+tests/unit/misc/test_utilcmds.py::test_cmd_repeat_last_initial RERUN     [ 33%]
+tests/unit/misc/test_utilcmds.py::test_cmd_repeat_last_initial FAILED    [ 33%]
+tests/unit/misc/test_utilcmds.py::test_window_only PASSED                [ 66%]
+tests/unit/misc/test_utilcmds.py::test_version PASSED                    [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_cmd_repeat_last_initial _________________________
+tests/unit/misc/test_utilcmds.py:25: in test_cmd_repeat_last_initial
+    utilcmds.cmd_repeat_last(win_id=0)
+E   AttributeError: module 'qutebrowser.misc.utilcmds' has no attribute 'cmd_repeat_last'
+=========================== short test summary info ============================
+FAILED tests/unit/misc/test_utilcmds.py::test_cmd_repeat_last_initial - Attri...
+===================== 1 failed, 2 passed, 3 rerun in 0.32s =====================

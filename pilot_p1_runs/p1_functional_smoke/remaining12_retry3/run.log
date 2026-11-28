@@ -1,0 +1,51 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 12
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Resolving "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest...
+Getting image source signatures
+Copying blob sha256:53752545c9b26814a5dadb2ac5d26e71ee039f17d72ee04fbc55e8e14a42966e
+Copying blob sha256:fd3f01088aa854fa99907bd918d9bc8146064c2f452aae3e07d61a6244ca9968
+Copying blob sha256:39a945af8df2ad9343f141c82355d3f2c4b576d432eda34c460d630607462b60
+Copying blob sha256:0ddda5039dab8b2772d0f65857071df489438384259b8fabd0a7882656cf8ca0
+Copying blob sha256:079027039e9d5fa1677dd462c60fd9240097243a87ff8a124fffbd16f909c266
+Copying blob sha256:407de719c2d3bde9e1d31481e451ac465ef6cdcf90f48b446b000dd907979233
+Copying blob sha256:a94fac3ff6b9b8748032e4ce014efaa31f28ef3f93709f8657872dd54ce0c59a
+Copying blob sha256:9620498ac52420c02cfc449920732b80ef626208a6054e5538e195bc3ffd2b02
+Copying blob sha256:0f5465882f3ea08ea364305244caadaed528ab18bb9dd2aeea5bd965870248a7
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:0fb3743afe3f5255786e43755a10901212cdcd0a14089229dd093d4ca4f6021d
+Writing manifest to image destination
+0fb3743afe3f5255786e43755a10901212cdcd0a14089229dd093d4ca4f6021d
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+Imagen SWE-bench descargada correctamente.
+c02-3d39b033-semantic-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 135.1}
+Imagen SWE-bench disponible localmente.
+c04-a12817db-bm25-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 102.2}
+Imagen SWE-bench disponible localmente.
+c04-a12817db-hybrid-E1 {'outcome_reported': 'not_resolved', 'classified': 'not_resolved', 'apply_status': 'applied', 'infrastructure_error': None, 'unexpected_error': None, 'seconds': 93.1}
+Resolving "swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627" using unqualified-search registries (/usr/share/containers/registries.conf.d/999-podman-machine.conf)
+Trying to pull docker.io/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-24627:latest...
+Getting image source signatures
+Copying blob sha256:53752545c9b26814a5dadb2ac5d26e71ee039f17d72ee04fbc55e8e14a42966e
+Copying blob sha256:fd3f01088aa854fa99907bd918d9bc8146064c2f452aae3e07d61a6244ca9968
+Copying blob sha256:39a945af8df2ad9343f141c82355d3f2c4b576d432eda34c460d630607462b60
+Copying blob sha256:407de719c2d3bde9e1d31481e451ac465ef6cdcf90f48b446b000dd907979233
+Copying blob sha256:0ddda5039dab8b2772d0f65857071df489438384259b8fabd0a7882656cf8ca0
+Copying blob sha256:079027039e9d5fa1677dd462c60fd9240097243a87ff8a124fffbd16f909c266
+Copying blob sha256:0d991d4152fdb6686ccda902060f3d7d53abcfb176e251e279a0fc96d027618f
+Copying blob sha256:3db4a13ad5ec732e7a6f9efef5b72ca97fd9c857806dae1390ef569b60f284ba
+Copying blob sha256:0f473daa8ac909e4cf92abb892d57b70888243c0854d530e9ef664d54c981bc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying config sha256:576160b02ee53603932571b414a794ec36922b530b7350346e0b888b839029ad
+Writing manifest to image destination
+576160b02ee53603932571b414a794ec36922b530b7350346e0b888b839029ad
+Imagen SWE-bench no disponible.
+Descargando imagen mediante Podman...
+Imagen SWE-bench descargada correctamente.
+c05-97e817ec-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': 'SWE-bench no devolvio informe ni salida de tests completa', 'unexpected_error': None, 'seconds': 150.9}
+PODMAN CAIDO antes de c06-b5e1818d-bm25-E1 -> DETENIDO

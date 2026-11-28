@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To resolve the issue where `/etc/yt-dlp.conf` (and configura'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c06-fae5cc47-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To resolve the issue where `/etc/yt-dlp.conf` (and configura'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "7fecb755a8308eb24cda39ea6f07077cd8d5f4cedd280f31f3404333767144e2",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

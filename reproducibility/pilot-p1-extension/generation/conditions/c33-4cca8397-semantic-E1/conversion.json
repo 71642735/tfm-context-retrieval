@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "src/transformers/models/encoder_decoder/modeling_encoder_decoder.py",
+      "start_line": 619,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c33-4cca8397-semantic-E1",
+  "detail": "",
+  "diff_sha256": "8228f74b7b93ddc86f2a4216e38cbdd6b2e28e571718cc628ae85433e7df36b5",
+  "files": [
+    "src/transformers/models/encoder_decoder/modeling_encoder_decoder.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "e9f9f66d356d54220208bc7f46dbcd3d172b0fe74ab47f14b462fc7a99936c13",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

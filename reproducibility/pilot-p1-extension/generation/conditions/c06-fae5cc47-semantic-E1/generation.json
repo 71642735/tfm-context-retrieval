@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c06-fae5cc47-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:51:15.142402Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c06-fae5cc47-semantic",
+  "prompt_sha256": "7ebe24bfae9b0052dfd6cd8e9759c5598cd46cde34745320923c23c0bebe2d81",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 1072,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 1072,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "7fecb755a8308eb24cda39ea6f07077cd8d5f4cedd280f31f3404333767144e2",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:13.781568Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "yt-dlp__yt-dlp-5933",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 12902,
+    "output": 296,
+    "thinking": 0,
+    "total": 13198
+  }
+}

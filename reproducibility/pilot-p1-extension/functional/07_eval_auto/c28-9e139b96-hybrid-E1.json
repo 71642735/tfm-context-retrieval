@@ -1,0 +1,43 @@
+{
+  "cond_id": "c28-9e139b96-hybrid-E1",
+  "task_id": "sphinx-doc__sphinx-9461",
+  "method": "hybrid",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c28-9e139b96-hybrid-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swebench_harness_report",
+    "evaluator": "swebench:Verified",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "report.patch_successfully_applied",
+    "patch_sha256": "e33f2940b27ae21cfb4e70d57c49ff6928c7b0d6c13d49278f5ce57c530986d2"
+  },
+  "evidence": {
+    "source": "Verified",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c28-9e139b96-hybrid-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "e33f2940b27ae21cfb4e70d57c49ff6928c7b0d6c13d49278f5ce57c530986d2",
+      "base_commit": "939c7bb7ff7c53a4d27df067cea637540f0e1dad",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "conclusive": true,
+  "seconds": 77.0,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.7
+}

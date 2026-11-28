@@ -1,0 +1,36 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c11-26723e00-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-13T11:47:23.682320Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c11-26723e00-semantic",
+  "prompt_sha256": "d7e56055f6b86470035ce9507b5b22cb3d57d7ca730c762bbcb4c8c0bc9fb50b",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 4524,
+  "response_sha256": "f731f8a6c8ccb3732b579efccb14c4f236b9bd92616b2d5983bc5d3a3806e7f8",
+  "run_id": "p1-real-20261113T114428Z-3dc279d3",
+  "schema_version": 1,
+  "started": "2026-11-13T11:47:20.205076Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 1912,
+    "output": 1289,
+    "thinking": 0,
+    "total": 3201
+  }
+}

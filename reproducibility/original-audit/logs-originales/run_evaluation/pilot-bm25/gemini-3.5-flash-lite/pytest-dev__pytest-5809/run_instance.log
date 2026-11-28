@@ -1,0 +1,147 @@
+2026-10-13 16:44:29,551 - INFO - Creating container for pytest-dev__pytest-5809...
+2026-10-13 16:44:29,632 - INFO - Container for pytest-dev__pytest-5809 created: 750a87f514773a4c4ded43997bdd732f61cf4544798239d80a264240e341b7f9
+2026-10-13 16:44:30,211 - INFO - Container for pytest-dev__pytest-5809 started: 750a87f514773a4c4ded43997bdd732f61cf4544798239d80a264240e341b7f9
+2026-10-13 16:44:30,216 - INFO - Intermediate patch for pytest-dev__pytest-5809 written to logs\run_evaluation\pilot-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\patch.diff, now applying to container...
+2026-10-13 16:44:30,799 - INFO - >>>>> Applied Patch:
+Checking patch src/_pytest/pastebin.py...
+Hunk #1 succeeded at 79 (offset 9 lines).
+Checking patch testing/test_pastebin.py...
+Hunk #1 succeeded at 126 (offset -2 lines).
+Applied patch src/_pytest/pastebin.py cleanly.
+Applied patch testing/test_pastebin.py cleanly.
+
+2026-10-13 16:44:31,318 - INFO - Git diff before:
+diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py
+index 41576a615..79b0d9d40 100644
+--- a/src/_pytest/pastebin.py
++++ b/src/_pytest/pastebin.py
+@@ -79,7 +79,7 @@ def create_new_paste(contents):
+ 
+     params = {
+         "code": contents,
+-        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
++        "lexer": "text",
+         "expiry": "1week",
+     }
+     url = "https://bpaste.net"
+diff --git a/testing/test_pastebin.py b/testing/test_pastebin.py
+index bac8f9802..aac0b651e 100644
+--- a/testing/test_pastebin.py
++++ b/testing/test_pastebin.py
+@@ -126,8 +126,7 @@ class TestPaste(object):
+         assert len(mocked_urlopen) == 1
+         url, data = mocked_urlopen[0]
+         assert type(data) is bytes
+-        lexer = "python3" if sys.version_info[0] >= 3 else "python"
+         assert url == "https://bpaste.net"
+-        assert "lexer=%s" % lexer in data.decode()
++        assert "lexer=text" in data.decode()
+         assert "code=full-paste-contents" in data.decode()
+         assert "expiry=1week" in data.decode()
+2026-10-13 16:44:31,322 - INFO - Eval script for pytest-dev__pytest-5809 written to logs\run_evaluation\pilot-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\eval.sh; copying to container...
+2026-10-13 16:44:42,485 - INFO - Test runtime: 10.83 seconds
+2026-10-13 16:44:42,487 - INFO - Test output for pytest-dev__pytest-5809 written to logs\run_evaluation\pilot-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\test_output.txt
+2026-10-13 16:44:42,808 - ERROR - Error in evaluating model for pytest-dev__pytest-5809: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\swebench\harness\run_evaluation.py", line 385, in run_instance
+    container.exec_run(
+    ~~~~~~~~~~~~~~~~~~^
+        "git -c core.fileMode=false diff", workdir=CONTAINER_WORKDIR
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\models\containers.py", line 209, in exec_run
+    resp = self.client.api.exec_create(
+        self.id, cmd, stdout=stdout, stderr=stderr, stdin=stdin, tty=tty,
+        privileged=privileged, user=user, environment=environment,
+        workdir=workdir,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\exec_api.py", line 77, in exec_create
+    res = self._post_json(url, data=data)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 303, in _post_json
+    return self._post(url, data=json.dumps(data2), **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 44, in inner
+    return f(self, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 242, in _post
+    return self.post(url, **self._set_request_timeout(kwargs))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+Check (logs\run_evaluation\pilot-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\run_instance.log) for more information.
+2026-10-13 16:44:42,809 - INFO - Stopping container sweb.eval.pytest-dev__pytest-5809.pilot-bm25 through Docker SDK / Podman...
+2026-10-13 16:44:58,181 - INFO - Removing container sweb.eval.pytest-dev__pytest-5809.pilot-bm25 through Docker SDK / Podman...

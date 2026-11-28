@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c04-a12817db-semantic-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'I searched the retrieved context for `hist` or `histtype`, b'",
+    "parseable": false
+  },
+  "response_sha256": "00ab1c90dd37eddcfda7a7a3f5da90511e16be20f9941e476f3091726ac18caf",
+  "synthetic": false,
+  "wraps_response": false
+}

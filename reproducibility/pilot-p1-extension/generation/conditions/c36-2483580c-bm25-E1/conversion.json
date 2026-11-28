@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "las ediciones no cambian ningun fichero",
+      "status": "empty_diff"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "qutebrowser/config/qtargs.py",
+      "start_line": 153,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c36-2483580c-bm25-E1",
+  "detail": "las ediciones no cambian ningun fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "733466f20d1034d08ff47c3de62a451c20d089baca6c9a1aa9e35f545f8acf1f",
+  "stage": "conversion",
+  "status": "empty_diff",
+  "synthetic": false
+}

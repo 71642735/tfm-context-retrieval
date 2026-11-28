@@ -1,0 +1,14 @@
+FILE: requests/models.py
+<<<<<<< SEARCH
+        # Support for unicode domain names and paths.
+        try:
+            scheme, auth, host, port, path, query, fragment = parse_url(url)
+        except LocationParseError as e:
+            raise InvalidURL(*e.args)
+=======
+        # Support for unicode domain names and paths.
+        try:
+            scheme, auth, host, port, path, query, fragment = parse_url(url)
+        except (LocationParseError, UnicodeError) as e:
+            raise InvalidURL(*e.args)
+>>>>>>> REPLACE

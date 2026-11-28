@@ -1,0 +1,63 @@
+2026-11-28 02:24:20,379 - INFO - Creating container for pytest-dev__pytest-5809...
+2026-11-28 02:24:20,409 - INFO - Container for pytest-dev__pytest-5809 created: 1a7717675a797ac564b5da09581c1084b6507f5ece853b82637901d0e5eda3e2
+2026-11-28 02:24:20,525 - INFO - Container for pytest-dev__pytest-5809 started: 1a7717675a797ac564b5da09581c1084b6507f5ece853b82637901d0e5eda3e2
+2026-11-28 02:24:20,526 - INFO - Intermediate patch for pytest-dev__pytest-5809 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\original_recheck_pytest5809\run_evaluation\recheck-pytest5809-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\patch.diff, now applying to container...
+2026-11-28 02:24:21,002 - INFO - >>>>> Applied Patch:
+Checking patch src/_pytest/pastebin.py...
+Hunk #1 succeeded at 79 (offset 9 lines).
+Checking patch testing/test_pastebin.py...
+Hunk #1 succeeded at 126 (offset -1 lines).
+Applied patch src/_pytest/pastebin.py cleanly.
+Applied patch testing/test_pastebin.py cleanly.
+
+2026-11-28 02:24:21,362 - INFO - Git diff before:
+diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py
+index 41576a615..79b0d9d40 100644
+--- a/src/_pytest/pastebin.py
++++ b/src/_pytest/pastebin.py
+@@ -79,7 +79,7 @@ def create_new_paste(contents):
+ 
+     params = {
+         "code": contents,
+-        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
++        "lexer": "text",
+         "expiry": "1week",
+     }
+     url = "https://bpaste.net"
+diff --git a/testing/test_pastebin.py b/testing/test_pastebin.py
+index bac8f9802..aac0b651e 100644
+--- a/testing/test_pastebin.py
++++ b/testing/test_pastebin.py
+@@ -126,8 +126,7 @@ class TestPaste(object):
+         assert len(mocked_urlopen) == 1
+         url, data = mocked_urlopen[0]
+         assert type(data) is bytes
+-        lexer = "python3" if sys.version_info[0] >= 3 else "python"
+         assert url == "https://bpaste.net"
+-        assert "lexer=%s" % lexer in data.decode()
++        assert "lexer=text" in data.decode()
+         assert "code=full-paste-contents" in data.decode()
+         assert "expiry=1week" in data.decode()
+2026-11-28 02:24:21,363 - INFO - Eval script for pytest-dev__pytest-5809 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\original_recheck_pytest5809\run_evaluation\recheck-pytest5809-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\eval.sh; copying to container...
+2026-11-28 02:24:26,415 - INFO - Test runtime: 4.79 seconds
+2026-11-28 02:24:26,417 - INFO - Test output for pytest-dev__pytest-5809 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\original_recheck_pytest5809\run_evaluation\recheck-pytest5809-bm25\gemini-3.5-flash-lite\pytest-dev__pytest-5809\test_output.txt
+2026-11-28 02:24:26,711 - INFO - Git diff after:
+diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py
+index 41576a615..79b0d9d40 100644
+--- a/src/_pytest/pastebin.py
++++ b/src/_pytest/pastebin.py
+@@ -79,7 +79,7 @@ def create_new_paste(contents):
+ 
+     params = {
+         "code": contents,
+-        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
++        "lexer": "text",
+         "expiry": "1week",
+     }
+     url = "https://bpaste.net"
+2026-11-28 02:24:26,711 - INFO - Git diff changed after running eval script
+2026-11-28 02:24:26,711 - INFO - Grading answer for pytest-dev__pytest-5809...
+2026-11-28 02:24:26,724 - INFO - report: {'pytest-dev__pytest-5809': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'infra_failure': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['testing/test_pastebin.py::TestPaste::test_create_new_paste'], 'failure': []}, 'PASS_TO_PASS': {'success': ['testing/test_pastebin.py::TestPasteCapture::test_failed', 'testing/test_pastebin.py::TestPasteCapture::test_all', 'testing/test_pastebin.py::TestPasteCapture::test_non_ascii_paste_text'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pytest-dev__pytest-5809: resolved: True
+2026-11-28 02:24:26,725 - INFO - Stopping container sweb.eval.pytest-dev__pytest-5809.recheck-pytest5809-bm25 through Docker SDK / Podman...
+2026-11-28 02:24:41,912 - INFO - Removing container sweb.eval.pytest-dev__pytest-5809.recheck-pytest5809-bm25 through Docker SDK / Podman...

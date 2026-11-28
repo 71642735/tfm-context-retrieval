@@ -1,0 +1,51 @@
+{
+  "cond_id": "c32-e046dd2c-semantic-E1",
+  "task_id": "keras-team__keras-19863",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c32-e046dd2c-semantic-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "79491bfd0587b4ea797b4907ea253bef29883ae36c56e46cf229d59e66feac52",
+    "patch_applied": true,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c32-e046dd2c-semantic-E1-x01\\results\\keras-team__keras-19863_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c32-e046dd2c-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "79491bfd0587b4ea797b4907ea253bef29883ae36c56e46cf229d59e66feac52",
+      "base_commit": "f6cf6a0e77dd504cfc35dd499dd8694b0b80b4ae",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": true,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c32-e046dd2c-semantic-E1-x01\\results\\keras-team__keras-19863_result.json"
+    }
+  },
+  "conclusive": true,
+  "seconds": 36.0,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.56
+}

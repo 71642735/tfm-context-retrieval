@@ -1,0 +1,43 @@
+{
+  "cond_id": "c27-5d6bde8f-bm25-E1",
+  "task_id": "scikit-learn__scikit-learn-14087",
+  "method": "bm25",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c27-5d6bde8f-bm25-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "not_resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swebench_harness_report",
+    "evaluator": "swebench:Verified",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "report.patch_successfully_applied",
+    "patch_sha256": "01d0e21ad00f30190e512b0940c163569ddd83f719fa21291a86c86db7e1afcb"
+  },
+  "evidence": {
+    "source": "Verified",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c27-5d6bde8f-bm25-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "01d0e21ad00f30190e512b0940c163569ddd83f719fa21291a86c86db7e1afcb",
+      "base_commit": "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    }
+  },
+  "conclusive": true,
+  "seconds": 59.8,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.62
+}

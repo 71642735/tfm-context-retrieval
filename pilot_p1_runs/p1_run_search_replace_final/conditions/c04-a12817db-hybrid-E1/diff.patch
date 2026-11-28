@@ -1,0 +1,17 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6886,9 +6886,11 @@
+             for patch_list in patches:
+                 for patch in patch_list:
+                     if orientation == 'vertical':
+-                        patch.sticky_edges.y.append(0)
++                        if not density:
++                            patch.sticky_edges.y.append(0)
+                     elif orientation == 'horizontal':
+-                        patch.sticky_edges.x.append(0)
++                        if not density:
++                            patch.sticky_edges.x.append(0)
+ 
+             # we return patches, so put it back in the expected order
+             patches.reverse()

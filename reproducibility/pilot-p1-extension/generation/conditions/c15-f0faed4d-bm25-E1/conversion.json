@@ -1,0 +1,42 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "openlibrary/core/vendors.py",
+      "start_line": 402,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 1,
+      "path": "openlibrary/core/models.py",
+      "start_line": 439,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c15-f0faed4d-bm25-E1",
+  "detail": "",
+  "diff_sha256": "c5a5572416c72bc92a30bdf36f7c4665d064275d028ac493a9bdeb5457b44fe1",
+  "files": [
+    "openlibrary/core/models.py",
+    "openlibrary/core/vendors.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "54866315bd27253d221b6bee6df0e53023d9cd5f41483dd71a5b22a1104f9284",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

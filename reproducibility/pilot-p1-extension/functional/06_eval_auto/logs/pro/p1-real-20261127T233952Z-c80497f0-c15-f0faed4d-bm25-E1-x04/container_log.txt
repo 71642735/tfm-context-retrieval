@@ -1,0 +1,10 @@
+# run_label: p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04
+# container_id: c6936d12c6a6e12bcee1888b8ac26860328cc3fbe3de3e2b05b711ea942733bf
+# inspect: [{"Type":"bind","Source":"/mnt/c/Users/<usuario>/Proyectos/tfm-context-retrieval/pilot_p1_runs/p1_extension_functional/06_eval_auto/logs/pro/p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-bm25-E1-x04/results/instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4/workspace","Destination":"/workspace","Driver":"","Mode":"","Options":["rbind"],"RW":true,"Propagation":"rprivate"}]|docker.io/jefzda/sweap-images:internetarchive.openlibrary-internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda
+# ---
+HEAD is now at e9e9d8be3 Merge pull request #9778 from merwhite11/9734/fix/take-out-unused-variable
+HEAD is now at e9e9d8be3 Merge pull request #9778 from merwhite11/9734/fix/take-out-unused-variable
+Checking patch openlibrary/core/models.py...
+Checking patch openlibrary/core/vendors.py...
+Applied patch openlibrary/core/models.py cleanly.
+Applied patch openlibrary/core/vendors.py cleanly.

@@ -1,0 +1,45 @@
+[
+  {
+    "k": "disco_libre_gb_inicio",
+    "v": 7.1
+  },
+  {
+    "k": "imagen_local",
+    "v": true
+  },
+  {
+    "k": "workdir_de_la_imagen",
+    "v": "/testbed"
+  },
+  {
+    "k": "contenedor_temporal",
+    "v": {
+      "name": "p1probe_1795816824",
+      "id": "1a590325fe14"
+    }
+  },
+  {
+    "k": "put_archive",
+    "v": {
+      "path": "/testbed",
+      "bytes": 10240,
+      "resultado": true
+    }
+  },
+  {
+    "k": "EXCEPCION_sonda",
+    "v": "PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\<usuario>\\\\AppData\\\\Local\\\\Temp\\\\tmpxker6by0temp_1795816824789_12544_patch_test.diff'"
+  },
+  {
+    "k": "traceback",
+    "v": "Traceback (most recent call last):\n  File \"C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_functional_smoke\\poly_probe\\probe.py\", line 79, in <module>\n    ok = dm.copy_file_to_container(test_patch, \"patch_test.diff\", workdir)             # codigo real del evaluador (escritura en modo texto)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\external\\SWE-PolyBench\\src\\poly_bench_evaluation\\docker_utils.py\", line 217, in copy_file_to_container\n    Path(tmp_file.name).unlink(missing_ok=True)\n  File \"C:\\Users\\<usuario>\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\pathlib.py\", line 1147, in unlink\n    os.unlink(self)\nPermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\\\Users\\\\<usuario>\\\\AppData\\\\Local\\\\Temp\\\\tmpxker6by0temp_1795816824789_12544_patch_test.diff'\n"
+  },
+  {
+    "k": "contenedor_temporal_eliminado",
+    "v": "p1probe_1795816824"
+  },
+  {
+    "k": "disco_libre_gb_fin",
+    "v": 7.1
+  }
+]

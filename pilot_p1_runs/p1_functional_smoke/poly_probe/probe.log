@@ -1,0 +1,24 @@
+[disco_libre_gb_inicio] 7.1
+[imagen_local] True
+[workdir_de_la_imagen] /testbed
+[contenedor_temporal] {'name': 'p1probe_1795816861', 'id': 'd67b6aec404c'}
+[put_archive] {'path': '/testbed', 'bytes': 10240, 'resultado': True}
+[EXCEPCION_copy_file_to_container] PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\<usuario>\\AppData\\Local\\Temp\\tmpidlkzjbhtemp_1795816862334_43100_patch_test.diff'
+[nota] put_archive ya se ejecuto antes de la excepcion; la sonda continua con el fichero copiado para comprobar el resto de pasos
+[exec_create] {'cmd': "sh -c 'exit 0'", 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '940f81222ea146b4551462df1ee6374bb0956fcb44e3b95336bf05236d8cb0f7'}
+[exec_run] {'cmd': "sh -c 'exit 0'", 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.22, 'output': ''}
+[exec_create] {'cmd': "sh -c 'exit 3'", 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '68c833687e9a84dea3b249b8af61b97b5aa743a64b6a5e36951c4a8e0257dd41'}
+[exec_run] {'cmd': "sh -c 'exit 3'", 'exit_code': 3, 'exit_code_repr': '3', 'segundos': 0.28, 'output': ''}
+[exec_create] {'cmd': 'sh -c "grep -c $\'\\r\' /testbed/patch_test.diff; head -c 120 /testbed/patch_test.diff | od -c | head -3"', 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '24af6e733c87de67e75aff40219d5b7f8892f61ad87a47349a8b78e7e259e62e'}
+[exec_run] {'cmd': 'sh -c "grep -c $\'\\r\' /testbed/patch_test.diff; head -c 120 /testbed/patch_test.diff | od -c | head -3"', 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.24, 'output': '0\n0000000   d   i   f   f       -   -   g   i   t       a   /   k   e   r\n0000020   a   s   /   s   a   v   i   n   g   /   s   a   v   i   n   g\n0000040   _   a   p   i   _   t   e   s   t   .   p   y       b   /   k\n'}
+[exec_create] {'cmd': 'git apply -v --ignore-whitespace --reject /testbed/patch_test.diff', 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': 'e2d0cb25c5c1ed79fe3b51783def59e27e6a61157996638d20627b76bb98748d'}
+[exec_run] {'cmd': 'git apply -v --ignore-whitespace --reject /testbed/patch_test.diff', 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.26, 'output': 'Checking patch keras/saving/saving_api_test.py...\nApplied patch keras/saving/saving_api_test.py cleanly.\n'}
+[el_evaluador_consideraria_aplicado] True
+[exec_create] {'cmd': 'git status --short', 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '484cac01e573ff193b7b767ac9dfb6806143f45c9066a29a762bf77292c54105'}
+[exec_run] {'cmd': 'git status --short', 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.41, 'output': ' M keras/saving/saving_api_test.py\n?? Dockerfile\n?? patch_test.diff\n'}
+[exec_create] {'cmd': 'git diff --stat', 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '2605d34e78ef0fea3120031d7abab5981325321652beb81e08165fc8a7854e36'}
+[exec_run] {'cmd': 'git diff --stat', 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.24, 'output': ' keras/saving/saving_api_test.py | 6 ++++--\n 1 file changed, 4 insertions(+), 2 deletions(-)\n'}
+[exec_create] {'cmd': 'git rev-parse HEAD', 'kwargs': {'stdout': True, 'stderr': True, 'stdin': False, 'tty': False, 'privileged': False, 'user': 'root', 'environment': None, 'workdir': '/testbed'}, 'id': '8863ff3a21eb25a4a02d685a2fed41390681de691ff3511b74bb6b2e92939bf0'}
+[exec_run] {'cmd': 'git rev-parse HEAD', 'exit_code': 0, 'exit_code_repr': '0', 'segundos': 0.24, 'output': '10252a9e7d68c6818423deee1c4c8549038e4171\n'}
+[contenedor_temporal_eliminado] p1probe_1795816861
+[disco_libre_gb_fin] 7.1

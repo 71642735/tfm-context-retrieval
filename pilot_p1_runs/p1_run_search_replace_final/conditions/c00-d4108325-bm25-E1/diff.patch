@@ -1,0 +1,25 @@
+diff --git a/sklearn/pipeline.py b/sklearn/pipeline.py
+--- a/sklearn/pipeline.py
++++ b/sklearn/pipeline.py
+@@ -198,6 +198,9 @@
+         for idx, (name, trans) in enumerate(islice(self.steps, 0, stop)):
+             if trans is not None and trans != 'passthrough':
+                 yield idx, name, trans
++
++    def __len__(self):
++        return len(self.steps)
+ 
+     def __getitem__(self, ind):
+         """Returns a sub-pipeline or a single esimtator in the pipeline
+diff --git a/sklearn/tests/test_pipeline.py b/sklearn/tests/test_pipeline.py
+--- a/sklearn/tests/test_pipeline.py
++++ b/sklearn/tests/test_pipeline.py
+@@ -546,6 +546,8 @@
+     pipe = Pipeline([('transf', transf), ('clf', clf)])
+     assert pipe[0] == transf
+     assert pipe['transf'] == transf
++    assert len(pipe) == 2
++    assert pipe[:len(pipe)] == pipe
+     assert pipe[-1] == clf
+     assert pipe['clf'] == clf
+     assert_raises(IndexError, lambda: pipe[3])

@@ -1,0 +1,48 @@
+{
+  "cond_id": "c15-f0faed4d-hybrid-E1",
+  "task_id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+  "method": "hybrid",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-hybrid-E1-x01",
+  "outcome_reported": "not_resolved",
+  "classified": "apply_undetermined",
+  "apply_status": "unknown",
+  "evidence_sufficient": false,
+  "reasons": [
+    "apply_status no acredita aplicacion ni rechazo (unknown o no valido)"
+  ],
+  "notes": [],
+  "apply_evidence": null,
+  "evidence": {
+    "source": "Pro",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-hybrid-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "3d2a3c690c64e60fdc48b7cad4e7ad1a014d9ca333f7f8c20b03b170b5ce8176",
+      "base_commit": "e9e9d8be33f09cd487b905f339ec3e76ad75e0bb",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "container_id": "5de259c9a2612fbc180856b2500719b40603386b259edc9771f63ed9428f3cc3",
+      "container_log_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\06_eval_auto\\logs\\pro\\p1-real-20261127T233952Z-c80497f0-c15-f0faed4d-hybrid-E1-x01\\container_log.txt",
+      "container_patch_sha256": "3d2a3c690c64e60fdc48b7cad4e7ad1a014d9ca333f7f8c20b03b170b5ce8176",
+      "container_patch_identical_to_original": true,
+      "apply_observation": {
+        "applied": null,
+        "reason": "sin log del contenedor de esta condicion"
+      }
+    }
+  },
+  "conclusive": false,
+  "nota": "INDETERMINADO: la aplicacion del parche por el evaluador no esta acreditada (apply_undetermined); el resultado comunicado se conserva en outcome_reported y no es un fallo funcional concluyente",
+  "seconds": 17.3,
+  "round": 30,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.74
+}

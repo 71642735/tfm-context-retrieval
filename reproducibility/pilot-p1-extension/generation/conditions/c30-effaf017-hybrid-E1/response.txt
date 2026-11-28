@@ -1,0 +1,16 @@
+FILE: langchain/output_parsers/pydantic.py
+<<<<<<< SEARCH
+PYDANTIC_FORMAT_INSTRUCTIONS = """The output should be a markdown code snippet formatted in the following schema, including the leading and trailing "```json" and "```":
+
+```json
+{schema}
+```"""
+=======
+PYDANTIC_FORMAT_INSTRUCTIONS = """The output should be a markdown code snippet formatted in the following schema, including the leading and trailing "```json" and "```":
+
+```json
+{schema}
+```
+
+Make sure to properly escape new line characters (e.g. \\n)."""
+>>>>>>> REPLACE

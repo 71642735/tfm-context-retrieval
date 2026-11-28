@@ -1,0 +1,8 @@
+FILE: xarray/core/dataset.py
+<<<<<<< SEARCH
+        coord_names = self._coord_names - set(drop_variables) | set(new_variables)
+=======
+        coord_names = self._coord_names - set(drop_variables) | set(new_variables)
+        # Ensure all coordinate names exist in variables (e.g., dropped/reset multi-index level names)
+        coord_names &= set(variables)
+>>>>>>> REPLACE

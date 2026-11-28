@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c04-fd7ec0c5-hybrid-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:51:02.045773Z",
+  "max_output_tokens": 4096,
+  "method": "hybrid",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c04-fd7ec0c5-hybrid",
+  "prompt_sha256": "3fac4c04582c97729df0b607c2438ac2fc4fa6bc9a7dbf3215fdf2eb7d51be3b",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 2271,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 2271,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "af201e2a1c06f057bbb66482b7cb276c6cd61e3ebabfd9a7cde343ca54181b24",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:00.240587Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "scikit-learn__scikit-learn-26323",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 6769,
+    "output": 546,
+    "thinking": 0,
+    "total": 7315
+  }
+}

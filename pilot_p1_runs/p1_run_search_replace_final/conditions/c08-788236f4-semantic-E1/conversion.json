@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "las ediciones no cambian ningun fichero",
+      "status": "empty_diff"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "yt_dlp/extractor/youtube.py",
+      "start_line": 807,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c08-788236f4-semantic-E1",
+  "detail": "las ediciones no cambian ningun fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "24d959179f0f96cee0e64e94297b6393fab571e13515e7891d8ce167d6a8a305",
+  "stage": "conversion",
+  "status": "empty_diff",
+  "synthetic": false
+}

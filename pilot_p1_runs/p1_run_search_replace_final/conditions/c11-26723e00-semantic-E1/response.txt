@@ -1,0 +1,164 @@
+FILE: lib/ansible/modules/network/icx/icx_linkagg.py
+<<<<<<< SEARCH
+=======
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
+# Copyright: (c) 2020, Ansible Project
+# GNU General Public License v3.0+ (see COPYING or gpl-3.0.txt)
+
+from __future__ import absolute_import, division, print_function
+__metaclass__ = type
+
+ANSIBLE_METADATA = {
+    'metadata_version': '1.1',
+    'status': ['preview'],
+    'supported_by': 'network'
+}
+
+DOCUMENTATION = """
+---
+module: icx_linkagg
+version_added: "2.9"
+short_description: Manage Link Aggregation Groups (LAG) on Ruckus ICX 7000 series switches
+description:
+  - This module provides declarative management of Link Aggregation Groups (LAG)
+    on Ruckus ICX 7000 series switches.
+author: Ansible Network Engineer
+notes:
+  - Tested against Ruckus ICX 10.1.
+options:
+  group:
+    description:
+      - Integer value representing the LAG (port-channel) ID.
+    type: int
+  members:
+    description:
+      - List of member interfaces that belong to the LAG.
+    type: list
+  mode:
+    description:
+      - Specifies the link aggregation mode.
+    type: str
+    choices: ['dynamic', 'static']
+  state:
+    description:
+      - State of the link aggregation group.
+    type: str
+    default: present
+    choices: ['present', 'absent']
+"""
+
+EXAMPLES = """
+- name: Create a static LAG with members
+  icx_linkagg:
+    group: 1
+    members:
+      - ethernet 1/1/1
+      - ethernet 1/1/2
+    mode: static
+    state: present
+
+- name: Delete a LAG
+  icx_linkagg:
+    group: 1
+    state: absent
+"""
+
+RETURN = """
+commands:
+  description: The list of configuration commands sent to the device
+  returned: always
+  type: list
+  sample:
+    - lag 1 static
+    - deploy-port-list ethernet 1/1/1 ethernet 1/1/2
+"""
+
+from ansible.module_utils.basic import AnsibleModule
+from ansible.module_utils.network.icx.icx import get_config, load_config
+from ansible.module_utils.network.icx.icx import icx_argument_spec
+
+
+def get_current_linkagg(module, group):
+    config = get_config(module)
+    members = []
+    mode = None
+    exists = False
+
+    lag_str = 'lag %s' % group
+    if lag_str in config:
+        exists = True
+        for line in config.splitlines():
+            line = line.strip()
+            if line.startswith(lag_str):
+                if 'dynamic' in line:
+                    mode = 'dynamic'
+                elif 'static' in line:
+                    mode = 'static'
+            elif exists and line.startswith('port-list') or line.startswith('deploy-port-list'):
+                parts = line.split()
+                if len(parts) > 1:
+                    members = parts[1:]
+
+    return {'group': group, 'mode': mode, 'members': members, 'exists': exists}
+
+
+def main():
+    argument_spec = icx_argument_spec()
+    argument_spec.update(dict(
+        group=dict(type='int'),
+        members=dict(type='list'),
+        mode=dict(type='str', choices=['dynamic', 'static']),
+        state=dict(type='str', default='present', choices=['present', 'absent'])
+    ))
+
+    module = AnsibleModule(argument_spec=argument_spec,
+                           supports_check_mode=True)
+
+    result = dict(changed=False, commands=[])
+
+    group = module.params['group']
+    members = module.params['members']
+    mode = module.params['mode']
+    state = module.params['state']
+
+    if not group:
+        module.fail_json(msg="parameter 'group' is required")
+
+    current = get_current_linkagg(module, group)
+    commands = []
+
+    if state == 'present':
+        if not current['exists']:
+            cmd = 'lag %s' % group
+            if mode:
+                cmd += ' %s' % mode
+            commands.append(cmd)
+            if members:
+                commands.append('deploy-port-list ' + ' '.join(members))
+        else:
+            if mode and current['mode'] != mode:
+                commands.append('lag %s %s' % (group, mode))
+            if members is not None:
+                current_members = set(current['members'])
+                required_members = set(members)
+                if current_members != required_members:
+                    commands.append('lag %s' % group)
+                    commands.append('deploy-port-list ' + ' '.join(members))
+    elif state == 'absent':
+        if current['exists']:
+            commands.append('no lag %s' % group)
+
+    if commands:
+        if not module.check_mode:
+            load_config(module, commands)
+        result['changed'] = True
+
+    result['commands'] = commands
+    module.exit_json(**result)
+
+
+if __name__ == '__main__':
+    main()
+>>>>>>> REPLACE

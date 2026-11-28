@@ -1,0 +1,141 @@
+2026-11-28 01:59:45,359 - INFO - Creating container for sympy__sympy-17655...
+2026-11-28 01:59:45,410 - INFO - Container for sympy__sympy-17655 created: b92edcd7399d696b5490837bfc554274b2e4dec48efaa5edcc22603efc8dddf9
+2026-11-28 01:59:45,603 - INFO - Container for sympy__sympy-17655 started: b92edcd7399d696b5490837bfc554274b2e4dec48efaa5edcc22603efc8dddf9
+2026-11-28 01:59:45,606 - INFO - Intermediate patch for sympy__sympy-17655 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01\gemini-3.5-flash-lite\sympy__sympy-17655\patch.diff, now applying to container...
+2026-11-28 01:59:46,063 - INFO - >>>>> Applied Patch:
+Checking patch sympy/geometry/point.py...
+Applied patch sympy/geometry/point.py cleanly.
+
+2026-11-28 01:59:47,263 - INFO - Git diff before:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..25ce60ad51 100755
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -213,10 +213,16 @@ def __add__(self, other):
+         sympy.geometry.point.Point.translate
+ 
+         """
+-        try:
+-            s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+-        except TypeError:
+-            raise GeometryError("Don't know how to add {} and a Point object".format(other))
++        if isinstance(other, Point):
++            try:
++                s, o = Point._normalize_dimension(self, other)
++            except TypeError:
++                raise GeometryError("Don't know how to add {} and a Point object".format(other))
++        else:
++            try:
++                s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
++            except TypeError:
++                raise GeometryError("Don't know how to add {} and a Point object".format(other))
+ 
+         coords = [simplify(a + b) for a, b in zip(s, o)]
+         return Point(coords, evaluate=False)
+2026-11-28 01:59:47,264 - INFO - Eval script for sympy__sympy-17655 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01\gemini-3.5-flash-lite\sympy__sympy-17655\eval.sh; copying to container...
+2026-11-28 01:59:59,765 - INFO - Test runtime: 12.17 seconds
+2026-11-28 01:59:59,767 - INFO - Test output for sympy__sympy-17655 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01\gemini-3.5-flash-lite\sympy__sympy-17655\test_output.txt
+2026-11-28 01:59:59,774 - ERROR - Error in evaluating model for sympy__sympy-17655: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\swebench\harness\run_evaluation.py", line 385, in run_instance
+    container.exec_run(
+    ~~~~~~~~~~~~~~~~~~^
+        "git -c core.fileMode=false diff", workdir=CONTAINER_WORKDIR
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\models\containers.py", line 209, in exec_run
+    resp = self.client.api.exec_create(
+        self.id, cmd, stdout=stdout, stderr=stderr, stdin=stdin, tty=tty,
+        privileged=privileged, user=user, environment=environment,
+        workdir=workdir,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\exec_api.py", line 77, in exec_create
+    res = self._post_json(url, data=data)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 303, in _post_json
+    return self._post(url, data=json.dumps(data2), **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 44, in inner
+    return f(self, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 242, in _post
+    return self.post(url, **self._set_request_timeout(kwargs))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+Check (C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_extension_functional\05_eval_auto\logs\run_evaluation\p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01\gemini-3.5-flash-lite\sympy__sympy-17655\run_instance.log) for more information.
+2026-11-28 01:59:59,775 - INFO - Stopping container sweb.eval.sympy__sympy-17655.p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01 through Docker SDK / Podman...
+2026-11-28 02:00:15,103 - INFO - Removing container sweb.eval.sympy__sympy-17655.p1-real-20261127T233952Z-c80497f0-c11-e514a426-bm25-E1-x01 through Docker SDK / Podman...

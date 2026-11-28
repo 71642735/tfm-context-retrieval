@@ -1,0 +1,18 @@
+PYTHONUTF8 = 1 | utf8_mode = 1 | condiciones: 16
+c00-d4108325-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 2.0}
+c00-d4108325-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.3}
+c01-637f2a94-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.8}
+c01-637f2a94-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.5}
+c02-3d39b033-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.2}
+c04-a12817db-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 2.0}
+c04-a12817db-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.7}
+c05-97e817ec-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.4}
+c06-b5e1818d-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.4}
+c06-b5e1818d-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Verified: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.2}
+c07-db53948c-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Poly: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.2}
+c09-e1c6ef43-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Poly: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.1}
+c09-e1c6ef43-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Poly: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.1}
+c10-8858e7df-bm25-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Pro: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.1}
+c11-26723e00-hybrid-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Pro: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.5}
+c11-26723e00-semantic-E1 {'outcome_reported': None, 'classified': None, 'apply_status': None, 'infrastructure_error': "Pro: ModuleNotFoundError: No module named 'docker'", 'unexpected_error': None, 'seconds': 1.7}
+FIN

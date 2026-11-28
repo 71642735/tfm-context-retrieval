@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "langchain/output_parsers/pydantic.py",
+      "start_line": 25,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c30-effaf017-bm25-E1",
+  "detail": "",
+  "diff_sha256": "922cb78457f9379d644e440da3ca8fed3caa802ff7c903e1e7b364f0d79c4b00",
+  "files": [
+    "langchain/output_parsers/pydantic.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "03c6f14c4a438f768482c3e850db315b22e03cdf058192d9e6249beda669b56d",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

@@ -25,6 +25,7 @@ class ClientResponse:
     total_tokens: int = 0
     model_version: Optional[str] = None
     finish_reason: Optional[str] = None
+    parts: Optional[dict] = None          # resumen de las partes de la respuesta (cliente real); no altera la peticion ni los parametros
 
 
 class APIError(Exception):

@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 27: marcador '=======' inesperado dentro de REPLACE",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c09-d37549ce-hybrid-E1",
+  "detail": "linea 27: marcador '=======' inesperado dentro de REPLACE",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "5dddf77e134fac2e4e1ea76c1d46832d4efcedfcd2847fdea7dafbc0c81591fa",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

@@ -1,0 +1,51 @@
+{
+  "description": "Diagnóstico descriptivo de SEARCH/REPLACE sobre evidencias existentes. Exploratorio, posterior a los resultados (post hoc), no prerregistrado y ajeno al diseño experimental original; sin inferencia estadística, sin evaluaciones ni modelos.",
+  "inputs": {
+    "search_replace_results": {
+      "file": "reproducibility/pilot-p1/extension-pooled-results.csv",
+      "sha256": "e5b30feece4053d6e256902205303471f88a7b5b1f8a109962480ab4c435a6e4"
+    },
+    "retrieval_results": {
+      "file": "results/final_retrieval_results.csv",
+      "sha256": "e2a7fa0d32c3a87e16dffd4e1df50c687b6f643ac001ec3b68c8c55272483e17"
+    }
+  },
+  "evidence_levels": {
+    "verificada": "se lee directamente de un fichero de evidencia",
+    "plausible": "deducción a partir de varias señales, sin demostrarla",
+    "indeterminada": "las evidencias no permiten decidir"
+  },
+  "categories": {
+    "no_aplicables (77)": "causa registrada en la conversión (excluyente): parse_error, search_not_found, empty_diff, ambiguous_match; parse_error se subdivide (excluyente) en respuesta_vacia, truncada_por_max_tokens, prosa_fuera_de_bloque y otro_formato; search_not_found se relaciona con el contexto del prompt (excluyente)",
+    "aplicadas_no_resueltas (46)": "resultado observable de los tests (excluyente): sin_datos_de_tests, ningun_f2p_pasa, algunos_f2p_pasan, todos_f2p_pasan; banderas NO excluyentes: regresión P2P (independiente de los F2P), ficheros y líneas del parche frente al parche de referencia, contexto frente al parche de referencia, firmas de error en el log",
+    "interpretacion": "columna hint (plausible o indeterminada); nunca verificada; 'contexto insuficiente' solo se anota como plausible cuando el contexto no contiene la zona del parche de referencia"
+  },
+  "references": "las anotaciones de contexto de ContextBench (F1 de recuperación) y las líneas del parche de referencia del benchmark (localización de la edición) son referencias distintas; modificar ficheros o líneas distintos de los de la referencia no implica que la solución sea incorrecta",
+  "operational_choices": {
+    "f1_line_high_threshold": 0.3,
+    "note": "umbral operativo para seleccionar casos de revisión manual; no está validado científicamente",
+    "diff_coordinates": "líneas del fichero base; cada inserción cuenta como las dos líneas contiguas; las líneas del contexto del prompt son las de la cabecera 'Lines:'"
+  },
+  "expected_stage_counts": {
+    "no_aplicable": 77,
+    "resuelta": 23,
+    "aplicada_no_resuelta": 46,
+    "rechazada_evaluador": 3,
+    "indeterminada": 1
+  },
+  "limitations": [
+    "Poly no conserva el log de tests: solo listas de tests y banderas; la firma de error en el log no está disponible.",
+    "Algunas condiciones de Pro no tienen salida de tests (colección fallida o sin ejecución); su resultado observable es sin_datos_de_tests.",
+    "El conflicto de las 3 condiciones rechazadas con el test patch es una hipótesis respaldada por la coincidencia textual, no una causa demostrada.",
+    "Los fragmentos del prompt no se pueden vincular a la clasificación usada para el F1 de recuperación.",
+    "Las columnas de comprobación contra el repositorio (file_exists_in_repo, search_in_repo_*) necesitan results/final_tasks.csv y repos/ (no versionados); sin ellos quedan vacías.",
+    "n_p2p_fail no tiene el mismo significado en los tres benchmarks (Verified: lista de fallos; Poly: no pasados; Pro: no PASSED); la bandera p2p_regression usa la señal propia de cada evaluador.",
+    "Las etiquetas model_output_error y model_fault de la conversión son convención del protocolo P1: este diagnóstico no demuestra por sí mismo que la causa sea del modelo, del prompt, del recuperador o del conversor.",
+    "Es un diagnóstico descriptivo: no se atribuyen causalmente los resultados a las restricciones del diseño (modelo ligero, K = 10, una generación, sin exploración, sin recuperación iterativa, sin autocorrección)."
+  ],
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c08-8b6c50e4-semantic-E1",
+  "finish_reason": "STOP",
+  "finished": "2026-11-27T23:51:43.824268Z",
+  "max_output_tokens": 4096,
+  "method": "semantic",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c08-8b6c50e4-semantic",
+  "prompt_sha256": "afc95d6c2c3aab67a1748713254cd6562348e098c6204c257ccadb263b01c57f",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 883,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 1,
+    "parts": [
+      {
+        "kinds": [
+          "text"
+        ],
+        "text_chars": 883,
+        "thought": false
+      }
+    ]
+  },
+  "response_sha256": "dd6fb82a991205e74cf0977afd027d21d8127eb8c9e0b6d7dd416e2bbc59031c",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:42.675784Z",
+  "status": "ok",
+  "synthetic": false,
+  "task_id": "astropy__astropy-14309",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 8330,
+    "output": 262,
+    "thinking": 0,
+    "total": 8592
+  }
+}

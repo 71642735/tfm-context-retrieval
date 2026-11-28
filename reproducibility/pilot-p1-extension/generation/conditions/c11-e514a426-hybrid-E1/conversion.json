@@ -1,0 +1,34 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "",
+      "status": "patch_ready"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "sympy/geometry/point.py",
+      "start_line": 185,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "ok",
+  "cond_id": "c11-e514a426-hybrid-E1",
+  "detail": "",
+  "diff_sha256": "99fbb075e050ffed09265f515b07d9dfd2dea6bdfa7304b03e53824f7bb9af46",
+  "files": [
+    "sympy/geometry/point.py"
+  ],
+  "model_fault": false,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "71c001baa967eec81c30edfd1d803926f916b81c8335a1e20dc02f23cca816fe",
+  "stage": "conversion",
+  "status": "patch_ready",
+  "synthetic": false
+}

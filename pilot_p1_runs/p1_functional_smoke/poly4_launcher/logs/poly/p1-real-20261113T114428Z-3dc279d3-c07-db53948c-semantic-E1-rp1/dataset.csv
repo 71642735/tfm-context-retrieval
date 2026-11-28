@@ -1,0 +1,204 @@
+repo,pull_number,instance_id,issue_numbers,base_commit,patch,test_patch,problem_statement,hints_text,created_at,language,Dockerfile,P2P,F2P,F2F,test_command,task_category,is_no_nodes,is_func_only,is_class_only,is_mixed,num_func_changes,num_class_changes,num_nodes,is_single_func,is_single_class,modified_nodes
+huggingface/transformers,29675.0,huggingface__transformers-29675,['29665'],56b64bf1a51e29046bb3f8ca15839ff4d6a92c74,"diff --git a/src/transformers/generation/configuration_utils.py b/src/transformers/generation/configuration_utils.py
+--- a/src/transformers/generation/configuration_utils.py
++++ b/src/transformers/generation/configuration_utils.py
+@@ -652,7 +652,8 @@ def save_pretrained(
+                 Additional key word arguments passed along to the [`~utils.PushToHubMixin.push_to_hub`] method.
+         """"""
+ 
+-        # At save time, validate the instance -- if any warning/exception is thrown, we refuse to save the instance
++        # At save time, validate the instance -- if any warning/exception is thrown, we refuse to save the instance.
++        # This strictness is enforced to prevent bad configurations from being saved and re-used.
+         try:
+             with warnings.catch_warnings(record=True) as caught_warnings:
+                 self.validate()
+diff --git a/src/transformers/trainer_seq2seq.py b/src/transformers/trainer_seq2seq.py
+--- a/src/transformers/trainer_seq2seq.py
++++ b/src/transformers/trainer_seq2seq.py
+@@ -12,6 +12,7 @@
+ # See the License for the specific language governing permissions and
+ # limitations under the License.
+ 
++import warnings
+ from copy import deepcopy
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Tuple, Union
+@@ -88,25 +89,38 @@ def load_generation_config(gen_config_arg: Union[str, GenerationConfig]) -> Gene
+ 
+         # GenerationConfig provided, nothing to do
+         if isinstance(gen_config_arg, GenerationConfig):
+-            return deepcopy(gen_config_arg)
+-
+-        # str or Path
+-        pretrained_model_name = Path(gen_config_arg) if isinstance(gen_config_arg, str) else gen_config_arg
+-        config_file_name = None
+-
+-        # Figuring if it is path pointing to a file, pointing to a directory or else a model id or URL
+-        # This step is required in order to determine config_file_name
+-        if pretrained_model_name.is_file():
+-            config_file_name = pretrained_model_name.name
+-            pretrained_model_name = pretrained_model_name.parent
+-        # dir path
+-        elif pretrained_model_name.is_dir():
+-            pass
+-        # model id or URL
++            gen_config = deepcopy(gen_config_arg)
+         else:
+-            pretrained_model_name = gen_config_arg
+-
+-        gen_config = GenerationConfig.from_pretrained(pretrained_model_name, config_file_name)
++            # str or Path
++            pretrained_model_name = Path(gen_config_arg) if isinstance(gen_config_arg, str) else gen_config_arg
++            config_file_name = None
++
++            # Figuring if it is path pointing to a file, pointing to a directory or else a model id or URL
++            # This step is required in order to determine config_file_name
++            if pretrained_model_name.is_file():
++                config_file_name = pretrained_model_name.name
++                pretrained_model_name = pretrained_model_name.parent
++            # dir path
++            elif pretrained_model_name.is_dir():
++                pass
++            # model id or URL
++            else:
++                pretrained_model_name = gen_config_arg
++
++            gen_config = GenerationConfig.from_pretrained(pretrained_model_name, config_file_name)
++
++        # Strict validation to fail early. `GenerationConfig.save_pretrained()`, run at the end of training, throws
++        # an exception if there are warnings at validation time.
++        try:
++            with warnings.catch_warnings(record=True) as caught_warnings:
++                gen_config.validate()
++            if len(caught_warnings) > 0:
++                raise ValueError(str([w.message for w in caught_warnings]))
++        except ValueError as exc:
++            raise ValueError(
++                ""The loaded generation config instance is invalid -- `GenerationConfig.validate()` throws warnings ""
++                ""and/or exceptions. Fix these issues to train your model.\n\nThrown during validation:\n"" + str(exc)
++            )
+         return gen_config
+ 
+     def evaluate(
+","diff --git a/tests/trainer/test_trainer_seq2seq.py b/tests/trainer/test_trainer_seq2seq.py
+--- a/tests/trainer/test_trainer_seq2seq.py
++++ b/tests/trainer/test_trainer_seq2seq.py
+@@ -181,3 +181,22 @@ def prepare_data(examples):
+             assert (
+                 metrics[""eval_samples""] == dataset_len * num_return_sequences
+             ), f""Got {metrics['eval_samples']}, expected: {dataset_len * num_return_sequences}""
++
++    @require_torch
++    def test_bad_generation_config_fail_early(self):
++        # Tests that a bad geneartion config causes the trainer to fail early
++        model = AutoModelForSeq2SeqLM.from_pretrained(""google-t5/t5-small"")
++        tokenizer = T5Tokenizer.from_pretrained(""google-t5/t5-small"")
++        data_collator = DataCollatorForSeq2Seq(tokenizer, model=model, return_tensors=""pt"", padding=""longest"")
++        gen_config = GenerationConfig(do_sample=False, top_p=0.9)  # bad: top_p is not compatible with do_sample=False
++
++        training_args = Seq2SeqTrainingArguments(""."", predict_with_generate=True, generation_config=gen_config)
++        with self.assertRaises(ValueError) as exc:
++            _ = Seq2SeqTrainer(
++                model=model,
++                args=training_args,
++                tokenizer=tokenizer,
++                data_collator=data_collator,
++                compute_metrics=lambda x: {""samples"": x[0].shape[0]},
++            )
++        self.assertIn(""The loaded generation config instance is invalid"", str(exc.exception))
+","GenerationConfig.from_pretrained raise ValueError after training, maybe raise it earlier?
+### System Info
+
+- `transformers` version: 4.38.2
+- Platform: Linux-4.18.0-305.3.1.el8.x86_64-x86_64-with-glibc2.28
+- Python version: 3.10.13
+- Huggingface_hub version: 0.21.4
+- Safetensors version: 0.4.2
+- Accelerate version: 0.28.0
+- Accelerate config:    - compute_environment: LOCAL_MACHINE
+        - distributed_type: MULTI_GPU
+        - mixed_precision: no
+        - use_cpu: False                                                                                                                - debug: False
+        - num_processes: 8
+        - machine_rank: 0                                                                                                               - num_machines: 1
+        - gpu_ids: all
+        - rdzv_backend: static                                                                                                          - same_network: True                                                                                                            - main_training_function: main
+        - downcast_bf16: no
+        - tpu_use_cluster: False
+        - tpu_use_sudo: False
+        - tpu_env: []
+- PyTorch version (GPU?): 2.2.1 (True)
+- Tensorflow version (GPU?): not installed (NA)
+- Flax version (CPU?/GPU?/TPU?): not installed (NA)
+- Jax version: not installed
+- JaxLib version: not installed
+- Using GPU in script?: <fill in>
+- Using distributed or parallel set-up in script?: <fill in>
+
+### Who can help?
+
+@gante   @pacman100   @muellerzr 
+
+**Raise Errors as Early as Possible**: I noticed that `GenerationConfig.save_pretrained` in `transformers/generation/configuration_utils.py` will raise a `ValueError` if the config cannot pass the validation. I think it's better to raise the error earlier (e.g., after `self.validate` in `__init__`) instead of raising it in `Trainer._save`. Users might be upset after several hours of training and finding the model checkpoint is not saved.
+
+For example, finetuning [LLaVA](https://github.com/haotian-liu/LLaVA) will raise this error. [Issue#1252](https://github.com/haotian-liu/LLaVA/issues/1252#issue) and [issue#1144](https://github.com/haotian-liu/LLaVA/issues/1144#issue) meet the same phenomenon.
+
+
+Please correct me if I am wrong. Thanks!
+
+### Information
+
+- [ ] The official example scripts
+- [X] My own modified scripts
+
+### Tasks
+
+- [ ] An officially supported task in the `examples` folder (such as GLUE/SQuAD, ...)
+- [X] My own task or dataset (give details below)
+
+### Reproduction
+
+Maybe no reproduction is necessary.
+
+1. Install [LLaVA](https://github.com/haotian-liu/LLaVA) by following the [guide](https://github.com/haotian-liu/LLaVA#install).
+2. Train and finetune the model by following the [guide](https://github.com/haotian-liu/LLaVA#train). [Issue#1252](https://github.com/haotian-liu/LLaVA/issues/1252#issue) and [issue#1144](https://github.com/haotian-liu/LLaVA/issues/1144#issue) also give the training script.
+
+### Expected behavior
+
+Raise the ValueError before training if PretrainedConfig cannot pass the validation.
+","Hi @YiqunChen1999 👋 Thank you for opening this issue
+
+You're absolutely right, this was an oversight on our part -- we should fail as early as possible. I'm going to open a PR for it.",2024-03-15 11:00:43+00:00,Python,"# Use an official Python runtime as a parent image
+FROM public.ecr.aws/docker/library/python:3.10-slim
+
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory in the container
+WORKDIR /testbed
+
+# Copy the current directory contents into the container at /testbed
+COPY . .
+
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install minimal dependencies required for testing
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir pytest pytest-xdist pytest-timeout pytest-json-report numpy packaging filelock regex requests tqdm safetensors tokenizers huggingface-hub pyyaml datasets evaluate accelerate==0.26.0 sentencepiece protobuf \
+    && pip install --no-cache-dir -e "".[testing,sentencepiece]"" \
+    && rm -rf /root/.cache/pip/*
+
+# Pre-download model files
+RUN python -c ""from transformers import AutoConfig, AutoModelForSeq2SeqLM, AutoTokenizer; AutoConfig.from_pretrained('google-t5/t5-small'); AutoModelForSeq2SeqLM.from_pretrained('google-t5/t5-small'); AutoTokenizer.from_pretrained('google-t5/t5-small')""
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+ENV TRANSFORMERS_OFFLINE 1
+ENV TOKENIZERS_PARALLELISM false
+
+# Command to run tests with additional options",[],['tests/trainer/test_trainer_seq2seq.py:Seq2seqTrainerTester:test_bad_generation_config_fail_early'],,pytest -v --tb=short --show-capture=no --json-report /testbed/tests/trainer/test_trainer_seq2seq.py,Bug Fix,False,True,False,False,2,0,2,False,False,"[""src/transformers/trainer_seq2seq.py->module->class_definition:Seq2SeqTrainer->function_definition:load_generation_config"", ""src/transformers/generation/configuration_utils.py->module->class_definition:GenerationConfig->function_definition:save_pretrained""]"

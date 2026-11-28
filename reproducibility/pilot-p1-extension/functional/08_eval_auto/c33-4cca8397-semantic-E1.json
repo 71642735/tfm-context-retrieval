@@ -1,0 +1,51 @@
+{
+  "cond_id": "c33-4cca8397-semantic-E1",
+  "task_id": "huggingface__transformers-26752",
+  "method": "semantic",
+  "run_label": "p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01",
+  "outcome_reported": "resolved",
+  "classified": "resolved",
+  "apply_status": "applied",
+  "evidence_sufficient": true,
+  "reasons": [],
+  "notes": [],
+  "apply_evidence": {
+    "source": "swe_polybench_report",
+    "evaluator": "swebench:Poly",
+    "evaluator_version": "1",
+    "operation": "evaluator_report_field",
+    "result_field": true,
+    "command": "result.json: patch_applied (generation=true)",
+    "patch_sha256": "8228f74b7b93ddc86f2a4216e38cbdd6b2e28e571718cc628ae85433e7df36b5",
+    "patch_applied": true,
+    "generation": true,
+    "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01\\results\\huggingface__transformers-26752_result.json"
+  },
+  "evidence": {
+    "source": "Poly",
+    "official_run": true,
+    "run_label": "p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01",
+    "local_apply_check": {
+      "source": "p1_local_git_apply",
+      "operation": "git_apply",
+      "status": "applicable",
+      "exit_code": 0,
+      "command": "git apply --check -p1 <patch>",
+      "output_excerpt": "",
+      "patch_sha256": "8228f74b7b93ddc86f2a4216e38cbdd6b2e28e571718cc628ae85433e7df36b5",
+      "base_commit": "3bc65505fc0801e3d9ff741ec725fb0cb4d863d6",
+      "official_apply_observed": false,
+      "scope": "local_precheck_only_not_evidence_of_effective_application"
+    },
+    "official_report": {
+      "patch_applied": true,
+      "generation": true,
+      "result_file": "C:\\Users\\<usuario>\\Proyectos\\tfm-context-retrieval\\pilot_p1_runs\\p1_extension_functional\\08_eval_auto\\logs\\poly\\p1-real-20261127T233952Z-c80497f0-c33-4cca8397-semantic-E1-x01\\results\\huggingface__transformers-26752_result.json"
+    }
+  },
+  "conclusive": true,
+  "seconds": 101.2,
+  "round": 50,
+  "attempt_no": 1,
+  "disk_free_gb_after": 4.57
+}

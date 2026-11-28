@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c10-8858e7df-hybrid-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To address the issue where QtWebEngine 5.15.3 causes blank p'",
+    "parseable": false
+  },
+  "response_sha256": "5375c5345371d53c0d5eba5911030e1a12ff42e0862b6377665d1af184360fc1",
+  "synthetic": false,
+  "wraps_response": false
+}

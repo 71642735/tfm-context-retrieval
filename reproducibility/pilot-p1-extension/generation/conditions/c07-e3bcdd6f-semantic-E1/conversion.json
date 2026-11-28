@@ -1,0 +1,32 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "las ediciones no cambian ningun fichero",
+      "status": "empty_diff"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "openlibrary/plugins/upstream/table_of_contents.py",
+      "start_line": 66,
+      "status": "patch_ready"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c07-e3bcdd6f-semantic-E1",
+  "detail": "las ediciones no cambian ningun fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "774de15747519ea1a7b7509d5d767acbb01917cb5fb0c34a8cc32272675e427c",
+  "stage": "conversion",
+  "status": "empty_diff",
+  "synthetic": false
+}

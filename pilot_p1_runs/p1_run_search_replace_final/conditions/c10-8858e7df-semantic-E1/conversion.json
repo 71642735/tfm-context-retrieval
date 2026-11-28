@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To address the issue where QtWebEngine 5.15.3 causes a netwo'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c10-8858e7df-semantic-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To address the issue where QtWebEngine 5.15.3 causes a netwo'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "021af53610b7f8e1dc5a43d390e5d5c54ed1169dc0800ac26f65b9c01e75ad8e",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

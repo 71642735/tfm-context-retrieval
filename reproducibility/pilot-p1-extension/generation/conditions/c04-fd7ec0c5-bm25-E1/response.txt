@@ -1,0 +1,17 @@
+FILE: sklearn/compose/_column_transformer.py
+<<<<<<< SEARCH
+        for trans in transformers:
+            if hasattr(trans, "set_output"):
+                trans.set_output(transform=transform)
+
+        return self
+=======
+        for trans in transformers:
+            if hasattr(trans, "set_output"):
+                trans.set_output(transform=transform)
+
+        if hasattr(self.remainder, "set_output"):
+            self.remainder.set_output(transform=transform)
+
+        return self
+>>>>>>> REPLACE

@@ -1,0 +1,46 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "bloque 1 (seaborn/_core/plot.py): SEARCH no aparece en el fichero",
+      "status": "search_not_found"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "match_level": 1,
+      "path": "seaborn/_core/scales.py",
+      "start_line": 187,
+      "status": "patch_ready"
+    },
+    {
+      "index": 1,
+      "match_level": 0,
+      "path": "seaborn/_core/plot.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    },
+    {
+      "index": 2,
+      "match_level": 0,
+      "path": "seaborn/_core/plot.py",
+      "start_line": 0,
+      "status": "search_not_found"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c26-dd3e7a70-hybrid-E1",
+  "detail": "bloque 1 (seaborn/_core/plot.py): SEARCH no aparece en el fichero",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "bc624996bbb5b3af448648f5eecf0ddc52b65ff96c5060047b6f704f73e2b5e1",
+  "stage": "conversion",
+  "status": "search_not_found",
+  "synthetic": false
+}

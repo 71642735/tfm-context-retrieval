@@ -1,0 +1,14 @@
+diff --git a/sphinx/extension.py b/sphinx/extension.py
+--- a/sphinx/extension.py
++++ b/sphinx/extension.py
+@@ -51,7 +51,9 @@
+                               'but it is not loaded.'), extname)
+             continue
+ 
+-        if extension.version == 'unknown version' or reqversion > extension.version:
++        from packaging.version import Version
++        if (extension.version == 'unknown version' or
++                Version(reqversion) > Version(extension.version)):
+             raise VersionRequirementError(__('This project needs the extension %s at least in '
+                                              'version %s and therefore cannot be built with '
+                                              'the loaded version (%s).') %

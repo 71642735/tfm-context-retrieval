@@ -1,0 +1,7 @@
+[
+  {
+    "instance_id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+    "patch": "diff --git a/qutebrowser/commands/runners.py b/qutebrowser/commands/runners.py\n--- a/qutebrowser/commands/runners.py\n+++ b/qutebrowser/commands/runners.py\n@@ -172,10 +172,10 @@\n \n                 result.cmd.run(self._win_id, args, count=count)\n \n-            if result.cmdline[0] == 'repeat-command':\n+            if result.cmdline[0] in ['repeat-command', 'cmd-repeat-last']:\n                 record_last_command = False\n \n-            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text']:\n+            if result.cmdline[0] in ['macro-record', 'macro-run', 'set-cmd-text', 'cmd-set-text']:\n                 record_macro = False\n \n         if record_last_command:\ndiff --git a/qutebrowser/config/config.py b/qutebrowser/config/config.py\n--- a/qutebrowser/config/config.py\n+++ b/qutebrowser/config/config.py\n@@ -161,7 +161,7 @@\n             return None\n \n         result = results[0]\n-        if result.cmd.name != \"set-cmd-text\":\n+        if result.cmd.name not in [\"cmd-set-text\", \"set-cmd-text\"]:\n             return cmdline\n         if not result.args:\n             return None  # doesn't look like this sets a command\n",
+    "prefix": "tfm"
+  }
+]

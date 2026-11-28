@@ -1,0 +1,133 @@
+2026-11-27 15:55:49,027 - INFO - Creating container for matplotlib__matplotlib-24627...
+2026-11-27 15:55:49,051 - INFO - Container for matplotlib__matplotlib-24627 created: 49644e78ae581ca21076bf68e985bdc0143c5b0e427bd59769408f67f1a6d8e8
+2026-11-27 15:55:49,164 - INFO - Container for matplotlib__matplotlib-24627 started: 49644e78ae581ca21076bf68e985bdc0143c5b0e427bd59769408f67f1a6d8e8
+2026-11-27 15:55:49,165 - INFO - Intermediate patch for matplotlib__matplotlib-24627 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24627\patch.diff, now applying to container...
+2026-11-27 15:55:49,625 - INFO - >>>>> Applied Patch:
+Checking patch lib/matplotlib/axes/_base.py...
+Applied patch lib/matplotlib/axes/_base.py cleanly.
+
+2026-11-27 15:55:50,528 - INFO - Git diff before:
+diff --git a/lib/matplotlib/axes/_base.py b/lib/matplotlib/axes/_base.py
+index 90b0bf117e..e916ed4cee 100644
+--- a/lib/matplotlib/axes/_base.py
++++ b/lib/matplotlib/axes/_base.py
+@@ -1308,6 +1308,9 @@ class _AxesBase(martist.Artist):
+         self._get_patches_for_fill = _process_plot_var_args(self, 'fill')
+ 
+         self._gridOn = mpl.rcParams['axes.grid']
++        for artist in self._children:
++            artist.axes = None
++            artist.figure = None
+         self._children = []
+         self._mouseover_set = _OrderedSet()
+         self.child_axes = []
+2026-11-27 15:55:50,530 - INFO - Eval script for matplotlib__matplotlib-24627 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24627\eval.sh; copying to container...
+2026-11-27 15:56:51,996 - INFO - Test runtime: 61.17 seconds
+2026-11-27 15:56:51,997 - INFO - Test output for matplotlib__matplotlib-24627 written to C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24627\test_output.txt
+2026-11-27 15:56:52,002 - ERROR - Error in evaluating model for matplotlib__matplotlib-24627: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\<usuario>\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\swebench\harness\run_evaluation.py", line 385, in run_instance
+    container.exec_run(
+    ~~~~~~~~~~~~~~~~~~^
+        "git -c core.fileMode=false diff", workdir=CONTAINER_WORKDIR
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\models\containers.py", line 209, in exec_run
+    resp = self.client.api.exec_create(
+        self.id, cmd, stdout=stdout, stderr=stderr, stdin=stdin, tty=tty,
+        privileged=privileged, user=user, environment=environment,
+        workdir=workdir,
+    )
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\exec_api.py", line 77, in exec_create
+    res = self._post_json(url, data=data)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 303, in _post_json
+    return self._post(url, data=json.dumps(data2), **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\utils\decorators.py", line 44, in inner
+    return f(self, *args, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\docker\api\client.py", line 242, in _post
+    return self.post(url, **self._set_request_timeout(kwargs))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "C:\Users\<usuario>\Proyectos\tfm-context-retrieval\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+Check (C:\Users\<usuario>\Proyectos\tfm-context-retrieval\pilot_p1_runs\p1_functional_smoke\remaining12_retry3\logs\run_evaluation\p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3\gemini-3.5-flash-lite\matplotlib__matplotlib-24627\run_instance.log) for more information.
+2026-11-27 15:56:52,002 - INFO - Stopping container sweb.eval.matplotlib__matplotlib-24627.p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3 through Docker SDK / Podman...
+2026-11-27 15:56:52,045 - WARNING - Could not stop container normally: 500 Server Error for http+docker://localnpipe/v1.44/containers/49644e78ae581ca21076bf68e985bdc0143c5b0e427bd59769408f67f1a6d8e8/stop?t=15: Internal Server Error ("database disk image is malformed")
+2026-11-27 15:56:52,048 - WARNING - Could not kill container: 500 Server Error for http+docker://localnpipe/v1.44/containers/49644e78ae581ca21076bf68e985bdc0143c5b0e427bd59769408f67f1a6d8e8/kill: Internal Server Error ("database disk image is malformed")
+2026-11-27 15:56:52,048 - INFO - Removing container sweb.eval.matplotlib__matplotlib-24627.p1-real-20261113T114428Z-3dc279d3-c05-97e817ec-semantic-E1-r3 through Docker SDK / Podman...
+2026-11-27 15:56:52,051 - WARNING - Could not remove container: 500 Server Error for http+docker://localnpipe/v1.44/containers/49644e78ae581ca21076bf68e985bdc0143c5b0e427bd59769408f67f1a6d8e8?v=False&link=False&force=True: Internal Server Error ("database disk image is malformed")

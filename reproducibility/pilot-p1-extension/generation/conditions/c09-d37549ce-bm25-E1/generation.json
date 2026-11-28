@@ -1,0 +1,42 @@
+{
+  "arm": "E1",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "response"
+    }
+  ],
+  "category": "model_output_error",
+  "cond_id": "c09-d37549ce-bm25-E1",
+  "finish_reason": "MAX_TOKENS",
+  "finished": "2026-11-27T23:51:53.243079Z",
+  "max_output_tokens": 4096,
+  "method": "bm25",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "pair_id": "c09-d37549ce-bm25",
+  "prompt_sha256": "655f29078fdbada03fe84082f1dc4365102141ce762ed6ba9e0aa36c64e0da85",
+  "protocol_version": "P1-frozen-fb589c1",
+  "recovered_from_event": false,
+  "response_bytes": 0,
+  "response_parts": {
+    "finish_message": null,
+    "n_candidates": 1,
+    "n_parts": 0,
+    "parts": []
+  },
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run_id": "p1-real-20261127T233952Z-c80497f0",
+  "schema_version": 1,
+  "started": "2026-11-27T23:51:46.045816Z",
+  "status": "empty_response",
+  "synthetic": false,
+  "task_id": "pylint-dev__pylint-8898",
+  "thinking_level": "minimal",
+  "usage": {
+    "input": 5600,
+    "output": 4092,
+    "thinking": 0,
+    "total": 9692
+  }
+}

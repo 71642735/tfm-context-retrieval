@@ -1,0 +1,400 @@
+{
+  "protocol": "docs/extension-pilot-p1.md (ampliacion exploratoria del piloto P1; la muestra original de 12 tareas permanece cerrada)",
+  "seed": "42",
+  "ordering_rule": "sha256(\"42:<original_inst_id>\") ascendente dentro de cada fuente; se toman las primeras n de cada cuota (rondas anidadas)",
+  "evaluation_order_rule": "por fuente (Verified, Poly, Pro); dentro de cada fuente agrupadas por repositorio en el orden de su primera tarea segun el orden hash y, dentro del grupo, por orden hash; independiente de los resultados",
+  "population_source": "pilot_p1/data/task_selection.json (50 tareas) y results/final_tasks.csv (repositorios)",
+  "methods": [
+    "bm25",
+    "semantic",
+    "hybrid"
+  ],
+  "prompt_version": "v2",
+  "original_selection_hash": "6dbd0c9f9365690c",
+  "rounds": [
+    {
+      "round": 20,
+      "quotas": {
+        "Verified": 12,
+        "Poly": 5,
+        "Pro": 3
+      },
+      "selection_hash": "f26b2f78935c9658",
+      "n_tasks": 20,
+      "tasks": [
+        "scikit-learn__scikit-learn-13439",
+        "pytest-dev__pytest-5809",
+        "pydata__xarray-6992",
+        "pytest-dev__pytest-5262",
+        "matplotlib__matplotlib-24177",
+        "matplotlib__matplotlib-24627",
+        "sympy__sympy-19637",
+        "django__django-10880",
+        "psf__requests-2931",
+        "sphinx-doc__sphinx-8721",
+        "astropy__astropy-13398",
+        "scikit-learn__scikit-learn-26323",
+        "huggingface__transformers-29675",
+        "yt-dlp__yt-dlp-4841",
+        "keras-team__keras-18871",
+        "keras-team__keras-19201",
+        "yt-dlp__yt-dlp-5933",
+        "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+        "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+        "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb"
+      ],
+      "new_tasks": [
+        {
+          "id": "django__django-10880",
+          "source": "Verified",
+          "repo": "django/django"
+        },
+        {
+          "id": "psf__requests-2931",
+          "source": "Verified",
+          "repo": "psf/requests"
+        },
+        {
+          "id": "sphinx-doc__sphinx-8721",
+          "source": "Verified",
+          "repo": "sphinx-doc/sphinx"
+        },
+        {
+          "id": "astropy__astropy-13398",
+          "source": "Verified",
+          "repo": "astropy/astropy"
+        },
+        {
+          "id": "scikit-learn__scikit-learn-26323",
+          "source": "Verified",
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "id": "keras-team__keras-19201",
+          "source": "Poly",
+          "repo": "keras-team/keras"
+        },
+        {
+          "id": "yt-dlp__yt-dlp-5933",
+          "source": "Poly",
+          "repo": "yt-dlp/yt-dlp"
+        },
+        {
+          "id": "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+          "source": "Pro",
+          "repo": "internetarchive/openlibrary"
+        }
+      ]
+    },
+    {
+      "round": 30,
+      "quotas": {
+        "Verified": 17,
+        "Poly": 7,
+        "Pro": 6
+      },
+      "selection_hash": "85df31f3b0c7ff78",
+      "n_tasks": 30,
+      "tasks": [
+        "scikit-learn__scikit-learn-13439",
+        "pytest-dev__pytest-5809",
+        "pydata__xarray-6992",
+        "pytest-dev__pytest-5262",
+        "matplotlib__matplotlib-24177",
+        "matplotlib__matplotlib-24627",
+        "sympy__sympy-19637",
+        "django__django-10880",
+        "psf__requests-2931",
+        "sphinx-doc__sphinx-8721",
+        "astropy__astropy-13398",
+        "scikit-learn__scikit-learn-26323",
+        "astropy__astropy-14309",
+        "pylint-dev__pylint-8898",
+        "pydata__xarray-4075",
+        "sympy__sympy-17655",
+        "matplotlib__matplotlib-26208",
+        "huggingface__transformers-29675",
+        "yt-dlp__yt-dlp-4841",
+        "keras-team__keras-18871",
+        "keras-team__keras-19201",
+        "yt-dlp__yt-dlp-5933",
+        "Significant-Gravitas__AutoGPT-4652",
+        "langchain-ai__langchain-4579",
+        "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+        "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+        "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+        "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+        "instance_internetarchive__openlibrary-60725705782832a2cb22e17c49697948a42a9d03-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+        "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86"
+      ],
+      "new_tasks": [
+        {
+          "id": "astropy__astropy-14309",
+          "source": "Verified",
+          "repo": "astropy/astropy"
+        },
+        {
+          "id": "pylint-dev__pylint-8898",
+          "source": "Verified",
+          "repo": "pylint-dev/pylint"
+        },
+        {
+          "id": "pydata__xarray-4075",
+          "source": "Verified",
+          "repo": "pydata/xarray"
+        },
+        {
+          "id": "sympy__sympy-17655",
+          "source": "Verified",
+          "repo": "sympy/sympy"
+        },
+        {
+          "id": "matplotlib__matplotlib-26208",
+          "source": "Verified",
+          "repo": "matplotlib/matplotlib"
+        },
+        {
+          "id": "Significant-Gravitas__AutoGPT-4652",
+          "source": "Poly",
+          "repo": "Significant-Gravitas/AutoGPT"
+        },
+        {
+          "id": "langchain-ai__langchain-4579",
+          "source": "Poly",
+          "repo": "langchain-ai/langchain"
+        },
+        {
+          "id": "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+          "source": "Pro",
+          "repo": "internetarchive/openlibrary"
+        },
+        {
+          "id": "instance_internetarchive__openlibrary-60725705782832a2cb22e17c49697948a42a9d03-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+          "source": "Pro",
+          "repo": "internetarchive/openlibrary"
+        },
+        {
+          "id": "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+          "source": "Pro",
+          "repo": "ansible/ansible"
+        }
+      ]
+    },
+    {
+      "round": 50,
+      "quotas": {
+        "Verified": 29,
+        "Poly": 12,
+        "Pro": 9
+      },
+      "selection_hash": "d4bc70c4adb5fed1",
+      "n_tasks": 50,
+      "tasks": [
+        "scikit-learn__scikit-learn-13439",
+        "pytest-dev__pytest-5809",
+        "pydata__xarray-6992",
+        "pytest-dev__pytest-5262",
+        "matplotlib__matplotlib-24177",
+        "matplotlib__matplotlib-24627",
+        "sympy__sympy-19637",
+        "django__django-10880",
+        "psf__requests-2931",
+        "sphinx-doc__sphinx-8721",
+        "astropy__astropy-13398",
+        "scikit-learn__scikit-learn-26323",
+        "astropy__astropy-14309",
+        "pylint-dev__pylint-8898",
+        "pydata__xarray-4075",
+        "sympy__sympy-17655",
+        "matplotlib__matplotlib-26208",
+        "pytest-dev__pytest-10081",
+        "django__django-14373",
+        "pylint-dev__pylint-4970",
+        "astropy__astropy-14598",
+        "psf__requests-5414",
+        "sympy__sympy-16886",
+        "pallets__flask-5014",
+        "mwaskom__seaborn-3069",
+        "scikit-learn__scikit-learn-14087",
+        "sphinx-doc__sphinx-9461",
+        "sphinx-doc__sphinx-9711",
+        "psf__requests-1142",
+        "huggingface__transformers-29675",
+        "yt-dlp__yt-dlp-4841",
+        "keras-team__keras-18871",
+        "keras-team__keras-19201",
+        "yt-dlp__yt-dlp-5933",
+        "Significant-Gravitas__AutoGPT-4652",
+        "langchain-ai__langchain-4579",
+        "langchain-ai__langchain-4646",
+        "keras-team__keras-19863",
+        "huggingface__transformers-26752",
+        "yt-dlp__yt-dlp-9862",
+        "langchain-ai__langchain-5609",
+        "instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+        "instance_ansible__ansible-7e1a347695c7987ae56ef1b6919156d9254010ad-v390e508d27db7a51eece36bb6d9698b63a5b638a",
+        "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+        "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+        "instance_internetarchive__openlibrary-60725705782832a2cb22e17c49697948a42a9d03-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+        "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+        "instance_ansible__ansible-8127abbc298cabf04aaa89a478fc5e5e3432a6fc-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+        "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+        "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba"
+      ],
+      "new_tasks": [
+        {
+          "id": "pytest-dev__pytest-10081",
+          "source": "Verified",
+          "repo": "pytest-dev/pytest"
+        },
+        {
+          "id": "django__django-14373",
+          "source": "Verified",
+          "repo": "django/django"
+        },
+        {
+          "id": "pylint-dev__pylint-4970",
+          "source": "Verified",
+          "repo": "pylint-dev/pylint"
+        },
+        {
+          "id": "astropy__astropy-14598",
+          "source": "Verified",
+          "repo": "astropy/astropy"
+        },
+        {
+          "id": "psf__requests-5414",
+          "source": "Verified",
+          "repo": "psf/requests"
+        },
+        {
+          "id": "psf__requests-1142",
+          "source": "Verified",
+          "repo": "psf/requests"
+        },
+        {
+          "id": "sympy__sympy-16886",
+          "source": "Verified",
+          "repo": "sympy/sympy"
+        },
+        {
+          "id": "pallets__flask-5014",
+          "source": "Verified",
+          "repo": "pallets/flask"
+        },
+        {
+          "id": "mwaskom__seaborn-3069",
+          "source": "Verified",
+          "repo": "mwaskom/seaborn"
+        },
+        {
+          "id": "scikit-learn__scikit-learn-14087",
+          "source": "Verified",
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "id": "sphinx-doc__sphinx-9461",
+          "source": "Verified",
+          "repo": "sphinx-doc/sphinx"
+        },
+        {
+          "id": "sphinx-doc__sphinx-9711",
+          "source": "Verified",
+          "repo": "sphinx-doc/sphinx"
+        },
+        {
+          "id": "langchain-ai__langchain-4646",
+          "source": "Poly",
+          "repo": "langchain-ai/langchain"
+        },
+        {
+          "id": "langchain-ai__langchain-5609",
+          "source": "Poly",
+          "repo": "langchain-ai/langchain"
+        },
+        {
+          "id": "keras-team__keras-19863",
+          "source": "Poly",
+          "repo": "keras-team/keras"
+        },
+        {
+          "id": "huggingface__transformers-26752",
+          "source": "Poly",
+          "repo": "huggingface/transformers"
+        },
+        {
+          "id": "yt-dlp__yt-dlp-9862",
+          "source": "Poly",
+          "repo": "yt-dlp/yt-dlp"
+        },
+        {
+          "id": "instance_ansible__ansible-8127abbc298cabf04aaa89a478fc5e5e3432a6fc-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+          "source": "Pro",
+          "repo": "ansible/ansible"
+        },
+        {
+          "id": "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+          "source": "Pro",
+          "repo": "qutebrowser/qutebrowser"
+        },
+        {
+          "id": "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba",
+          "source": "Pro",
+          "repo": "qutebrowser/qutebrowser"
+        }
+      ]
+    }
+  ],
+  "generation_order": [
+    "django__django-10880",
+    "psf__requests-2931",
+    "sphinx-doc__sphinx-8721",
+    "astropy__astropy-13398",
+    "scikit-learn__scikit-learn-26323",
+    "keras-team__keras-19201",
+    "yt-dlp__yt-dlp-5933",
+    "instance_internetarchive__openlibrary-e1e502986a3b003899a8347ac8a7ff7b08cbfc39-v08d8e8889ec945ab821fb156c04c7d2e2810debb",
+    "astropy__astropy-14309",
+    "pylint-dev__pylint-8898",
+    "pydata__xarray-4075",
+    "sympy__sympy-17655",
+    "matplotlib__matplotlib-26208",
+    "Significant-Gravitas__AutoGPT-4652",
+    "langchain-ai__langchain-4579",
+    "instance_internetarchive__openlibrary-910b08570210509f3bcfebf35c093a48243fe754-v0f5aece3601a5b4419f7ccec1dbda2071be28ee4",
+    "instance_internetarchive__openlibrary-60725705782832a2cb22e17c49697948a42a9d03-v298a7a812ceed28c4c18355a091f1b268fe56d86",
+    "instance_ansible__ansible-39bd8b99ec8c6624207bf3556ac7f9626dad9173-v1055803c3a812189a1133297f7f5468579283f86",
+    "pytest-dev__pytest-10081",
+    "django__django-14373",
+    "pylint-dev__pylint-4970",
+    "astropy__astropy-14598",
+    "psf__requests-5414",
+    "psf__requests-1142",
+    "sympy__sympy-16886",
+    "pallets__flask-5014",
+    "mwaskom__seaborn-3069",
+    "scikit-learn__scikit-learn-14087",
+    "sphinx-doc__sphinx-9461",
+    "sphinx-doc__sphinx-9711",
+    "langchain-ai__langchain-4646",
+    "langchain-ai__langchain-5609",
+    "keras-team__keras-19863",
+    "huggingface__transformers-26752",
+    "yt-dlp__yt-dlp-9862",
+    "instance_ansible__ansible-8127abbc298cabf04aaa89a478fc5e5e3432a6fc-v30a923fb5c164d6cd18280c02422f75e611e8fb2",
+    "instance_qutebrowser__qutebrowser-473a15f7908f2bb6d670b0e908ab34a28d8cf7e2-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d",
+    "instance_qutebrowser__qutebrowser-3fd8e12949b8feda401930574facf09dd4180bba"
+  ],
+  "extension_hash": "297a9294d6c79ad5",
+  "n_new_tasks": 38,
+  "n_conditions": 114,
+  "expected_manifest_core_sha256": "0ab9cd81c8ca292bde904a5974be0b8ce0efeeedcc892c5db8ed68fafc689d9f",
+  "expected_manifest_core_info": {
+    "model": "gemini-3.5-flash-lite",
+    "thinking_level": "minimal",
+    "max_output_tokens": 4096,
+    "prompt_version": "v2",
+    "protocol_version": "P1-frozen-fb589c1",
+    "selection_hash": "297a9294d6c79ad5"
+  }
+}

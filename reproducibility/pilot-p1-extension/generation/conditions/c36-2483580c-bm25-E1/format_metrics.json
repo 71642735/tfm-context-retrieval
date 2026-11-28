@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c36-2483580c-bm25-E1",
+  "external_fence_lines": 0,
+  "external_fences_present": false,
+  "fences_and_parseable": false,
+  "fences_union_present": false,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": false,
+  "parse": {
+    "applicable": true,
+    "blocks": 1,
+    "error": null,
+    "parseable": true
+  },
+  "response_sha256": "733466f20d1034d08ff47c3de62a451c20d089baca6c9a1aa9e35f545f8acf1f",
+  "synthetic": false,
+  "wraps_response": false
+}

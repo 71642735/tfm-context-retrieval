@@ -1,0 +1,5 @@
+To implement `__len__` for `Pipeline`, we need to define the `__len__` method in the `Pipeline` class so that it returns the number of steps in the pipeline (similar to how `__getitem__` works).
+
+Since the `Pipeline` class code is not present in the retrieved context chunks (the context only contains isotonic tests, text feature extraction tests, multioutput tests, pretty printing tests, least angle regression tests, validation tests, setup.py, and sample generator), we cannot produce SEARCH/REPLACE blocks for `Pipeline` because we don't have its file contents in the retrieved context. 
+
+Therefore, I cannot generate the correct edit blocks based solely on the provided context.

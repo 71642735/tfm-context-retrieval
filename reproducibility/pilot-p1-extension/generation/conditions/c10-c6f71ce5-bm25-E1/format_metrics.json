@@ -1,0 +1,21 @@
+{
+  "arm": "E1",
+  "cond_id": "c10-c6f71ce5-bm25-E1",
+  "external_fence_lines": 2,
+  "external_fences_present": true,
+  "fences_and_parseable": false,
+  "fences_union_present": true,
+  "inner_fence_lines": 0,
+  "inner_fence_sequences": 0,
+  "inner_fences_present": false,
+  "original_metric_a_present": true,
+  "parse": {
+    "applicable": true,
+    "blocks": 0,
+    "error": "texto fuera de un bloque: 'To fix the issue where passing a boolean weights array to we'",
+    "parseable": false
+  },
+  "response_sha256": "01bd9a291faaf8e1e32f9d42fe99b6f9e1db25f58a5c32067529795fb0048bac",
+  "synthetic": false,
+  "wraps_response": false
+}

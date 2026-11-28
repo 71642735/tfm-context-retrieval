@@ -1,0 +1,11 @@
+FILE: lib/matplotlib/axes/_base.py
+<<<<<<< SEARCH
+        self._children = []
+=======
+        for a in self._children:
+            if hasattr(a, 'axes') and a.axes is self:
+                a.axes = None
+            if hasattr(a, 'figure') and a.figure is self.figure:
+                a.figure = None
+        self._children = []
+>>>>>>> REPLACE

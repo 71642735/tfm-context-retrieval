@@ -1,0 +1,24 @@
+{
+  "applicability": "pending_phase_3B",
+  "attempts": [
+    {
+      "attempt": 1,
+      "detail": "linea 1: texto fuera de un bloque: 'To address the issue where QtWebEngine 5.15.3 causes blank p'",
+      "status": "parse_error"
+    }
+  ],
+  "blocks": [],
+  "category": "model_output_error",
+  "cond_id": "c10-8858e7df-hybrid-E1",
+  "detail": "linea 1: texto fuera de un bloque: 'To address the issue where QtWebEngine 5.15.3 causes blank p'",
+  "diff_sha256": null,
+  "files": [],
+  "model_fault": true,
+  "n_attempts": 1,
+  "recovered_after_retry": false,
+  "resolution": "pending_phase_3B",
+  "response_sha256": "5375c5345371d53c0d5eba5911030e1a12ff42e0862b6377665d1af184360fc1",
+  "stage": "conversion",
+  "status": "parse_error",
+  "synthetic": false
+}

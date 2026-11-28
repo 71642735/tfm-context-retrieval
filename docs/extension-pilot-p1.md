@@ -126,3 +126,114 @@ No se distingue entre variabilidad propia de la tarea (su contexto no incluye el
 4. Las 3 generaciones realizadas se **conservan como resultados experimentales válidos, sin regenerarlas**, con la clasificación del protocolo original; la reanudación continúa con las 111 restantes.
 
 Tests: `tests/test_p1_extension_driver.py` (14, incluidos el registro de partes y el umbral) y `tests/test_p1_extension.py`.
+
+**Estado final de la generación (2026-11-28): completada** (114 condiciones, filtro G aplicado a las 114, `model_version` idéntica a la del piloto en todas). Cifras, contraste con los artefactos y precauciones: `docs/experiment-log.md`; anomalías de salida: TI-009. Siguiente fase: evaluación funcional por rondas de las 54 aplicables, con el protocolo de este documento.
+
+## 8. Evaluación funcional autónoma de las 54 condiciones aplicables (2026-11-28)
+
+Lanzador: `python -B -X utf8 -m pilot_p1.run_extension_eval [--dry-run] [--max-tasks N] [--remove-downloaded]` (reanudable; no llama a Gemini). Pendientes (de `applicability_tables.md`, comprobado con los artefactos): **7 condiciones en la ronda 20 (4 tareas), 12 en la 30 (6 tareas) y 35 en la 50 (15 tareas)**; 25 de las 38 tareas tienen aplicables (las otras 13 no necesitan imagen).
+Reutiliza el adaptador oficial validado (Verified; PolyBench con el lanzador de compatibilidad; Pro con captura del log), el orden de rondas y tareas agrupadas por repositorio, guarda cada intento (también los fallidos por infraestructura, `__intentoNN_fallido.json`) y el progreso tras cada evaluación,
+no repite resultados con clasificación y marca `apply_undetermined` como **indeterminado** (no es un fallo funcional concluyente). Termina el 2026-12-01 a las 23:59 (hora local). Salidas en `pilot_p1_runs/p1_extension_functional/` (`NN_eval_auto/` y `_logs/`).
+- **Control de espacio:** ≥ 3 GB libres en `C:` para evaluar; para descargar una imagen que no está en Podman, ≥ 3 GB nuevos disponibles = hueco libre dentro del disco virtual de Podman (`ext4.vhdx` menos lo usado por dentro) + lo que `C:` tiene sobre el margen de 3 GB. Se detiene con Podman caído, espacio insuficiente o 3 errores de infraestructura seguidos.
+- **Imágenes:** por defecto no se elimina ninguna. `--remove-downloaded` (autorizado) elimina solo las descargadas por el lanzador, con `podman rmi` sin `-f` (sin `prune`, volúmenes ni otros recursos), tras registrar su id y digests en `_logs/image_registry.json` (conservado entre reanudaciones), cuando todas las condiciones de las tareas del grupo de repositorio están clasificadas y guardadas; nunca las presentes en el primer lanzamiento (`launcher_state.json`).
+- **Primera tarea real (validación):** `psf__requests-2931` (Verified, ronda 20), condición `c01-2f48e580-bm25-E1`: `not_resolved` con aplicación acreditada, 64,7 s; descargó una imagen (≈ 1,24 GB de `C:`). Evidencias: `pilot_p1_runs/p1_extension_functional/01_eval_auto/c01-2f48e580-bm25-E1.json` y su carpeta `logs/` (informe oficial). **Tras ella quedan 53 evaluaciones pendientes en 24 tareas: 6 en la ronda 20, 12 en la 30 y 35 en la 50** (acumuladas 6, 18 y 53; con la ya hecha, 7 / 19 / 54).
+- **Reintentos, parada y reanudación:** un error de infraestructura se reintenta de inmediato (pausa de 20 s; nuevo `run_label` `-xNN`); 3 fallos seguidos, Podman caído, espacio insuficiente o un error inesperado detienen el lanzador sin perder nada (el motivo queda en `_logs/driver.jsonl` y `progress.json`); la fecha límite lo detiene con `deadline`. Al relanzar el mismo comando se reintenta solo lo que quedó sin clasificar. La autorización de `--remove-downloaded` (2026-11-28) cubre exclusivamente lo descrito arriba.
+- **Tests:** `tests/test_p1_extension_eval.py` (16, con adaptador, Podman y disco falsos): superados (2026-11-28).
+
+**Incidencia del primer lanzamiento nocturno (2026-11-28, 00:28 UTC).** Tras completar `astropy__astropy-13398` (`c03-c0ecedb8-bm25-E1`: `not_resolved`, aplicación acreditada, 108 s; registro guardado en `02_eval_auto/`), `podman images` falló (`podman no responde`) y el lanzador se detuvo con `error`: la máquina de Podman había dejado de responder (`Cannot connect to Podman`; **causa no demostrada**: según el usuario, Podman 6.0.2 avisaba de incompatibilidad con WSL 2.7.3.0, por lo que se actualizó a **WSL 3.0.5.0** (kernel 6.18.58.1-1; Podman sigue en 6.0.2) y se reiniciaron WSL y Podman; después `podman images` y `docker.from_env().ping()` responden. No se ha comprobado que esa fuera la causa y otras siguen siendo posibles, como en TI-008). El resultado no se perdió, pero la imagen de Astropy no llegó a registrarse en `image_registry.json`. **Correcciones:** las consultas de solo lectura a Podman (`podman info`, `podman images`) se reintentan con espera (10/30/60 s y 15/45 s) antes de darlas por caídas; un fallo persistente antes de una tarea detiene el lanzador con salida 3 (no 1); un fallo tras evaluar una tarea no pierde el resultado y la imagen se registra al reanudar (`reconcile_registry`: referencia determinista de Verified/Poly, no protegida y sin registro; nunca una imagen presente al primer lanzamiento). La recuperación de la máquina de Podman sigue siendo manual (`wsl --terminate podman-machine-default; wsl --shutdown; podman machine start`). Tests: 21 en `tests/test_p1_extension_eval.py`.
+
+**Correcciones tras TI-010 (2026-11-28).** El error de infraestructura de un runner de Poly/Pro incluye ahora la última línea de su stderr; la salida de cada runner se guarda por intento (`runner_<condición>__xNN.txt`, sin sobrescribir); y el lanzador hace **una** comprobación al inicio de que un contenedor arranca por el SDK de Docker (`start_check_ok`; si falla, se detiene con salida 3). Verificación real tras el arreglo: comprobación inicial correcta, imagen de Astropy eliminada (rc 0; registrada con id y digests), y la tarea `keras-team__keras-19201` evaluada (3 condiciones). Tests: 25 en `tests/test_p1_extension_eval.py`. Quedan **49 evaluaciones pendientes**: 2 en la ronda 20, 12 en la 30 y 35 en la 50.
+
+## 9. Cierre de la extensión: resultados finales y auditoría (2026-11-28)
+
+**Estado: las 73 condiciones previstas (aplicables según el filtro G) han sido evaluadas y auditadas; no queda ninguna pendiente.** Fuente de las cifras: `python -B -X utf8 -m pilot_p1.final_table --sample pooled --by-round` y la auditoría de solo lectura `reproducibility/pilot-p1/audit_extension_final.py` (salida en `extension-final-audit.txt`; una fila por condición en `extension-pooled-results.csv`). No se modificó ningún código, parche ni resultado, y no hubo llamadas a modelos en el cierre.
+
+### 9.1 Denominadores (se citan siempre con el denominador)
+
+| Denominador | Original | Ampliación | Total | Qué es |
+|---|---|---|---|---|
+| **Generadas** | 36 | 114 | **150** | 50 tareas × 3 estrategias, una generación por condición |
+| **Aplicables según G** (evaluadas) | 19 | 54 | **73** | superan el filtro local `git apply --check` y pasan al evaluador oficial |
+| **Con estado de aplicación concluyente** | 19 | 53 | **72** | `resolved` + `not_resolved` + `evaluator_apply_failed`; excluye `apply_undetermined` |
+| **Aplicadas oficialmente** | 19 | 50 | **69** | `resolved` + `not_resolved` (el evaluador oficial aplicó el parche) |
+
+Resultado de las 73: **23 `resolved`, 46 `not_resolved`, 3 `evaluator_apply_failed`, 1 `apply_undetermined`**; `apply_status`: 69 `applied`, 3 `not_applied`, 1 `unknown`. La tabla de `final_table` agrupa en «No concluyentes» (4) las 3 rechazadas por el evaluador y la 1 indeterminada; **no son lo mismo** y se distinguen aquí.
+
+### 9.2 Resultados por segmento (recuentos)
+
+| Segmento | Generadas | Aplicables G | `resolved` | `not_resolved` | `evaluator_apply_failed` | `apply_undetermined` |
+|---|---|---|---|---|---|---|
+| **Total** | 150 | 73 | 23 | 46 | 3 | 1 |
+| Muestra original (12 tareas) | 36 | 19 | 7 | 12 | 0 | 0 |
+| Ampliación (38 tareas) | 114 | 54 | 16 | 34 | 3 | 1 |
+| BM25 | 50 | 28 | 10 | 17 | 1 | 0 |
+| Hybrid | 50 | 23 | 5 | 16 | 1 | 1 |
+| Semantic | 50 | 22 | 8 | 13 | 1 | 0 |
+| Verified | 87 | 35 | 18 | 17 | 0 | 0 |
+| Poly | 36 | 22 | 5 | 14 | 3 | 0 |
+| Pro | 27 | 16 | 0 | 15 | 0 | 1 |
+| Ronda 20 (8 tareas nuevas) | 24 | 7 | 0 | 4 | 3 | 0 |
+| Ronda 30 (10 tareas nuevas) | 30 | 12 | 4 | 7 | 0 | 1 |
+| Ronda 50 (20 tareas nuevas) | 60 | 35 | 12 | 23 | 0 | 0 |
+
+Ampliación por estrategia (aplicables): BM25 21 (7 `resolved`), Hybrid 17 (3), Semantic 16 (6). Los desgloses por benchmark × estrategia y las tablas acumuladas por ronda (12 originales + nuevas) están en la salida de `final_table --sample pooled --by-round`; las rondas de esta tabla cuentan **solo las tareas nuevas** de cada ronda.
+
+### 9.3 Tasas de resolución (`resolved` / denominador)
+
+| Segmento | `resolved` | / generadas | / aplicables G (evaluadas) | / concluyentes | / aplicadas oficialmente |
+|---|---|---|---|---|---|
+| **Total** | 23 | 15,3 % (150) | 31,5 % (73) | 31,9 % (72) | 33,3 % (69) |
+| Original | 7 | 19,4 % (36) | 36,8 % (19) | 36,8 % (19) | 36,8 % (19) |
+| Ampliación | 16 | 14,0 % (114) | 29,6 % (54) | 30,2 % (53) | 32,0 % (50) |
+| BM25 | 10 | 20,0 % (50) | 35,7 % (28) | 35,7 % (28) | 37,0 % (27) |
+| Hybrid | 5 | 10,0 % (50) | 21,7 % (23) | 22,7 % (22) | 23,8 % (21) |
+| Semantic | 8 | 16,0 % (50) | 36,4 % (22) | 36,4 % (22) | 38,1 % (21) |
+| Verified | 18 | 20,7 % (87) | 51,4 % (35) | 51,4 % (35) | 51,4 % (35) |
+| Poly | 5 | 13,9 % (36) | 22,7 % (22) | 22,7 % (22) | 26,3 % (19) |
+| Pro | 0 | 0,0 % (27) | 0,0 % (16) | 0,0 % (15) | 0,0 % (15) |
+| Ronda 20 | 0 | 0,0 % (24) | 0,0 % (7) | 0,0 % (7) | 0,0 % (4) |
+| Ronda 30 | 4 | 13,3 % (30) | 33,3 % (12) | 36,4 % (11) | 36,4 % (11) |
+| Ronda 50 | 12 | 20,0 % (60) | 34,3 % (35) | 34,3 % (35) | 34,3 % (35) |
+
+Aplicabilidad (G) sobre las generadas: BM25 28/50, Hybrid 23/50, Semantic 22/50; Verified 35/87, Poly 22/36, Pro 16/27.
+
+### 9.4 Auditoría final (solo lectura)
+
+- **Cobertura:** 73 aplicables, 73 con registro clasificado, 0 pendientes, 73 `cond_id` y 73 `run_label` distintos; ninguna condición de la ampliación tiene más de un registro clasificado.
+- **Consistencia:** 0 inconsistencias entre el registro final, `outcome_reported`, `apply_status` y la evidencia de aplicación (el SHA-256 de la evidencia coincide con `applicability.json` en las 72 con evidencia de aplicación).
+- **Trazabilidad:** para las 73, el SHA-256 del parche en disco coincide con `applicability.json` y existe `generation.json`.
+- **Evidencias:** ninguna ausente en las 54 de la ampliación (carpeta de logs del intento y, en Poly y Pro, `runner_*.txt`). Fuente de la evidencia de aplicación: 35 informes de SWE-bench, 22 de SWE-PolyBench, 15 del log de contenedor de Pro y 1 vacía (la indeterminada).
+
+### 9.5 Incidencias técnicas
+
+- **9 intentos fallidos de infraestructura, en 5 condiciones; las 5 acabaron clasificadas** (ninguna condición terminó en error de infraestructura; cada intento conserva su fichero `__intentoNN_fallido.json` y su `runner_*.txt`):
+
+  | Condición | Intentos | Causa |
+  |---|---|---|
+  | `c05-66b5a685` (keras-19201, Poly, ronda 20) | 3 | los contenedores no arrancaban tras actualizar WSL (controlador `pids` de cgroups), TI-010 |
+  | `c06` (yt-dlp-5933, ronda 20), `c13` (AutoGPT-4652) y `c14` (langchain-4579), Poly, ronda 30 las dos últimas | 1 cada una | `requests.exceptions.ConnectionError` (`RemoteDisconnected`) en el runner, que descarga la imagen por el SDK de Docker; el reintento inmediato funcionó (causa de red/API no demostrada) |
+  | `c15-f0faed4d` (OpenLibrary-910b0857, Pro, ronda 30) | 3 | la imagen no se descargaba; causa real descubierta con la precarga por la CLI: rango subuid/subgid insuficiente, TI-012 |
+- **`evaluator_apply_failed` ×3** (las 3 condiciones de `keras-19201`, Poly, ronda 20): el evaluador oficial rechazó el parche. **Hipótesis respaldada, no demostrada como causa:** conflicto con el test patch (el parche del modelo repite en `distribution_lib_test.py` el cambio del test patch, que PolyBench aplica antes); coincide con la misma condición del experimento original (`docs/downstream-patch-diagnostics.md` §16.5). No se conserva la salida literal del evaluador.
+- **`apply_undetermined` ×1** (`c15-f0faed4d-hybrid-E1`, Pro): **se mantiene como indeterminada**; el log de contenedor no acredita la aplicación del parche ni quedó la salida de los tests. No se reclasifica como fallo funcional, queda fuera de las 72 concluyentes y no cuenta en ningún numerador de resolución.
+- **Espacio y almacenamiento:** `C:` se agotó durante la descarga de `langchain-5609` (imagen de 10,4 GB) y la VM quedó en solo lectura; se recuperó con la limpieza de Windows y el reinicio de WSL (TI-013). Se eliminaron las 9 imágenes de Verified (22,7 GB estimados dentro de la VM, referencias y digests guardados) y, al cierre, la imagen sobrante de `langchain-5609`: **el lanzador solo había quitado una de sus dos etiquetas** (`polybench_python_…`) porque la imagen se descargó en un lanzamiento anterior; se eliminó por el propio lanzador (`--remove-downloaded`, `rc=0`, id `d8bdb57e94db`, registrado en `image_registry.json`: 28 entradas, 28 eliminadas, 0 pendientes). Se conservaron las imágenes del Nivel 2 y `hello` hasta el cierre (el Nivel 2 se eliminó después, ver TI-013; queda `hello`); no se compactó el disco virtual ni se cambió el margen de 3 GB.
+
+### 9.6 Cambios de configuración del entorno durante la evaluación
+
+El resultado de cada condición clasificada se obtuvo con la configuración vigente en ese momento y **ninguna condición clasificada se repitió**:
+1. WSL 2.7.3.0 → **3.0.5.0** (kernel 6.6.114.1 → 6.18.58.1) el 2026-11-28; Podman 6.0.2 sin cambios.
+2. **`pids_limit = 0`** en la VM (TI-010): los contenedores de evaluación no tienen límite de procesos.
+3. **`/etc/subuid` y `/etc/subgid`** de `user`: `524288:1000000` → `524288:4294443007` (TI-012); copias y reversión documentadas.
+4. **Lanzador** (solo `pilot_p1/run_extension_eval.py` y sus tests): precarga por la CLI de Podman de las imágenes de Poly y Pro, con 3 intentos y salida real guardada, comprobación de espacio y registro para la eliminación segura; comprobación inicial de arranque de contenedores; captura del stderr de los runners. No se cambiaron evaluadores oficiales, parches, prompts ni criterios.
+
+### 9.7 Limitaciones metodológicas
+
+- **Aplicabilidad local ≠ aplicación oficial ≠ resolución:** el filtro G es local; 3 de las 73 aplicables fueron rechazadas por el evaluador y 1 quedó indeterminada. Las tasas dependen del denominador (§9.3).
+- **Una generación por condición**, un modelo ligero (Gemini 3.5 Flash-Lite), 10 chunks, sin exploración autónoma ni bucle de retroalimentación; el mismo identificador de modelo no garantiza un servicio idéntico en el tiempo.
+- **Sin atribución causal al formato:** el aumento de aplicabilidad frente al experimento original (6,0 % → 48,7 %) y las diferencias entre estrategias, benchmarks y rondas son **descriptivos** en este apartado (los contrastes pareados exploratorios posteriores —McNemar exacto, bootstrap y Holm— y el diagnóstico de las causas son análisis **posteriores y exploratorios, no prerregistrados y ajenos al diseño experimental original**; están en `docs/experiment-log.md` y `docs/downstream-patch-diagnostics.md` §17); el número de condiciones evaluadas varía por estrategia (28/23/22) y por benchmark, y Pro (16) y Poly (22) tienen muestras pequeñas.
+- **Rondas anidadas:** las filas por ronda cuentan solo las tareas nuevas de cada ronda; las tablas acumuladas están en `final_table --by-round`.
+- **Entorno:** `:latest` es mutable (el digest registrado es la referencia); el entorno cambió durante la ejecución (§9.6); Pro depende de que el log de contenedor acredite la aplicación (15 de 16).
+- **Reproducibilidad:** `pilot_p1_runs/` no está versionado (la evidencia local se conserva sin modificar). La copia anonimizada (generación y evaluación funcional de la ampliación: 1290 ficheros, 12 MB, con sha256 de originales y publicados) está en `reproducibility/pilot-p1-extension/` (`ANONIMIZACION.md`); el CSV y la auditoría, en `reproducibility/pilot-p1/`.
+
+### 9.8 Pendiente para cerrar el trabajo experimental
+
+Hacer commit (la evidencia anonimizada ya está preparada en `reproducibility/pilot-p1-extension/`) y fusionar la rama `pilot-p1-functional-closure`, e incorporar a la memoria las tablas, los pies de figura con las definiciones de denominador (§9.1) y las limitaciones (§9.7). No quedan evaluaciones ni generaciones pendientes.

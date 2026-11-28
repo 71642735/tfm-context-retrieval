@@ -1259,3 +1259,150 @@ Además, la muestra no es necesariamente representativa
 y algunas tareas pertenecen al mismo repositorio.
 
 Por ello, los resultados deben interpretarse con cautela.
+
+
+## Análisis estadístico de la evaluación downstream: McNemar exacto
+
+### ¿Cuál es el objetivo del TFM y qué papel tiene la evaluación downstream?
+
+El objetivo es evaluar estrategias de recuperación de contexto
+(BM25, UniXcoder y RRF) bajo condiciones controladas. No se
+pretende construir un agente de programación completo.
+
+La generación de parches es una tarea descendente de comprobación:
+permite observar si el contexto recuperado sirve para producir
+un parche aplicable y, en su caso, funcional.
+
+### ¿Qué análisis estadístico se hace sobre la evaluación downstream?
+
+El mismo marco que en la recuperación: las mismas 50 tareas como
+unidad de análisis, comparaciones pareadas entre las tres estrategias,
+bootstrap pareado de 10.000 remuestreos con semilla 42, intervalos
+de confianza del 95 %, corrección de Holm y nivel de significación 0,05.
+
+La única adaptación es utilizar McNemar exacto en lugar de Wilcoxon.
+
+### ¿Por qué no se utiliza Wilcoxon en la evaluación downstream?
+
+Porque los resultados son binarios: cada condición se aplica o no,
+se resuelve o no. Las diferencias entre dos estrategias en una tarea
+solo pueden valer -1, 0 o +1, y Wilcoxon necesita diferencias con
+magnitud y orden. Para dos resultados binarios sobre las mismas
+tareas, la prueba pareada adecuada es McNemar.
+
+### ¿Qué es la prueba de McNemar?
+
+Es una prueba pareada para comparar dos proporciones de un resultado
+binario medido sobre las mismas unidades (aquí, las tareas).
+Contrasta si hay más tareas en las que gana una estrategia que
+tareas en las que gana la otra.
+
+### ¿Qué son los pares discordantes?
+
+Son las tareas en las que una estrategia tiene éxito y la otra no.
+Las tareas en las que ambas tienen éxito o ambas fracasan
+(concordantes) no aportan información al contraste.
+
+En nuestras tablas, las victorias y las derrotas son los pares
+discordantes a favor de cada estrategia, y los empates son las
+tareas concordantes.
+
+### ¿Por qué se utiliza la versión exacta de McNemar?
+
+Porque hay pocos eventos (23 resoluciones de 150 condiciones) y
+pocos pares discordantes, y la aproximación asintótica no sería fiable.
+
+La versión exacta usa directamente la distribución binomial sobre los
+pares discordantes, con probabilidad 0,5 bajo la hipótesis nula, y
+da un p-valor bilateral sin aproximaciones.
+
+### ¿Qué ocurre si no hay pares discordantes?
+
+No hay información para distinguir las estrategias: las dos tienen
+el mismo resultado en todas las tareas. En ese caso se registra
+p = 1 y la diferencia es cero.
+
+### ¿Por qué un contraste puede no ser significativo aunque una estrategia gane siempre?
+
+Porque con pocos pares discordantes el p-valor mínimo alcanzable es
+grande. Por ejemplo, con 5 pares discordantes, todos a favor de la
+misma estrategia, el menor p exacto posible es 0,0625, por encima
+de 0,05. Es un problema de potencia, no de corrección del método.
+
+### ¿Por qué se mantiene el bootstrap?
+
+Porque McNemar da un p-valor, pero no la magnitud de la diferencia.
+El bootstrap pareado de tareas estima la diferencia de proporciones
+y su intervalo de confianza del 95 %, igual que se hizo con el F1.
+
+### ¿Un intervalo bootstrap que sale [0, 0] significa que no hay incertidumbre?
+
+No. Con cero eventos, ningún remuestreo contiene eventos y el
+intervalo sale degenerado, pero eso no implica certeza. Con pocas
+tareas (por ejemplo, 9 en Pro) la incertidumbre es grande.
+
+### ¿Por qué se mantiene la corrección de Holm y cómo se agrupan los contrastes?
+
+Porque se realizan varios contrastes y Holm controla la probabilidad
+de al menos un falso positivo sin ser tan conservador como Bonferroni.
+
+Se separan familias: los 3 contrastes de resolución (criterio
+primario), los 6 de aplicabilidad local y aplicación oficial
+(secundarios) y, para comparar el experimento original con
+SEARCH/REPLACE, una familia de 12 contrastes. Además se informa
+Holm sobre los 9 contrastes entre estrategias, como en el análisis
+de recuperación.
+
+### ¿Hay diferencias significativas entre estrategias en la evaluación downstream?
+
+No tras Holm. La mayor diferencia en resolución es BM25 frente a RRF
+(5 tareas a favor de BM25 y ninguna a favor de RRF), con p exacto
+0,0625 y p ajustado 0,188. Con tan pocos discordantes, el análisis
+tiene baja potencia y no demuestra equivalencia entre estrategias.
+
+### ¿Se puede afirmar que SEARCH/REPLACE mejora al experimento original?
+
+La aplicabilidad y, en BM25 y UniXcoder, la resolución son mayores
+con SEARCH/REPLACE y las diferencias son significativas, pero no se
+puede atribuir la mejora al formato de salida.
+
+Entre ambos procedimientos cambian a la vez el prompt, el formato y
+su conversión a diff, el filtro de aplicación, los fines de línea del
+enunciado, el momento de la generación y el entorno. El contexto
+recuperado, en cambio, es idéntico condición a condición.
+
+### ¿Qué diferencia hay entre ausencia de resolución confirmada y fallo funcional demostrado?
+
+Una condición con resultado indeterminado, o rechazada por el
+evaluador, no tiene una resolución ni una aplicación confirmadas,
+pero eso no demuestra que el parche fallara funcionalmente.
+
+Por eso se cuenta como ausencia de confirmación y se hace un
+análisis de sensibilidad que comprueba que las conclusiones
+no cambian.
+
+### ¿Demuestra el análisis que mejor recuperación causa mejor resolución?
+
+No. La relación entre las métricas de recuperación a K = 10 y los
+resultados es descriptiva y exploratoria. Hay más resoluciones cuando
+la recuperación incluye parte del contexto relevante, pero se mezclan
+estrategias, benchmarks y dificultad de las tareas.
+
+### ¿Por qué no se han utilizado otras pruebas (Cochran Q, Friedman, regresión logística)?
+
+Para mantener la coherencia con el análisis de recuperación ya
+incorporado y porque, con tan pocos pares discordantes, no añadirían
+información. Se prefirió un análisis sencillo, interpretable y por pares.
+
+### ¿Qué limitaciones tiene este análisis?
+
+- Baja potencia estadística y carácter exploratorio, no prerregistrado.
+- Independencia entre tareas aproximada: hay hasta 3 tareas por
+  repositorio y no se modela esa agrupación.
+- Los resultados condicionados a la aplicabilidad no son muestras
+  equivalentes entre estrategias.
+- No se puede verificar que los 10 fragmentos de los prompts coincidan
+  exactamente con las clasificaciones usadas para las métricas.
+- No se conoce el efecto individual de las restricciones del diseño
+  (modelo ligero, K = 10, una sola generación, sin exploración del
+  repositorio, sin recuperación iterativa ni autocorrección).

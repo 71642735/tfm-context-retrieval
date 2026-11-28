@@ -14,7 +14,7 @@ comprobación; lo que no, figura en «Información no recuperable».
 | Python `.venv-polybench` | 3.11.9 (instalación por usuario; el intérprete base se perdió y se reinstaló, TI-006). Paquetes: `reproducibility/pilot-p1/requirements-venv-polybench-py3.11.9.txt` |
 | Git | 2.52.0.windows.1 |
 | Podman | 6.0.2 (cliente y API 6.0.2); máquina `podman-machine-default`: proveedor WSL, **rootless**, 4 CPU, **2048 MiB de RAM**, disco de 100 GB, runtime `crun 1.28`, kernel de la VM `6.6.114.1-microsoft-standard-WSL2` |
-| WSL | 2.7.3.0 (kernel 6.6.114.1-1; WSLg 1.0.73) |
+| WSL | 2.7.3.0 (kernel 6.6.114.1-1; WSLg 1.0.73) hasta el 2026-11-28; **desde esa fecha 3.0.5.0** (kernel 6.18.58.1-1; WSLg 1.0.79), con Podman sin cambios (6.0.2). Todas las evaluaciones anteriores se ejecutaron con 2.7.3.0; las de la ampliación posteriores a la actualización, con 3.0.5.0 |
 | SDK Docker sobre Podman | `docker` 7.2.0 vía las tuberías `\\.\pipe\docker_engine` y `\\.\pipe\podman-machine-default`; `podman machine start` avisa de que el reenvío de la API Docker puede no estar disponible, y en la práctica la tubería existía y `docker.from_env().ping()` funcionó |
 
 Los dos ficheros de dependencias son un **registro** (`pip freeze --all`) del entorno donde se ejecutó, no una resolución nueva. El `.venv`
@@ -116,7 +116,8 @@ leen). Con `--check-doc` compara con la tabla de `docs/experiment-log.md` (exit 
 - Dependencias locales no versionadas: `repos/` (el filtro G aplica `git apply --check` sobre copias de los repositorios), `cache/` (índices semánticos), la caché de
   ContextBench de Hugging Face y `external/`.
 - `logs/run_evaluation`, `logs/polybench`, `logs/probench`, `logs/validation` y `logs/verified-*.txt` (experimento principal; 75 ficheros, 2,2 MB) no están versionados;
-  el piloto no los usa.
+  el piloto no los usa. **Los citados en la auditoría del experimento original** (`logs/polybench`, `logs/probench`, `logs/run_evaluation`: 70 ficheros) tienen copia anonimizada en
+  `reproducibility/original-audit/logs-originales/` (`ANONIMIZACION_LOGS_SHA256.txt`); `logs/validation` y `logs/verified-*.txt` siguen sin versionar. Licencias y redistribución: `reproducibility/LICENCIAS-Y-REDISTRIBUCION.md`.
 
 ## 10. Información no recuperable y limitaciones que permanecen
 
@@ -147,3 +148,24 @@ mientras que `orchestrator.py` ejecuta el piloto real: solo E1, 36 condiciones, 
 
 Además, en `tests/` (41 tests) `test_retrieval_metrics` falla al importar `contextbench` si no se define `PYTHONPATH=external/ContextBench` (`docs/commands.md`); el comando
 correcto es `python -m unittest discover -s tests` desde la raíz. Los tests del piloto actual (adaptador 24, lanzador 7, tabla 5, generación 6) pasan.
+
+## 12. Reevaluaciones de la auditoría del experimento original (2026-11-28)
+
+Reproduce las dos reevaluaciones aisladas de `keras-team__keras-19201`/semantic y `pytest-dev__pytest-5809`/BM25 (resultados e interpretación: `docs/downstream-patch-diagnostics.md` §16; evidencia y hashes: `reproducibility/original-audit/`). Se ejecutan **desde la raíz**, con las imágenes ya presentes (no se descargan), Podman operativo y sin API de Gemini. Ninguna escribe en `results/` ni en `logs/`; las salidas van a carpetas nuevas de `pilot_p1_runs/` (ignorada por Git), que no deben existir antes.
+
+1. **Manifiesto previo:** `python -B -X utf8 reproducibility/original-audit/scripts/manifest_originales.py` guarda el SHA-256 de los originales (logs de PolyBench y SWE-bench, `patch.diff`, `downstream_results_final.jsonl`) en las dos carpetas nuevas; el mismo script con `--verificar` comprueba que no han cambiado.
+2. **Keras (PolyBench, lanzador de compatibilidad de P1, TI-007):**
+
+   ```
+   .venv-polybench\Scripts\python.exe -X utf8 p1_polybench_launcher.py --instance-id keras-team__keras-19201 --patch-path logs\downstream\keras-team__keras-19201\semantic\patch.diff --work-dir pilot_p1_runs\original_recheck_keras19201\work
+   ```
+
+   Se ejecutó con el directorio de trabajo en `pilot_p1_runs\original_recheck_keras19201\cwd` y rutas absolutas, para que `run_logs_python/` y `result.json` del evaluador no se creen en la raíz. Imagen: `ghcr.io/timesler/swe-polybench.eval.x86_64.keras-team__keras-19201` (4,14 GB). Resultado esperado: `patch_applied=false`, `generation=true`, `resolved=false`.
+3. **Pytest (SWE-bench Verified, adaptador de P1 con los logs redirigidos a la carpeta nueva):** `python -B -X utf8 reproducibility/original-audit/scripts/reeval_pytest5809.py`. Usa `read_text` del `patch.diff` definitivo (el mismo tratamiento que el pipeline original) y `OfficialAdapter._run_verified`. Imagen: `swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5809` (2,73 GB). Resultado esperado: `resolved=true`, `patch_successfully_applied=true`.
+4. **Comprobación:** `manifest_originales.py --verificar` (0 ficheros modificados) y `podman ps -a` sin contenedores. Espacio necesario: ≈10 MB en disco por evidencia, más la imagen si no estuviera.
+
+**Anonimización.** La copia publicable sustituye únicamente el usuario de Windows en rutas absolutas (6 ficheros de texto); los parches, predicciones e informes oficiales no se tocan. `ANONIMIZACION_SHA256.txt` lista el hash del original y del publicado de cada fichero; `dataset.csv` (datos del benchmark) no se publica y solo consta su hash. Los scripts de `scripts/` son una **reconstrucción equivalente con rutas relativas** de los que se ejecutaron desde un directorio temporal; no forman parte del código del pipeline. De la forma publicada solo se ha ejecutado `manifest_originales.py --verificar` (resultado: 21 originales, 0 modificados) y se ha comprobado la sintaxis de ambos; `reeval_pytest5809.py` y el modo de creación no se han vuelto a ejecutar (la reevaluación real se hizo con el script temporal equivalente).
+
+## 12b. Auditoría final de la extensión y datos por condición (2026-11-28)
+
+`reproducibility/pilot-p1/extension-pooled-results.csv` (150 filas, una por condición; generado con `python -B -X utf8 -m pilot_p1.final_table --sample pooled --csv reproducibility/pilot-p1/extension-pooled-results.csv`) y la auditoría de solo lectura `reproducibility/pilot-p1/audit_extension_final.py` (salida: `extension-final-audit.txt`; se ejecuta desde la raíz con `.venv`: cobertura, duplicados, consistencia de estados, SHA-256 parche ↔ `applicability.json`, evidencia en disco y desgloses). Necesita `pilot_p1_runs/` (local); la tabla `final_table --sample pooled --by-round` es la fuente de las cifras de `docs/extension-pilot-p1.md` §9. Ninguno escribe en `results/`, `logs/` ni `pilot_p1_runs/` y ninguno llama a evaluadores o modelos. El script se escribió en la sesión de cierre con rutas relativas; su salida guardada es la de esa ejecución.

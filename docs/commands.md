@@ -17,6 +17,16 @@ python -m src.evaluation.statistical_analysis --output-dir $env:TEMP\stats_check
 python -m unittest tests.test_statistical_analysis
 La segunda orden escribe en otro directorio para comparar ejecuciones sin tocar results/tables/.
 
+Análisis pareado de la evaluación downstream (McNemar exacto; solo lee resultados existentes y escribe results/tables/downstream-*; no toca el análisis de recuperación):
+python -m src.evaluation.downstream_paired_analysis
+python -m unittest tests.test_downstream_paired_analysis
+
+Diagnóstico descriptivo de SEARCH/REPLACE (solo lectura; escribe results/tables/p1-diagnosis-*; necesita pilot_p1_runs/ y la caché local de Hugging Face, sin red):
+python -m src.evaluation.search_replace_diagnosis
+python -m unittest tests.test_search_replace_diagnosis
+python -m src.evaluation.review_dossiers --out <directorio>      (dossiers por tarea para la revisión individual; regenerables)
+python -m unittest tests.test_review_dossiers
+
 Piloto P1, fase 3B.2 (adaptador del evaluador oficial; solo pruebas con mocks, no ejecuta evaluaciones ni red; entorno original activado):
 python -m unittest tests.test_p1_official_adapter
 python -m unittest discover -s pilot_p1/tests -t .
@@ -49,3 +59,7 @@ python -m pilot_p1.final_table --sample pooled --by-round   # original, ampliaci
 Generación autónoma y reanudable de la ampliación (114 condiciones; definir antes `GEMINI_API_KEY` o `GOOGLE_API_KEY` en la sesión; ver `docs/extension-pilot-p1.md`, apartado 7):
 python -B -X utf8 -m pilot_p1.run_extension
 python -B -X utf8 -m pilot_p1.final_table --sample pooled --applicability --by-round   # tablas de aplicabilidad (tras la generación y el filtro G)
+
+Evaluación funcional autónoma y reanudable de las 54 condiciones aplicables de la ampliación (ver `docs/extension-pilot-p1.md`, apartado 8):
+python -B -X utf8 -m pilot_p1.run_extension_eval --dry-run   # solo informa de pendientes, espacio y Podman
+python -B -X utf8 -m pilot_p1.run_extension_eval --remove-downloaded   # ejecucion completa; elimina solo las imagenes que descarga el propio lanzador

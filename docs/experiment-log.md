@@ -2509,3 +2509,175 @@ Autorizadas las 114 generaciones y el gasto, se hizo un commit de la preparació
 ### Ampliación: incidencia de las 3 primeras generaciones y correcciones (2026-11-28)
 
 Lanzada la ejecución con la clave, se generaron las 3 condiciones de `django__django-10880` (bm25: `MAX_TOKENS`, 4.092 tokens de texto libre; hybrid: `MAX_TOKENS`, sin texto; semantic: `STOP`, 12 tokens, sin texto; aviso del SDK por partes `function_call`; razonamiento 0) y el lanzador se detuvo por un criterio de prueba demasiado estricto. Diagnóstico solo con artefactos (sin nuevas llamadas): comportamiento del modelo, no del lanzador ni de la configuración (mismo cliente, parámetros, prompt y `model_version` que el piloto); el cliente descartaba las partes no textuales. Corregido sin tocar la petición: registro de partes de la respuesta, validación técnica de la prueba, umbral de control del 40 % desde 10 condiciones (no excluye resultados). Las 3 generaciones se conservan sin regenerar; su evidencia de partes no se registró y no es recuperable sin repetir la llamada (no autorizada). Detalle en `docs/extension-pilot-p1.md`.
+
+### Ampliación a 50 tareas: generación y aplicabilidad completadas (2026-11-28)
+
+Ejecución autónoma (`pilot_p1.run_extension`) de las 114 condiciones de las 38 tareas nuevas (run `pilot_p1_runs/p1_run_extension_50`), con conversión y filtro G; la muestra original de 12 tareas permanece cerrada y se informa por separado. **Pendiente: la evaluación funcional de las 54 condiciones aplicables.**
+
+| Conjunto | Generaciones | Aplicables (filtro G local) | No aplicables |
+|---|---|---|---|
+| Piloto original (12 tareas) | 36 | 19 (52,8 %) | 17 |
+| Ampliación (38 tareas) | 114 | 54 (47,4 %) | 60 |
+| **Total SEARCH/REPLACE (50 tareas)** | **150** | **73 (48,7 %)** | **77** |
+
+**Contraste de las cifras con los artefactos** (`generation.json`, `applicability.json`, `conversion.json` y `p1_extension_logs/`): coinciden 36/19, 114/54, 150/73/77 y los porcentajes; **846.520 tokens** (entrada 775.755, salida 70.765, razonamiento 0; la estimación previa era ≈ 913 k: −7 % en total, pero la salida real superó en un 34 % la estimada, 70,8 k frente a ≈ 53 k); **`model_version` `gemini-3.5-flash-lite` en las 114** (la misma que declaró el piloto); 0 `generation_failed.json`; 54 aplicables = 54 evaluaciones funcionales pendientes. **Matices que no figuran en «sin fallos de ejecución» (no son discrepancias numéricas):**
+- 10 condiciones necesitaron más de un intento de API (reintentos de errores transitorios 429/503 resueltos dentro de la política del protocolo).
+- Anomalías de salida conservadas sin repetir ni excluir: **14 `empty_response` (12,3 %)** y **4 `MAX_TOKENS` (3,5 %)** (15 sin respuesta útil en total, 13,2 %), frente a 1/36 (2,8 %) y 0/36 en el piloto. De las 111 condiciones con partes registradas, 103 partes son de texto y 3 de `function_call`; las 3 primeras condiciones (`django-10880`) no tienen partes registradas (TI-009). El umbral de control del 40 % no se activó.
+- Causas de las 60 no aplicables según `conversion.json` (**descriptivo y preliminar; el análisis causal queda pendiente**): `parse_error` 41, `search_not_found` 17, `empty_diff` 2; todas con categoría `model_output_error`.
+- Línea base de la comparación: 9/150 parches originales (unified diff) aplicables = 6,0 %.
+- El desglose de aplicabilidad por estrategia, benchmark y ronda está generado (`pilot_p1_runs/p1_extension_logs/applicability_tables.md`) pero **aún no se ha auditado**.
+
+**Precauciones de interpretación:**
+1. **No atribuir causalmente al formato SEARCH/REPLACE** el incremento de aplicabilidad del 6,0 % al 48,7 %: los procedimientos de comprobación y los momentos de ejecución difieren.
+2. Aplicabilidad local (`git apply --check`) y resolución funcional son cosas distintas; solo la segunda se mide con los evaluadores oficiales.
+3. La misma `model_version` declarada **no garantiza** que el servicio haya permanecido internamente inalterado (la ampliación se generó ≈ 2 semanas después del piloto).
+4. Las generaciones anómalas se conservan, sin repetirlas ni excluirlas.
+5. Las condiciones experimentales no se modifican tras observar los resultados.
+
+### Ampliación: lanzador de evaluación funcional y primera tarea real (2026-11-28)
+
+Preparado `pilot_p1/run_extension_eval.py` (autónomo, reanudable, control de `C:` y del hueco interno del disco virtual de Podman, registro de imágenes con id y digests, eliminación opcional solo de las descargadas por él). Pendientes confirmados contra `applicability_tables.md`: 7 / 12 / 35 condiciones por ronda (54; acumuladas 7, 19, 54). Primera tarea real, `psf__requests-2931` (ronda 20): `c01-2f48e580-bm25-E1` → `not_resolved`, aplicación acreditada, 64,7 s, imagen descargada de 1,24 GB (de 8,88 a 7,64 GB libres). Sin llamadas a Gemini; resultados y evidencias en `pilot_p1_runs/p1_extension_functional/`.
+
+### Ampliación: primer lanzamiento nocturno de la evaluación funcional, detenido por caída de Podman (2026-11-28)
+
+Evaluadas 2 de las 54 condiciones (`c01-2f48e580-bm25-E1` de `psf__requests-2931` y `c03-c0ecedb8-bm25-E1` de `astropy__astropy-13398`: ambas `not_resolved` con aplicación acreditada, 64,7 s y 108 s). Tras la segunda, `podman images` falló y el lanzador se detuvo; Podman seguía sin responder al diagnosticar. Resultados y registros guardados; la imagen de `requests-2931` se había registrado y eliminado correctamente (id y digests antes del `rmi`) y la de Astropy no se registró. Corregido con reintentos limitados de las consultas de solo lectura y reconciliación del registro al reanudar (detalle en `docs/extension-pilot-p1.md`, apartado 8). Pendiente: recuperar Podman y relanzar (52 condiciones).
+
+Actualización (2026-11-28): WSL actualizado de 2.7.3.0 a 3.0.5.0 (Podman 6.0.2 sin cambios) por un aviso de incompatibilidad notificado por el usuario; Podman responde y quedan 52 condiciones pendientes (5 en la ronda 20, 12 en la 30 y 35 en la 50). La causa de la caída no está demostrada.
+
+### Ampliación: infraestructura restablecida y tarea `keras-19201` evaluada (2026-11-28)
+
+Causa y arreglo de los contenedores que no arrancaban tras WSL 3.0.5.0 en TI-010 (`pids_limit = 0` en la VM; reversión documentada). Evaluadas con el lanzador corregido las 3 condiciones aplicables de `keras-team__keras-19201` (ronda 20): las tres `evaluator_apply_failed` (`patch_applied=False`, `generation=True`, rechazo efectivo del parche por el evaluador oficial, a pesar de ser aplicables en el filtro G local). El parche del modelo modifica `keras/backend/jax/distribution_lib_test.py`, el mismo fichero que el test patch, que PolyBench aplica antes; es coherente con un conflicto entre ambos, pero no se ha verificado con la salida del evaluador. Se conservan los 3 intentos fallidos previos de infraestructura (contenedor residual). Quedan 49 evaluaciones pendientes.
+
+### Auditoría de validez del experimento downstream original y reevaluaciones aisladas (2026-11-28)
+
+**Auditoría (solo lectura; cerrada).** Se revisaron los diagnósticos, los logs oficiales y el código de evaluación para decidir si las correcciones de P1 afectaban a los resultados originales (141 `invalid_patch`, 7 `not_resolved`, 2 `resolved`). Detalle, tablas y estados (demostrado / hipótesis / pendiente): `docs/downstream-patch-diagnostics.md` §16. Conclusión: **no cambia ninguna cifra**; sí cambia la lectura de los 7: **6 aplicados oficialmente sin resolver y 1 localmente aplicable pero rechazado por el evaluador oficial**. Desglose completo: 141 no aplicables localmente · 1 rechazado por el evaluador oficial · 6 aplicados oficialmente sin resolver · 2 resueltos.
+
+**Reevaluaciones aisladas (una ejecución cada una; sin llamadas a Gemini, sin descargar imágenes, sin regenerar ni modificar parches).**
+
+| Condición | Resultado oficial | Evidencia |
+|---|---|---|
+| `pytest-dev__pytest-5809` / BM25, parche **definitivo** conservado (el evaluado en octubre era otra versión del fichero, distinta solo en el número de línea de un hunk) | `resolved`; aplicado, 33 s | sha256 disco `e1586692…13a1`, LF `bb21d212…1e38`; `report.json` y logs en `reproducibility/original-audit/pytest-5809-bm25/` |
+| `keras-team__keras-19201` / semantic, parche original | `not_resolved`; **no aplicado** (`patch_applied=false`, `generation=true`) | sha256 disco `373bdabc…b8c5`, LF `bf87352a…7a0e`; `reproducibility/original-audit/keras-19201-semantic/` |
+
+**Trazabilidad.** Antes de ejecutar se guardó un manifiesto SHA-256 de 21 ficheros originales (logs de PolyBench y SWE-bench, `patch.diff`, `downstream_results_final.jsonl`); después se verificó que **ninguno cambió**. Las ejecuciones escribieron solo en `pilot_p1_runs/original_recheck_keras19201/` y `…_pytest5809/` (locales, sin versionar); la copia anonimizada con hashes está en `reproducibility/original-audit/`. No quedaron contenedores. **Tablas, figuras y scripts del pipeline no se han modificado**; lo que debe actualizarse en la memoria está en §16.2 del documento de diagnóstico. El efecto de `response.strip()` sobre las respuestas antes de guardarlas **sigue sin cuantificarse**.
+
+Incidencia asociada: `docs/technical-issues.md` TI-011. Procedimiento: `docs/reproducibility-pilot-p1.md` §12. No se abre S1 ni se hacen más reevaluaciones del experimento original; se vuelve al bloqueo de OpenLibrary de la ampliación de P1.
+
+### Ampliación: bloqueo de OpenLibrary-910b0857 y precarga de imágenes por la CLI (2026-11-28)
+
+`c15-f0faed4d-bm25-E1` (ronda 30) fallaba por infraestructura (3 intentos, 01:05–01:08 UTC): el evaluador de Pro no obtenía la imagen y el error de descarga del SDK no se registraba. El lanzador precarga ahora las imágenes de Poly y Pro con `podman pull` (3 intentos, salida real guardada, espacio comprobado, registro y eliminación segura conservados); detalle y tests en `docs/technical-issues.md` TI-012. Primera comprobación real con c15: la precarga muestra la causa real, que es independiente del SDK: `unpacking failed … insufficient UIDs or GIDs available in user namespace (requested 120012366)` (rango subuid de la VM de 1 000 000). El lanzador se detuvo (salida 3) tras 3 intentos sin consumir intentos de evaluación y sin dejar imagen parcial; pendiente de autorización cambiar la configuración de la VM. No se ha modificado ningún parche, evaluador, resultado ni criterio; sin llamadas a Gemini.
+
+### Cierre de la extensión P1: 73 condiciones evaluadas y auditadas (2026-11-28)
+
+La evaluación funcional de la ampliación terminó (7 tareas finales: 14 `not_resolved` y 3 `resolved`) y se hizo una auditoría final de solo lectura: **73 condiciones aplicables (G), 73 con resultado, 0 pendientes, sin duplicados, inconsistencias, evidencias ausentes ni fallos de trazabilidad** (parche en disco ↔ `applicability.json` ↔ evidencia). Resultado global: **23 `resolved`, 46 `not_resolved`, 3 `evaluator_apply_failed` (keras-19201; conflicto con el test patch solo como hipótesis) y 1 `apply_undetermined` (se mantiene indeterminada)**; denominadores 150 generadas, 73 aplicables, 72 con aplicación concluyente y 69 aplicadas oficialmente (tasas de resolución: 15,3 %, 31,5 %, 31,9 % y 33,3 %). Desgloses por estrategia, benchmark, muestra y ronda, incidencias (9 intentos fallidos de infraestructura en 5 condiciones, todas clasificadas), cambios de entorno y limitaciones: `docs/extension-pilot-p1.md` §9. Datos: `reproducibility/pilot-p1/extension-pooled-results.csv`, `audit_extension_final.py` y `extension-final-audit.txt`.
+
+**Imagen sobrante de `langchain-5609` eliminada.** Tras comprobar que sus 3 condiciones (`c31-3b71ff81`) estaban clasificadas con evidencia guardada y que no quedaban pendientes, el lanzador (`--remove-downloaded`, sin evaluar nada) eliminó `ghcr.io/…/langchain-ai__langchain-5609:latest` (`rc=0`, 10,4 GB, id `d8bdb57e94db`, digest `sha256:9a50d3a9…`); el lanzador solo había quitado antes la etiqueta `polybench_python_…`. Registro de imágenes: 28 entradas, 28 eliminadas. Las imágenes del Nivel 2 y `hello` se conservaron en ese momento (el Nivel 2 se eliminó después, ver TI-013; queda `hello`); sin compactar el disco virtual ni modificar código, parches o resultados.
+
+**Evidencia publicable de la ampliación preparada (2026-11-28).** `reproducibility/pilot-p1-extension/`: 1290 ficheros (114 generaciones, 54 evaluaciones y sus logs; 12 MB), anonimizada con el criterio de la muestra original (solo el usuario de Windows en 105 ficheros de texto; parches, respuestas, prompts, informes y `dataset.csv` tal cual) y con `ANONIMIZACION_SHA256.txt` (0 discrepancias). Sin credenciales ni datos del autor; cobertura de las 54 condiciones y coherencia con el CSV y con las cifras auditadas comprobadas. Originales intactos; sin commit.
+
+**Imágenes del Nivel 2 eliminadas (2026-11-28).** Con 0 condiciones pendientes y los resultados conservados, se eliminaron las 7 imágenes restantes (10 referencias, `rc=0`, sin `-f` ni `prune`); queda `hello`. IDs, digests y tamaños en `_logs/ti013_nivel2_antes_de_eliminar.json`. Dentro de la VM se liberaron 17,27 GiB (usado 21,27 → 4,00 GiB); `C:` libre sin cambios (4,41 GiB) porque el disco virtual no se compactó. Detalle en `docs/technical-issues.md` TI-013.
+
+## Análisis pareado de la evaluación downstream: estrategias y procedimiento (2026-11-28)
+
+**Alcance.** Complemento del análisis de recuperación del 24 de noviembre, con su misma metodología general. Contrasta si la aplicabilidad local, la aplicación oficial y la resolución difieren entre BM25, UniXcoder y RRF, y compara el experimento original con SEARCH/REPLACE (mismas 150 condiciones). El objeto principal del TFM sigue siendo la recuperación de contexto; la tarea descendente es una comprobación bajo condiciones controladas, no un agente de programación (`docs/pendientes-memoria-entrega3.md`). No repite experimentos, no ejecuta modelos y solo lee resultados existentes; **no repite ni modifica el análisis de recuperación** (`retrieval-paired-tests*.csv` y `statistical_analysis.py` quedan intactos; SHA-256 comprobados antes y después).
+
+**Carácter exploratorio.** No prerregistrado: los recuentos descriptivos se conocían antes de fijar el diseño. Los IC no están ajustados por multiplicidad.
+
+**Metodología.**
+
+- Unidad de análisis: la tarea (50 tareas pareadas en cada contraste), con las 3 estrategias como bloque. Criterios, sobre las **150 condiciones generadas**: **resolución** (`resolved`; primario); **aplicabilidad local** (el parche supera el filtro local) y **aplicación oficial** (`resolved` o `not_resolved`: el evaluador oficial aplicó el parche) como secundarios. Denominadores: 150 generadas, 73 aplicables según el filtro local, 72 con aplicación concluyente y 69 aplicadas oficialmente.
+- **Única adaptación respecto al 24 de noviembre: McNemar exacto en lugar de Wilcoxon**, porque los resultados son binarios (0/1 por tarea y estrategia). Es la prueba exacta bilateral sobre los **pares discordantes** (tareas en que una estrategia tiene éxito y la otra no): binomial con p = 0,5; las tareas concordantes no aportan información. **Si no hay pares discordantes se registra p = 1.** La columna `p_min_exact` da el menor p alcanzable con ese número de discordantes (2·0,5^n) y documenta la potencia.
+- Diferencia de proporciones A − B por tarea, con IC 95 % por bootstrap pareado (10.000 remuestreos de tareas, `numpy.random.default_rng(42)`, percentil 2,5–97,5, mismas funciones que el análisis de recuperación) y V/D/E = tareas en que A gana / pierde / empata (victorias y derrotas son los pares discordantes).
+- Pares y orden como en el análisis de recuperación: BM25–UniXcoder, BM25–RRF, RRF–UniXcoder. Holm y α = 0,05.
+- **Familias de contrastes para Holm.** (a) *Estrategias:* familia **primaria** de los 3 contrastes de resolución (m = 3) y familia **secundaria** de los 6 de aplicabilidad local y aplicación oficial (m = 6); la columna `p_holm_all9` aplica Holm sobre los 9, la convención de «familia completa» del 24 de noviembre, como comprobación conservadora. Separar el criterio primario evita que se penalice por contrastes secundarios. (b) *Procedimiento (original frente a SEARCH/REPLACE):* una única familia de 12 contrastes (3 criterios × [3 McNemar exactos por estrategia + 1 contraste global por tarea]).
+- **Original frente a SEARCH/REPLACE, respetando la agrupación por tarea.** Las 3 condiciones de una tarea no son independientes, así que no se aplica McNemar sobre las 150 condiciones agrupadas. Por estrategia se usa McNemar exacto (una condición por tarea y estrategia: 50 pares independientes entre tareas). El contraste global trabaja a nivel de tarea: la diferencia de proporciones de éxito por tarea (SEARCH/REPLACE − original, en tercios) con media, IC bootstrap de tareas, V/D/E por tarea y **Wilcoxon** (como el 24 de noviembre). Para el original, la aplicación oficial sigue la auditoría: aplicadas = `resolved` o `not_resolved` salvo `keras-19201`/semantic (rechazada por el evaluador).
+- **Condición indeterminada** (`apply_undetermined`, OpenLibrary-910b0857, RRF): cuenta como **ausencia de aplicación y de resolución confirmadas, no como fallo funcional demostrado**. Sensibilidad en 4 escenarios: principal (0/0); aplicada y no resuelta (resultado comunicado por el evaluador); tarea excluida (n = 49); cota superior (aplicada y resuelta, no observada).
+- **Sensibilidad de Pro (original):** las 2 condiciones de Pro del original (aplicación oficial inferida, no acreditada) se reanalizan como aplicadas (principal) y como no aplicadas.
+- **Descriptivos por benchmark e IC:** razones con IC por bootstrap de **tareas** (las condiciones de una tarea se remuestrean juntas); no se usan IC de Wilson como si las 150 condiciones fueran independientes.
+- **Relación recuperación–resultados:** descriptiva y exploratoria, sin contrastes ni p-valores: F1 a K = 10 (fichero y línea, como el 24 de noviembre) por grupo de resultado y por estrato F1 = 0 / F1 > 0, con IC bootstrap de tareas.
+- **Identidad del contexto.** Antes de comparar procedimientos se comparó, condición a condición, el contexto proporcionado al modelo: **el bloque de contexto recuperado es idéntico en las 150 condiciones** (10 fragmentos en todas), igual que el preámbulo; las instrucciones difieren en las 150 por diseño; el enunciado de la incidencia es idéntico en 42 y difiere solo en caracteres CR en las otras 108 (36 tareas; los prompts originales los conservan y los de SEARCH/REPLACE no).
+- Implementación: `src/evaluation/downstream_paired_analysis.py`, que importa `holm_adjust`, `bootstrap_indices`, `bootstrap_ci` y `wilcoxon_test` de `statistical_analysis.py`; pruebas: `tests/test_downstream_paired_analysis.py` (25). Salidas nuevas: `results/tables/downstream-paired-tests.csv`, `downstream-sensitivity-indeterminate.csv`, `downstream-procedure-comparison.csv`, `downstream-procedure-sensitivity.csv`, `downstream-by-benchmark.csv`, `downstream-retrieval-relation-groups.csv`, `downstream-retrieval-relation-strata.csv`, `downstream-context-identity.csv` y `downstream-paired-tests-meta.json` (semilla, parámetros, SHA-256 de las entradas, familias, limitaciones y versiones). Comandos en `docs/commands.md`.
+
+**Resultados: estrategias.** Proporción sobre las 50 tareas por estrategia (cada tarea aporta una condición): resolución BM25 0,20 (10/50), UniXcoder 0,16 (8/50), RRF 0,10 (5/50); aplicabilidad local BM25 0,56, UniXcoder 0,44, RRF 0,46; aplicación oficial BM25 0,54, UniXcoder 0,42, RRF 0,42. Δ = diferencia de proporciones (A − B); V/D/E por tarea; Holm por familia (m = 3 para la resolución, m = 6 para los secundarios).
+
+| Criterio | Comparación (A vs B) | Δ (A−B) | IC 95 % | V/D/E | p bruto | p Holm (familia) | p Holm (9) |
+|---|---|---|---|---|---|---|---|
+| resolución | BM25 vs UniXcoder | +0,04 | [−0,08; +0,16] | 6/4/40 | 0,754 | 0,906 | 1,000 |
+| resolución | BM25 vs RRF | +0,10 | [+0,02; +0,20] | 5/0/45 | 0,0625 | 0,188 | 0,563 |
+| resolución | RRF vs UniXcoder | −0,06 | [−0,16; +0,04] | 2/5/43 | 0,453 | 0,906 | 1,000 |
+| aplic. local | BM25 vs UniXcoder | +0,12 | [−0,04; +0,28] | 12/6/32 | 0,238 | 1,000 | 1,000 |
+| aplic. local | BM25 vs RRF | +0,10 | [−0,02; +0,24] | 8/3/39 | 0,227 | 1,000 | 1,000 |
+| aplic. local | RRF vs UniXcoder | +0,02 | [−0,12; +0,18] | 8/7/35 | 1,000 | 1,000 | 1,000 |
+| aplic. oficial | BM25 vs UniXcoder | +0,12 | [−0,04; +0,28] | 12/6/32 | 0,238 | 1,000 | 1,000 |
+| aplic. oficial | BM25 vs RRF | +0,12 | [0,00; +0,26] | 9/3/38 | 0,146 | 0,876 | 1,000 |
+| aplic. oficial | RRF vs UniXcoder | 0,00 | [−0,16; +0,16] | 8/8/34 | 1,000 | 1,000 | 1,000 |
+
+- **Ningún contraste alcanza significación tras Holm** (menor p ajustado: 0,188). El IC sin ajustar excluye el cero solo para BM25 frente a RRF en la resolución (Δ = +0,10; 5 victorias, 0 derrotas); sin corregir su p exacto es 0,0625, el **mínimo alcanzable con 5 discordantes**, de modo que ese contraste no podía ser significativo ni siquiera sin corrección.
+- **Baja potencia.** Solo 14 de las 50 tareas se resuelven con alguna estrategia y 36 con ninguna (no aportan información a los contrastes); los discordantes de la resolución son 10, 5 y 7 (`p_min_exact` 0,002, 0,0625 y 0,0156). Un resultado no significativo no demuestra equivalencia.
+- **Sensibilidad de la condición indeterminada.** En los 4 escenarios no cambia la significación de ningún contraste y no invierte ninguna diferencia no nula. Solo se mueven los p de los contrastes con RRF: en la resolución, BM25 frente a RRF pasa de 0,0625 (principal, aplicada-no-resuelta y excluida) a 0,219 en la cota superior; en la aplicación oficial, BM25 frente a RRF pasa de 0,146 a 0,227 si se cuenta como aplicada. La conclusión (sin diferencias demostradas entre estrategias) es robusta a este tratamiento.
+
+**Resultados: original frente a SEARCH/REPLACE (150 condiciones emparejadas, mismo contexto).** Proporciones sobre las 50 tareas por estrategia; «global» = proporción sobre las 150 condiciones, con la tarea como unidad (diferencia de proporciones por tarea; V/D/E por tarea). Holm sobre la familia de 12.
+
+| Criterio | Alcance | Original | SEARCH/REPLACE | Δ (SR−orig.) | IC 95 % | V/D/E | Prueba | p bruto | p Holm |
+|---|---|---|---|---|---|---|---|---|---|
+| resolución | BM25 | 0,04 | 0,20 | +0,16 | [+0,06; +0,28] | 9/1/40 | McNemar | 0,0215 | 0,043 |
+| resolución | UniXcoder | 0,00 | 0,16 | +0,16 | [+0,06; +0,26] | 8/0/42 | McNemar | 0,0078 | 0,023 |
+| resolución | RRF | 0,00 | 0,10 | +0,10 | [+0,02; +0,18] | 5/0/45 | McNemar | 0,0625 | 0,0625 |
+| resolución | global | 0,013 | 0,153 | +0,140 | [+0,067; +0,220] | 14/1/35 | Wilcoxon | 0,0013 | 0,0053 |
+| aplic. local | BM25 | 0,06 | 0,56 | +0,50 | [+0,36; +0,64] | 25/0/25 | McNemar | 6·10⁻⁸ | 7·10⁻⁷ |
+| aplic. local | UniXcoder | 0,04 | 0,44 | +0,40 | [+0,26; +0,54] | 20/0/30 | McNemar | 2·10⁻⁶ | 2·10⁻⁵ |
+| aplic. local | RRF | 0,08 | 0,46 | +0,38 | [+0,24; +0,52] | 20/1/29 | McNemar | 2·10⁻⁵ | 1,3·10⁻⁴ |
+| aplic. local | global | 0,060 | 0,487 | +0,427 | [+0,327; +0,527] | 35/1/14 | Wilcoxon | 2·10⁻⁷ | 2·10⁻⁶ |
+| aplic. oficial | BM25 | 0,06 | 0,54 | +0,48 | [+0,34; +0,62] | 24/0/26 | McNemar | 1·10⁻⁷ | 1,3·10⁻⁶ |
+| aplic. oficial | UniXcoder | 0,02 | 0,42 | +0,40 | [+0,26; +0,54] | 20/0/30 | McNemar | 2·10⁻⁶ | 2·10⁻⁵ |
+| aplic. oficial | RRF | 0,08 | 0,42 | +0,34 | [+0,20; +0,48] | 18/1/31 | McNemar | 8·10⁻⁵ | 3,8·10⁻⁴ |
+| aplic. oficial | global | 0,053 | 0,460 | +0,407 | [+0,307; +0,507] | 34/1/15 | Wilcoxon | 3·10⁻⁷ | 2,5·10⁻⁶ |
+
+- **La mejora de la aplicabilidad es grande y muy consistente en las tres estrategias** (casi todas las discordancias a favor de SEARCH/REPLACE). En la resolución es significativa tras Holm para BM25, UniXcoder y el contraste global, y no para RRF (5 discordantes: p mínimo 0,0625).
+- **No se atribuye al formato de salida.** La comparación mide el efecto conjunto del cambio de procedimiento: prompt (instrucciones nuevas), formato SEARCH/REPLACE con conversión determinista a diff en lugar de un diff escrito por el modelo, filtro de aplicación (G en lugar del `git apply --check` original), caracteres CR del enunciado en 36 tareas, momento de la generación y entorno. No existe un brazo que cambie solo el formato.
+- **Sensibilidad de Pro (original).** Si las 2 condiciones de Pro del original (aplicación oficial inferida) se tratan como no aplicadas, la aplicación oficial del original en RRF baja de 0,08 a 0,04 (Δ de +0,34 a +0,38) y la global de 0,053 a 0,040 (Δ de +0,407 a +0,420); no cambia la significación de ningún contraste.
+
+**Resultados descriptivos por benchmark** (SEARCH/REPLACE; original entre paréntesis). IC 95 % de la resolución sobre lo generado por bootstrap de tareas. El nº de tareas es distinto (29, 12, 9) y cada benchmark tiene su evaluador: no se comparan entre sí.
+
+| Benchmark | Tareas / generadas | Aplicables locales | Aplicadas oficialmente | Resueltas | Resueltas / generadas (IC 95 %) | Resueltas / aplicadas oficialmente |
+|---|---|---|---|---|---|---|
+| Verified | 29 / 87 | 35 (6) | 35 (6) | 18 (2) | 0,207 [0,092; 0,333] (0,023) | 0,514 |
+| Poly | 12 / 36 | 22 (1) | 19 (0) | 5 (0) | 0,139 [0,056; 0,222] (0,000) | 0,263 |
+| Pro | 9 / 27 | 16 (2) | 15 (2) | 0 (0) | 0,000 [0,000; 0,000] (0,000) | 0,000 |
+| **Total** | 50 / 150 | 73 (9) | 69 (8) | 23 (2) | 0,153 [0,080; 0,240] (0,013) | 0,333 |
+
+Un IC bootstrap **degenerado** con cero eventos (Pro: [0; 0]) **no significa ausencia de incertidumbre**: refleja que ningún remuestreo de las 9 tareas contiene un evento; con una muestra tan pequeña la incertidumbre es grande. Las proporciones condicionadas (resueltas / aplicadas) tienen denominadores distintos entre estrategias y no son muestras directamente comparables.
+
+**Resultados exploratorios: recuperación y resultados descendentes** (SEARCH/REPLACE, 150 condiciones agrupadas por tarea; F1 a K = 10; descriptivo, sin contrastes). Media de F1 en los grupos «sí» / «no» y diferencia con IC bootstrap de tareas:
+
+| Resultado | F1 fichero (sí / no) | Δ [IC 95 %] | F1 línea (sí / no) | Δ [IC 95 %] |
+|---|---|---|---|---|
+| resuelta (23 / 127) | 0,306 / 0,191 | +0,115 [0,000; +0,225] | 0,213 / 0,083 | +0,130 [+0,044; +0,206] |
+| aplicable local (73 / 77) | 0,262 / 0,159 | +0,103 [+0,015; +0,189] | 0,178 / 0,032 | +0,145 [+0,079; +0,213] |
+| aplicada oficialmente (69 / 81) | 0,247 / 0,176 | +0,071 [−0,016; +0,158] | 0,161 / 0,054 | +0,107 [+0,034; +0,181] |
+
+Por estratos: a nivel de línea, resolvieron 3 de 78 condiciones con F1 = 0 (0,038) y 20 de 72 con F1 > 0 (0,278); la aplicación oficial fue 0,218 (17/78) y 0,722 (52/72). A nivel de fichero, la resolución fue 0,040 (2/50) con F1 = 0 y 0,210 (21/100) con F1 > 0. Los resultados son más frecuentes cuando la recuperación incluye parte del contexto relevante, pero **la asociación no es causal**: se mezclan estrategias, benchmarks y dificultad de las tareas, y las tablas por estrategia (`downstream-retrieval-relation-*.csv`) son aún más pequeñas.
+
+**Limitaciones.**
+
+- **No se puede verificar** que los 10 fragmentos de cada prompt sean exactamente los 10 primeros de la clasificación utilizada para calcular las métricas de recuperación: las clasificaciones no se conservaron. Solo se verifica que el contexto es idéntico entre ambos procedimientos y que hay 10 fragmentos en cada prompt.
+- Las 50 tareas proceden de 20 repositorios (hasta 3 por repositorio): la independencia entre tareas es **aproximada** y no se modela la agrupación por repositorio (un bootstrap por clúster con 20 repositorios desiguales sería inestable).
+- **Baja potencia** (pocos pares discordantes, `p_min_exact`) y carácter exploratorio y no prerregistrado; los IC no están ajustados por multiplicidad.
+- Los resultados sobre las 150 condiciones generadas y los condicionados a la aplicabilidad (73, 72, 69) no son muestras equivalentes; los segundos solo se describen, con sus denominadores.
+- La condición indeterminada y las 3 rechazadas por el evaluador (`keras-19201`) cuentan como **ausencia de resolución y de aplicación confirmadas**, no como fallo funcional demostrado; la sensibilidad no cambia las conclusiones.
+- El contraste original frente a SEARCH/REPLACE es no causal (cambios simultáneos de procedimiento y entorno), y la aplicación oficial de 2 condiciones de Pro del original se infiere pero no está acreditada.
+- La relación entre recuperación y resultados es descriptiva y exploratoria; el contexto es el mismo para ambos procedimientos, pero no se conoce el efecto individual de las restricciones del diseño (modelo ligero, K = 10, una sola generación, sin exploración, sin recuperación iterativa ni autocorrección).
+
+## Diagnóstico descriptivo de SEARCH/REPLACE: causas observables (2026-11-28)
+
+**Alcance y carácter.** Diagnóstico de solo lectura sobre las 150 condiciones SEARCH/REPLACE, con evidencias existentes; **exploratorio, post hoc, no prerregistrado y ajeno al diseño experimental original**; sin evaluaciones, modelos ni inferencia, y sin tocar resultados ni el análisis estadístico del 24 de noviembre y del 28 de noviembre. Metodología (categorías fijadas antes de contar, niveles verificada / plausible / indeterminada, excluyentes y no excluyentes), tablas, ejemplos y limitaciones: `docs/downstream-patch-diagnostics.md` §17. Código `src/evaluation/search_replace_diagnosis.py` (21 pruebas) y tablas `results/tables/p1-diagnosis-*`.
+
+**Resultados principales (denominadores entre paréntesis).**
+- **Las 77 no aplicables fallan durante la conversión de SEARCH/REPLACE a diff, no durante `git apply`** (hecho verificado: en ninguna se llegó a ejecutar `git apply`). Causas registradas: `parse_error` 52 (prosa antes o fuera de los bloques 35, respuesta vacía 15 —sin texto; 3 con una parte `function_call` que la petición no solicitaba (no declara herramientas)—, truncada 1, otro formato 1), `search_not_found` 21 (dos ausencias distintas: el texto SEARCH no está en el contexto proporcionado al modelo en los 21 y tampoco en el fichero del repositorio, contrastado con `git show`: en 18 ni normalizando espacios y en 3 solo salvo espacios; el fichero existe en los 21), `empty_diff` 3 y `ambiguous_match` 1. Las etiquetas `model_output_error`/`model_fault` del protocolo no demuestran por sí solas la causa.
+- **Las 46 aplicadas y no resueltas** (12 de la muestra original: Verified 4, Poly 4, Pro 4; 34 de la ampliación: Verified 13, Poly 10, Pro 11; esto corrige una cifra de la planificación previa): resultado observable de los tests, ningún F2P pasa 38, todos los F2P pasan con regresión P2P 3, sin resultados por test 5; regresión P2P en 7 (independiente de los F2P). La interpretación es plausible en 22 (13 con la zona correcta y lógica incorrecta o incompleta; 9 con contexto sin la zona de la referencia) e indeterminada en 24. No se atribuye ningún fallo a la recuperación solo por su F1.
+- **Casos especiales:** las 3 rechazadas (`keras-19201`) añaden en el fichero de test exactamente líneas del test patch (conflicto con el test patch: hipótesis respaldada, no demostrada); la condición indeterminada (`c15-f0faed4d-hybrid-E1`) sigue indeterminada (sin `git apply -v` en el log y error de recolección en la tarea); las 3 resueltas con F1 de línea nulo editan las mismas líneas que la referencia sin que el contexto las cubra (el F1, de ContextBench, y las líneas del parche de referencia son referencias distintas); de las 5 no resueltas con F1 de línea ≥ 0,3 (umbral operativo, no validado), 4 tienen el contexto con la zona de la referencia y un parche distinto; en Pro no hay resoluciones (0 de 16) y los campos `interface` y `requirements` del benchmark no estaban en ningún prompt.
+- **Implicaciones sin atribución causal:** no se midió el efecto individual de las restricciones del diseño (modelo ligero, K = 10, una generación, sin exploración dinámica, sin recuperación iterativa, sin autocorrección con los tests); el objetivo del TFM sigue siendo evaluar estrategias de recuperación de contexto, no construir un agente completo.
+
+**Revisión individual de las 46 aplicadas y no resueltas (2026-11-28).** Revisión cualitativa y exploratoria (post hoc, no prerregistrada, ajena al diseño original) de cada condición, hecha por un asistente de IA, sin validación independiente ni acuerdo entre revisores. Tabla `results/tables/p1-diagnosis-review.csv`, módulo `src/evaluation/review_dossiers.py` (7 pruebas) y resultados en `docs/downstream-patch-diagnostics.md` §17.8: localización correcta 10, parcial 18, otra zona 18; tipo incompleta 16, alternativa que no resuelve 16, lógica incorrecta 11, ajena 3; contexto aparentemente suficiente 16, insuficiente para la zona 12, indeterminado 18; 13 de Pro esperan símbolos o firmas nuevos (no explícitos en el enunciado en 10; inferibles del contexto, sin demostrarlo, en 4; presentes en el `interface` de Pro, omitido del prompt, en 6); 7 regresiones P2P. Las 22 interpretaciones plausibles previas se confirman (15) o se matizan (7), ninguna se contradice.
+
+**Cruce descriptivo de incompletas y alternativas (2026-11-28).** Recuento exploratorio de las 32 condiciones (16 y 16) a partir de `p1-diagnosis-review.csv`, sin tabla nueva ni contrastes (`docs/downstream-patch-diagnostics.md` §17.9). Las 13 condiciones de Pro con símbolos nuevos están todas entre ellas (9 incompletas y 4 alternativas); el contexto «insuficiente para la zona» se concentra en las alternativas (9 de 16) y 7 incompletas tienen contexto aparentemente suficiente. No se atribuye causalidad.

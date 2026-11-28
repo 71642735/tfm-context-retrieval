@@ -1,0 +1,9 @@
+scenario,criterion,scope,n_tasks,n_conditions,prop_search_replace,prop_original,mean_diff,ci95_low,ci95_high,wins_search_replace,wins_original,ties,n_discordant,p_min_exact,test,test_method,statistic,p_raw,p_holm,significant_holm,same_significance_as_principal
+pro_inferida_aplicada (principal),official,BM25,50,50,0.54,0.06,0.48,0.34,0.62,24,0,26,24,1.1920928955078125e-07,mcnemar_exact,exact,,1.1920928955078125e-07,1.3113021850585938e-06,True,True
+pro_inferida_aplicada (principal),official,UniXcoder,50,50,0.42,0.02,0.4,0.26,0.54,20,0,30,20,1.9073486328125e-06,mcnemar_exact,exact,,1.9073486328125e-06,1.52587890625e-05,True,True
+pro_inferida_aplicada (principal),official,RRF,50,50,0.42,0.08,0.34,0.2,0.48,18,1,31,19,3.814697265625e-06,mcnemar_exact,exact,,7.62939453125e-05,0.0003814697265625,True,True
+pro_inferida_aplicada (principal),official,global,50,150,0.46,0.05333333333333334,0.4066666666667,0.30666666666672,0.5066666666667,34,1,15,35,,wilcoxon_task_level,asymptotic,7.0,2.767935793343051e-07,2.491142214008746e-06,True,True
+pro_inferida_no_aplicada,official,BM25,50,50,0.54,0.06,0.48,0.34,0.62,24,0,26,24,1.1920928955078125e-07,mcnemar_exact,exact,,1.1920928955078125e-07,1.3113021850585938e-06,True,True
+pro_inferida_no_aplicada,official,UniXcoder,50,50,0.42,0.02,0.4,0.26,0.54,20,0,30,20,1.9073486328125e-06,mcnemar_exact,exact,,1.9073486328125e-06,1.52587890625e-05,True,True
+pro_inferida_no_aplicada,official,RRF,50,50,0.42,0.04,0.38,0.24,0.52,19,0,31,19,3.814697265625e-06,mcnemar_exact,exact,,3.814697265625e-06,2.288818359375e-05,True,True
+pro_inferida_no_aplicada,official,global,50,150,0.46,0.04,0.4200000000000199,0.32666666666662003,0.52000000000004,34,0,16,34,,wilcoxon_task_level,asymptotic,0.0,2.3141142725066166e-07,2.0827028452559548e-06,True,True

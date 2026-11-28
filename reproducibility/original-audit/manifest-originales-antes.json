@@ -1,0 +1,105 @@
+{
+ "created_utc": "2026-11-28T01:22:20.860865+00:00",
+ "patches": {
+  "keras_19201_semantic": {
+   "path": "logs\\downstream\\keras-team__keras-19201\\semantic\\patch.diff",
+   "sha256_disk": "373bdabcca19f006f64bf3663fa4eab0c7fd3606134bbc752c759829b6e6b8c5",
+   "sha256_read_text_LF": "bf87352a1bc55edc72bae8ae506307811be42046424470f8c9f59531eedf7a0e"
+  },
+  "pytest_5809_bm25_definitive": {
+   "path": "logs\\downstream\\pytest-dev__pytest-5809\\bm25\\patch.diff",
+   "sha256_disk": "e1586692926cd1e880ff560d9cd727cf3406e4cd53b86a793d54f1b3c29613a1",
+   "sha256_read_text_LF": "bb21d2127d66fb1e23a13a4fab211f64f3646b674d788706d05a8358a7201e38"
+  },
+  "pytest_5809_bm25_evaluated_originally": {
+   "path": "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/patch.diff",
+   "sha256_disk": "389cce98d315f5a5c337a46f2ffbdd945edd9f1070a77108693a1503a9391b58"
+  }
+ },
+ "files": {
+  "results/downstream_results_final.jsonl": {
+   "sha256": "52ca6d51dedeb2b1b39521717ade76a0b7913d10712cd4c01c95709e34d1c30d",
+   "bytes": 91193
+  },
+  "logs/polybench/keras-team__keras-19201/semantic/dataset.csv": {
+   "sha256": "31a5ed61855bbaef16a7e4f63d3d1f66e168c44fe4f61bcf61c76e3ec4f6567a",
+   "bytes": 6237
+  },
+  "logs/polybench/keras-team__keras-19201/semantic/predictions.jsonl": {
+   "sha256": "6b80faa2ae5154ac7d35f5cbb94ede7d0e6d2a0f74cac057d0742de279820992",
+   "bytes": 2390
+  },
+  "logs/polybench/keras-team__keras-19201/semantic/results/keras-team__keras-19201_metrics.json": {
+   "sha256": "e83542eed548d03499ebae4d27bcd6d26c01ba95846ce05d7c0fbc826025e15f",
+   "bytes": 269
+  },
+  "logs/polybench/keras-team__keras-19201/semantic/results/keras-team__keras-19201_result.json": {
+   "sha256": "f9b34344b671db59a931708142eaeb8db8ff6cf2bc91a923f901e43bdb5cdc85",
+   "bytes": 263
+  },
+  "logs/downstream/keras-team__keras-19201/semantic/patch.diff": {
+   "sha256": "373bdabcca19f006f64bf3663fa4eab0c7fd3606134bbc752c759829b6e6b8c5",
+   "bytes": 2305
+  },
+  "logs/downstream/keras-team__keras-19201/semantic/prompt.txt": {
+   "sha256": "3f4e53542d3b34db269112ea0ca88ccaccb6c99f62acd488b0c6211390c24e8d",
+   "bytes": 14474
+  },
+  "logs/downstream/keras-team__keras-19201/semantic/result.json": {
+   "sha256": "085eacdcd07bffd046502300096c9392e4a59887aae25d671cd2c92b66da9a31",
+   "bytes": 391
+  },
+  "logs/downstream/pytest-dev__pytest-5809/bm25/patch.diff": {
+   "sha256": "e1586692926cd1e880ff560d9cd727cf3406e4cd53b86a793d54f1b3c29613a1",
+   "bytes": 957
+  },
+  "logs/downstream/pytest-dev__pytest-5809/bm25/prompt.txt": {
+   "sha256": "081f8049819b9beb24cd832766257c65993214a893183c622958384696a9e06f",
+   "bytes": 11466
+  },
+  "logs/downstream/pytest-dev__pytest-5809/bm25/result.json": {
+   "sha256": "f6ee36780244a56e7ca5418109468876517e81067c32ab71405ea1d9d4fd90b9",
+   "bytes": 388
+  },
+  "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/eval.sh": {
+   "sha256": "d9a8d76421cd539f892c5f3efb0f50a7c104ce35077acd29acb883b39e2ef64c",
+   "bytes": 1296
+  },
+  "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/patch.diff": {
+   "sha256": "389cce98d315f5a5c337a46f2ffbdd945edd9f1070a77108693a1503a9391b58",
+   "bytes": 932
+  },
+  "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/report.json": {
+   "sha256": "e3fbc9588b50783b4cb1981de6875f9c67cf7dcf1cc5e078debdabb3676794dd",
+   "bytes": 1059
+  },
+  "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/run_instance.log": {
+   "sha256": "0fcd42dc20c1c5e76f9cdde097f0965b7845e076f1bcc5c14720b83e23ba7d3c",
+   "bytes": 4107
+  },
+  "logs/run_evaluation/downstream-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/test_output.txt": {
+   "sha256": "b7ae4c7f660f6ff41440b9f5c98d6b3ad5e41a1a4e7ac5196599632dff4fdc45",
+   "bytes": 23857
+  },
+  "logs/run_evaluation/pilot-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/eval.sh": {
+   "sha256": "d9a8d76421cd539f892c5f3efb0f50a7c104ce35077acd29acb883b39e2ef64c",
+   "bytes": 1296
+  },
+  "logs/run_evaluation/pilot-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/patch.diff": {
+   "sha256": "389cce98d315f5a5c337a46f2ffbdd945edd9f1070a77108693a1503a9391b58",
+   "bytes": 932
+  },
+  "logs/run_evaluation/pilot-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/report.json": {
+   "sha256": "e3fbc9588b50783b4cb1981de6875f9c67cf7dcf1cc5e078debdabb3676794dd",
+   "bytes": 1059
+  },
+  "logs/run_evaluation/pilot-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/run_instance.log": {
+   "sha256": "a10b7a3c8b81f7088e7633b55c1966d067a7e2505fb9089d2ce82fc8e1031d34",
+   "bytes": 9608
+  },
+  "logs/run_evaluation/pilot-bm25/gemini-3.5-flash-lite/pytest-dev__pytest-5809/test_output.txt": {
+   "sha256": "4f995f7e296bcad3310bbd95067827c049271e4c11638a37e204a8be32e86968",
+   "bytes": 23857
+  }
+ }
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "Evaluación de estrategias de recuperación de contexto para agentes de programación basados en LLM"
+type: software
+authors:
+  - family-names: "González Gutiérrez"
+    given-names: "Juan"
+    affiliation: "Universidad Internacional de La Rioja (UNIR)"
+abstract: >-
+  Code, results and evidence of a Master's Thesis (Máster Universitario en Inteligencia Artificial, UNIR) that compares BM25, UniXcoder and
+  Reciprocal Rank Fusion as context retrieval strategies on 50 ContextBench tasks and studies how the retrieved context relates to issue
+  resolution by an LLM under two patch-generation procedures (unified diff and SEARCH/REPLACE).
+keywords:
+  - large language models
+  - context retrieval
+  - programming agents
+  - information retrieval
+  - code repositories
+  - issue resolution
+repository-code: "https://github.com/71642735/tfm-context-retrieval"
+# Not yet included on purpose: license (not chosen), date-released, DOI and a preferred-citation entry for the thesis
+# (to be added when the thesis is published). Thesis supervisor: Pablo Negre Rodríguez.

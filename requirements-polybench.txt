@@ -1,0 +1,74 @@
+# PolyBench evaluator environment (`.venv-polybench`): Python 3.11.9. Used only for the SWE-PolyBench functional evaluator
+# (p1_polybench_launcher.py and src/downstream/polybench_runner.py). Separate from the main environment (requirements.txt).
+# Content copied verbatim from reproducibility/pilot-p1/requirements-venv-polybench-py3.11.9.txt (freeze of 2026-11-27); not re-installed.
+# Entorno `.venv-polybench`: Python 3.11.9 (instalación por usuario en Windows 11 Enterprise 10.0.26200).
+# Generado el 2026-11-27 con `.venv-polybench\Scripts\python.exe -m pip freeze --all` en la máquina donde se ejecutó el piloto P1 (registro, no una resolución nueva).
+# Reproducir: python (3.11.9) -m venv .venv-polybench  y  .venv-polybench\Scripts\python.exe -m pip install -r <este fichero>
+# Uso en el piloto: solo el evaluador de PolyBench (p1_polybench_launcher.py y polybench_runner.py).
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+annotated-types==0.8.0
+anyio==4.15.1
+attrs==26.1.0
+boto3==1.43.114
+botocore==1.43.114
+certifi==2026.7.22
+charset-normalizer==3.5.2
+click==8.5.0
+cloudpickle==3.1.2
+colorama==0.4.6
+datasets==2.19.2
+dill==0.3.8
+docker==7.2.0
+filelock==4.2.0
+frozenlist==1.8.0
+fsspec==2024.3.1
+gitdb==4.0.12
+GitPython==3.2.1
+h11==0.16.0
+hf-xet==1.7.0
+httpcore2==2.13.1
+httpx2==2.13.1
+huggingface_hub==2.2.0
+idna==3.20
+jmespath==1.1.0
+joblib==1.6.0
+loguru==0.7.3
+multidict==7.1.0
+multiprocess==0.70.16
+numpy==1.26.4
+packaging==26.3
+pandas==3.0.6
+pip==24.0
+# (editable) poly_bench_evaluation 0.1.0: instalación editable cuyo código resuelve a external/SWE-PolyBench/src (commit 9c836c5d7f3cb991934132b77d29e6941d912a07); el comando de instalación histórico no consta;
+# no se reinstala desde este fichero: ver docs/reproducibility-pilot-p1.md, «Evaluadores externos».
+propcache==0.5.4
+pyarrow==15.0.2
+pyarrow-hotfix==0.7
+pydantic==2.14.1
+pydantic_core==2.50.1
+python-dateutil==2.9.0.post0
+pywin32==312
+PyYAML==6.0.3
+requests==2.34.2
+s3transfer==0.19.2
+scikit-learn==1.3.2
+scipy==1.17.1
+setuptools==65.5.0
+six==1.17.0
+smmap==5.0.3
+threadpoolctl==3.7.0
+tqdm==4.70.1
+tree-sitter==0.21.3
+tree-sitter-languages==1.10.2
+truststore==0.10.5
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+tzdata==2026.5
+unidiff==1.0.1
+urllib3==2.8.0
+whatthepatch==1.0.7
+win32_setctime==1.2.0
+xxhash==4.0.1
+yarl==1.25.1

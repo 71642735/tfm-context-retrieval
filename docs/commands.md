@@ -63,3 +63,64 @@ python -B -X utf8 -m pilot_p1.final_table --sample pooled --applicability --by-r
 Evaluación funcional autónoma y reanudable de las 54 condiciones aplicables de la ampliación (ver `docs/extension-pilot-p1.md`, apartado 8):
 python -B -X utf8 -m pilot_p1.run_extension_eval --dry-run   # solo informa de pendientes, espacio y Podman
 python -B -X utf8 -m pilot_p1.run_extension_eval --remove-downloaded   # ejecucion completa; elimina solo las imagenes que descarga el propio lanzador
+
+
+## Comandos de los resultados finales (referencia)
+
+Esta sección enumera los comandos que producen los resultados finales y los clasifica según lo que necesitan. Se han redactado leyendo los scripts; **no se han ejecutado al prepararla**. Todos se lanzan desde la raíz del repositorio con el entorno `.venv` activado (`requirements.txt`) y, cuando se indica, con `PYTHONPATH` apuntando a `external/ContextBench` (ver el inicio de este documento). Los resultados congelados están en `results/` y no deben regenerarse en el árbol de trabajo salvo que se quiera sustituirlos: para comprobar un script, ejecutarlo en una copia del repositorio o con `--output-dir` cuando exista.
+
+### A. Reproducen análisis o figuras sobre resultados existentes (sin red, sin modelos, sin evaluaciones; las excepciones se indican en cada línea)
+
+```powershell
+python summarize_results.py                                          # results/final_retrieval_results.csv -> results/final_retrieval_summary.csv (sobrescribe el resumen)
+python -m src.evaluation.final_analysis                              # tablas y figuras de recuperación y downstream; SOBRESCRIBE results/figures/{retrieval-f1-by-k,downstream-status-by-method,retrieval-by-patch-applicability,task-distribution-by-repository}.png y las tablas generadas en results/tables/
+python -m src.evaluation.statistical_analysis                        # Tabla 6 de la memoria (ver arriba)
+python -m src.evaluation.downstream_paired_analysis                  # Tablas 10-12 de la memoria (ver arriba)
+python -m src.evaluation.search_replace_diagnosis                    # Tablas 13-17 (usa evidencias versionadas; algunas comprobaciones necesitan además clones locales en repos/ y la caché local de Hugging Face; ver arriba)
+python -m src.evaluation.p1_figure                                   # Figura 6 (se niega a sobrescribir si ya existe)
+python -m src.evaluation.p1_figure_comparison                        # Figura 7 (se niega a sobrescribir si ya existe)
+python scripts/validate_reproducibility.py --mode consolidated       # revalida el CSV consolidado results/reproducibility_validation.csv frente a final_retrieval_results.csv
+python -m pilot_p1.final_table --sample pooled --csv reproducibility/pilot-p1/extension-pooled-results.csv   # reconstruye la tabla de las 150 condiciones; SOLO si existen las carpetas locales no versionadas de pilot_p1_runs/ (p1_run_extension_50, p1_extension_functional); sobrescribe el CSV versionado
+python -m unittest tests.test_retrieval_metrics tests.test_statistical_analysis tests.test_downstream_paired_analysis tests.test_search_replace_diagnosis
+```
+
+### B. Requieren recomputar la recuperación (cálculo local, pero con descargas: clones de repositorios, `Contextbench/ContextBench` y `microsoft/unixcoder-base` de Hugging Face)
+
+```powershell
+python select_final_tasks.py                                         # selección reproducible de las 50 tareas (semilla 42); ESCRIBE results/final_tasks.csv, que es la muestra congelada
+python estimate_final_experiment.py                                  # estimación de tamaño del experimento (prepara los repositorios); escribe results/final_experiment_estimate.csv
+python run_experiments.py                                            # recuperación de las 50 tareas (BM25, UniXcoder, RRF; K = 5, 10, 20); escribe/reanuda results/final_retrieval_results.csv
+python run_experiments.py --task <original_inst_id>                  # una sola tarea
+python run_semantic_retrieval.py <original_inst_id>                  # una tarea, solo recuperación semántica (exploratorio, imprime métricas)
+python run_hybrid_retrieval.py <original_inst_id>                    # una tarea, recuperación híbrida (exploratorio, imprime métricas)
+```
+
+Estos comandos modifican `results/` (en particular `final_tasks.csv` y `final_retrieval_results.csv`); ejecutarlos solo en una copia del repositorio. La validación numérica independiente de 20 tareas (360 combinaciones) está descrita en `docs/reproducibility-test.md`.
+
+### C. Requieren nuevas generaciones con el LLM, evaluadores funcionales o contenedores (llamadas a la API de Gemini, imágenes de contenedor, tiempo y disco)
+
+```powershell
+# Procedimiento original (unified diff). Necesita GEMINI_API_KEY o GOOGLE_API_KEY en la sesión, Podman/Docker y los evaluadores de external/.
+python run_downstream_experiments.py --limit 3                       # solo para probar el orquestador
+python run_downstream_experiments.py --task-id <original_inst_id>    # una tarea
+python run_downstream_experiments.py                                 # 150 condiciones; ESCRIBE results/downstream_results.jsonl y logs/downstream/
+
+# Procedimiento complementario SEARCH/REPLACE (P1): generación y evaluación autónomas y reanudables
+python -B -X utf8 -m pilot_p1.run_extension                          # generación de la ampliación (API de Gemini)
+python -B -X utf8 -m pilot_p1.run_extension_eval --dry-run           # informa de pendientes, espacio y Podman (sin evaluar)
+python -B -X utf8 -m pilot_p1.run_extension_eval --remove-downloaded # evaluación funcional completa (descarga imágenes)
+```
+
+El resto de comandos del piloto P1 (comprobaciones de solo lectura, replay con 0 llamadas a la API y drivers de evaluación) están en las secciones anteriores y en `docs/reproducibility-pilot-p1.md` y `docs/extension-pilot-p1.md`.
+
+### D. Preparación del entorno externo (descargas)
+
+Los repositorios de `external/` no se versionan. Hay que clonarlos en estos commits (`docs/reproducibility-pilot-p1.md`, sección de código externo):
+
+| Repositorio | URL | Commit |
+|---|---|---|
+| ContextBench | `https://github.com/EuniAI/ContextBench.git` | `1436c28a8eb95496da4ea69ad458b9f8a8eb7d61` |
+| SWE-PolyBench | `https://github.com/amazon-science/SWE-PolyBench.git` | `9c836c5d7f3cb991934132b77d29e6941d912a07` |
+| SWE-bench Pro | `https://github.com/scaleapi/SWE-bench_Pro-os.git` | `66f92766bba642462d4bbe5479e83f91f9211862` |
+
+En la copia local usada para el experimento, `external/SWE-bench_Pro` tiene además una modificación de una línea en `swe_bench_pro_eval.py` (`open(dst, "w", newline="\n")`, para escribir con finales de línea LF en Windows) que no está en el commit indicado. SWE-PolyBench se instala en `.venv-polybench` como paquete editable (`requirements-polybench.txt`).

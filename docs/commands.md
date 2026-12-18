@@ -123,4 +123,4 @@ Los repositorios de `external/` no se versionan. Hay que clonarlos en estos comm
 | SWE-PolyBench | `https://github.com/amazon-science/SWE-PolyBench.git` | `9c836c5d7f3cb991934132b77d29e6941d912a07` |
 | SWE-bench Pro | `https://github.com/scaleapi/SWE-bench_Pro-os.git` | `66f92766bba642462d4bbe5479e83f91f9211862` |
 
-En la copia local usada para el experimento, `external/SWE-bench_Pro` tiene además una modificación de una línea en `swe_bench_pro_eval.py` (`open(dst, "w", newline="\n")`, para escribir con finales de línea LF en Windows) que no está en el commit indicado. SWE-PolyBench se instala en `.venv-polybench` como paquete editable (`requirements-polybench.txt`).
+En la copia local usada para el experimento, `external/SWE-bench_Pro` tiene además una modificación de una línea en `swe_bench_pro_eval.py` (`open(dst, "w", newline="\n")`, para escribir con finales de línea LF en Windows) que no está en el commit indicado. Detalle, evidencias y límites en `docs/modificaciones-locales-externos.md`. SWE-PolyBench se instala en `.venv-polybench` como paquete editable (`requirements-polybench.txt`).

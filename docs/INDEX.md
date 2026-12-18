@@ -20,6 +20,7 @@ Scientific and technical documentation of the experiment. The documents are writ
 | [`commands.md`](commands.md) | Commands, classified by what they need (existing results, recomputation, new LLM calls and evaluations) |
 | [`reproducibility-test.md`](reproducibility-test.md) | Independent re-run of the retrieval stage (20 tasks, 360 combinations) and its limits |
 | [`reproducibility-pilot-p1.md`](reproducibility-pilot-p1.md) | Reproducibility guide of the SEARCH/REPLACE pilot (environment, external code, tables, integrity) |
+| [`modificaciones-locales-externos.md`](modificaciones-locales-externos.md) | Local modifications of external code (SWE-bench Pro line endings): purpose, runs affected, what cannot be determined |
 | [`extension-pilot-p1.md`](extension-pilot-p1.md) | Protocol, order and results of the extension of the pilot to 50 tasks |
 | [`../pilot_p1/README.md`](../pilot_p1/README.md) | Technical description of the SEARCH/REPLACE pipeline |
 | [`../reproducibility/LICENCIAS-Y-REDISTRIBUCION.md`](../reproducibility/LICENCIAS-Y-REDISTRIBUCION.md) | Third-party content, licenses and redistribution limits |
@@ -27,6 +28,6 @@ Scientific and technical documentation of the experiment. The documents are writ
 
 ## Not scientific documentation
 
-Planning, thesis-writing and defence-preparation notes (`plan-trabajo-*.md`, `pendientes-memoria-entrega3.md`, `defensa-tfm-preguntas.md`,
-`defense-questions.md`) are working material of the author and are not needed to reproduce or verify the results.
+Planning and thesis-writing notes (`archivo/plan-trabajo-*.md`, `archivo/pendientes-memoria-entrega3.md`) are kept for traceability and are working material of the
+author, not needed to reproduce or verify the results. Personal defence-preparation notes are not versioned.
 `docs/screenshots/` holds illustrative captures.

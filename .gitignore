@@ -32,3 +32,6 @@ pilot_p1_runs/*
 /logs/verified-*.txt
 # configuracion local de la herramienta de asistencia
 /.claude/
+# documentos personales de preparacion de la defensa (se conservan en local; no son documentacion cientifica)
+/docs/defensa-tfm-preguntas.md
+/docs/defense-questions.md

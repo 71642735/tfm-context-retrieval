@@ -2440,7 +2440,7 @@ Parser reforzado (coincidencia por fichero y multiplicidad) y 10 tests nuevos (2
 | Pro c11 semantic | `not_resolved` | `not_resolved`, aplicación acreditada | `icx_linkagg.py` 1/1, 0 errores | 19,2 s |
 | Pro c11 hybrid (`c11hybrid_capture2/`) | `not_resolved` | `not_resolved`, aplicación acreditada | `icx_linkagg.py` 1/1, 0 errores | 22,5 s |
 
-**Estado acumulado (19 aplicables):** 7 `resolved` con aplicación acreditada (Verified); 8 aplicadas y `not_resolved` (4 Verified y 4 Pro); 4 no concluyentes respecto a la aplicación (PolyBench, TI-007). Los recuentos de «8 no concluyentes» en `README`, `plan-trabajo-entrega3.md` y `commands.md` quedan desactualizados (ahora 4) hasta su próxima actualización.
+**Estado acumulado (19 aplicables):** 7 `resolved` con aplicación acreditada (Verified); 8 aplicadas y `not_resolved` (4 Verified y 4 Pro); 4 no concluyentes respecto a la aplicación (PolyBench, TI-007). Los recuentos de «8 no concluyentes» en `README`, `docs/archivo/plan-trabajo-entrega3.md` y `commands.md` quedan desactualizados (ahora 4) hasta su próxima actualización.
 
 ### Sonda diagnóstica de PolyBench (2026-11-27)
 
@@ -2579,7 +2579,7 @@ La evaluación funcional de la ampliación terminó (7 tareas finales: 14 `not_r
 
 ## Análisis pareado de la evaluación downstream: estrategias y procedimiento (2026-11-28)
 
-**Alcance.** Complemento del análisis de recuperación del 24 de noviembre, con su misma metodología general. Contrasta si la aplicabilidad local, la aplicación oficial y la resolución difieren entre BM25, UniXcoder y RRF, y compara el experimento original con SEARCH/REPLACE (mismas 150 condiciones). El objeto principal del TFM sigue siendo la recuperación de contexto; la tarea descendente es una comprobación bajo condiciones controladas, no un agente de programación (`docs/pendientes-memoria-entrega3.md`). No repite experimentos, no ejecuta modelos y solo lee resultados existentes; **no repite ni modifica el análisis de recuperación** (`retrieval-paired-tests*.csv` y `statistical_analysis.py` quedan intactos; SHA-256 comprobados antes y después).
+**Alcance.** Complemento del análisis de recuperación del 24 de noviembre, con su misma metodología general. Contrasta si la aplicabilidad local, la aplicación oficial y la resolución difieren entre BM25, UniXcoder y RRF, y compara el experimento original con SEARCH/REPLACE (mismas 150 condiciones). El objeto principal del TFM sigue siendo la recuperación de contexto; la tarea descendente es una comprobación bajo condiciones controladas, no un agente de programación (`docs/archivo/pendientes-memoria-entrega3.md`). No repite experimentos, no ejecuta modelos y solo lee resultados existentes; **no repite ni modifica el análisis de recuperación** (`retrieval-paired-tests*.csv` y `statistical_analysis.py` quedan intactos; SHA-256 comprobados antes y después).
 
 **Carácter exploratorio.** No prerregistrado: los recuentos descriptivos se conocían antes de fijar el diseño. Los IC no están ajustados por multiplicidad.
 

@@ -85,7 +85,7 @@ son dos criterios distintos aplicados a los mismos 141 parches (verificado el 20
 
 | Cifra | Criterio | Origen |
 |---|---|---|
-| **113** (28 sin diff) | `"diff --git "` aparece en el texto **o** (`"--- "`, `"+++ "` y `"@@"` aparecen en cualquier parte del texto). Búsqueda de subcadenas, sin anclar a línea. | `src/downstream/analysis.py:188-191` (`analyze_invalid_patches`); registrada en `docs/experiment-log.md`, `docs/plan-trabajo-entrega3.md` y en la memoria v2.6 (sección 6.5) |
+| **113** (28 sin diff) | `"diff --git "` aparece en el texto **o** (`"--- "`, `"+++ "` y `"@@"` aparecen en cualquier parte del texto). Búsqueda de subcadenas, sin anclar a línea. | `src/downstream/analysis.py:188-191` (`analyze_invalid_patches`); registrada en `docs/experiment-log.md`, `docs/archivo/plan-trabajo-entrega3.md` y en la memoria v2.6 (sección 6.5) |
 | **117** (24 sin diff) | Git reconoce estructura de parche: el error de `git apply --check` **no** es `No valid patches in input`. Para estos 141 parches equivale exactamente a tener una línea que empieza por `@@ -a,b +c,d @@`. | Esta investigación |
 
 Los dos conjuntos comparten **112** parches y difieren en **6**: 1 solo en el criterio de 113 y 5 solo en el de 117
@@ -567,7 +567,7 @@ los parches sin prefijo reescritos a `a/` `b/` en memoria para simular una corre
 - **Tablas:** por celda (aplican y causa de fallo), transiciones respecto de la línea base y desglose por grupo de
   prefijo y por fuente.
 - **Documentación:** resultados en esta sección (con etiquetas hecho / hipótesis / pendiente), registro D-002 y
-  preguntas nuevas en `docs/defensa-tfm-preguntas.md`.
+  preguntas nuevas en `docs/defensa-tfm-preguntas.md` (documento personal de preparación de la defensa, que ya no se versiona y se conserva en local).
 
 ### D-002 · 2026-11-12 · Fase 2 de diagnóstico (finales de línea × prefijos)
 

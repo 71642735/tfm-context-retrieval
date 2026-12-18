@@ -1,6 +1,8 @@
 # pilot_p1 — Piloto P1 SEARCH/REPLACE: preparación técnica y evaluación funcional (fases 1, 2, 3A, 3B.1 y 3B.2; cerrado experimentalmente el 2026-11-27)
 
-> **[Estado actual, 2026-11-27: el piloto está cerrado experimentalmente con la muestra original de 12 tareas y 36 generaciones; ver §10. El texto de este recuadro describe las fases 1–3B.1 tal como se redactaron y queda como histórico.]**
+> **[Estado definitivo: el piloto P1 y su ampliación están cerrados y la fase experimental del TFM ha finalizado. La muestra original (12 tareas, 36 generaciones) se cerró el 2026-11-27 (§10); después se amplió a las 50 tareas y 150 generaciones del experimento principal (`docs/extension-pilot-p1.md`). Resultado final con SEARCH/REPLACE: 73 parches localmente aplicables, 69 aplicados y 23 resueltos de 150 (frente a 9/8/2 con el diff unificado original). Reproducibilidad y límites: `docs/reproducibility-pilot-p1.md`. El resto de este fichero, incluido el recuadro siguiente y el apartado final «Estado de la preparación técnica y trabajo pendiente», se conserva como histórico de las fases 1–3B.1 y no describe el estado actual.]**
+>
+> *Recuadro histórico (fases 1–3B.1, redactado antes de la ejecución real):*
 >
 > **Ni la fase 1, ni la 2, ni la 3A, ni la 3B.1 son una ejecución experimental de P1.** No hay generaciones reales con el LLM ni
 > llamadas a la API. Las fases 3A y 3B.1 **sí han ejercitado** el filtro G y la evaluación funcional, pero solo con datos sintéticos y
@@ -750,6 +752,8 @@ estos datos no tiene significado experimental.
 * Un fichero nuevo con colisión de mayúsculas solo se detecta con la información de git/directorio de la fuente.
 
 ## Estado de la preparación técnica y trabajo pendiente para completar P1
+
+> **[Histórico, redactado al cierre de la fase 3B.1. Las actividades «pendientes» de esta sección se ejecutaron después y el piloto está cerrado; ver el recuadro inicial y §10.]**
 
 **Fases técnicas implementadas** (herramientas y pruebas locales; ninguna es una ejecución experimental):
 

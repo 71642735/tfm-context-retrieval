@@ -85,10 +85,10 @@ LLM evaluation (150 conditions per procedure):
 | `pilot_p1_runs/` | Versioned runs of the initial 12-task SEARCH/REPLACE pilot (final generation and functional evaluation); the other run folders are not versioned |
 | `logs/downstream/` | Prompts, responses and patches of the original LLM procedure |
 | `diagnostics/` | Read-only diagnostics of the original patches |
-| `scripts/` | `validate_reproducibility.py` |
+| `scripts/` | `validate_reproducibility.py`, and `exploration/` (early exploration scripts; see its README) |
 | `tests/` | Unit tests of the analysis code and of the evaluator adapters |
 | `docs/` | Experiment log, technical issues, diagnostics and reproducibility guides (see `docs/INDEX.md`) |
-| root `*.py` | Entry points of the original pipeline (`select_final_tasks.py`, `run_experiments.py`, `run_downstream_experiments.py`, …), early exploration scripts, and the P1 evaluator adapters |
+| root `*.py` | Entry points of the original pipeline (`select_final_tasks.py`, `run_experiments.py`, `run_downstream_experiments.py`, …) and the P1 evaluator adapters |
 
 Not versioned (see `.gitignore`): virtual environments, `repos/` (clones of the evaluated repositories), `cache/` (semantic indexes), `external/`
 (third-party benchmarks) and unanonymised local logs.
@@ -99,8 +99,8 @@ Not versioned (see `.gitignore`): virtual environments, `repos/` (clones of the 
   records; `downstream_results.jsonl` is the raw log of 166 records including repeated attempts), `results/tables/`, `results/figures/`,
   `reproducibility/pilot-p1/extension-pooled-results.csv` (150 conditions of the SEARCH/REPLACE procedure) and `reproducibility/pilot-p1-extension/`.
 - **Preliminary or superseded:** `results/retrieval_results.csv` and `retrieval_summary.csv` (5-task pilot), `downstream_validation_results.jsonl`
-  (single-condition check), the early exploration scripts in the repository root (`benchmark_*.py`, `test_*.py`, `inspect_*.py`, …),
-  `docs/plan-trabajo-*.md`, and the old tests in `pilot_p1/tests/` written for the 72-condition protocol (some fail by design; see
+  (single-condition check), the early exploration scripts in `scripts/exploration/`,
+  `docs/archivo/`, and the old tests in `pilot_p1/tests/` written for the 72-condition protocol (some fail by design; see
   `docs/reproducibility-pilot-p1.md`).
 
 ## 6. Environment setup
@@ -151,5 +151,5 @@ Reproducibility guides and their limits: `docs/reproducibility-test.md` (indepen
 - Third-party content (code of 20 open-source projects, benchmark data, model outputs) and redistribution conditions:
   [`reproducibility/LICENCIAS-Y-REDISTRIBUCION.md`](reproducibility/LICENCIAS-Y-REDISTRIBUCION.md). Some of the included content comes from
   copyleft projects; read that document before reusing the evidence.
-- A license for the original code has not been chosen yet.
+- No license is granted for the author's own code, documentation or figures, and this repository is not presented as an open-source project. Provenance and verified licenses of third-party content: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - Citation metadata: [`CITATION.cff`](CITATION.cff).
